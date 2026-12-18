@@ -1,0 +1,25 @@
+---
+import { worldLoreSigilArt } from "../lib/world-lore";
+
+interface Props {
+  action?: string;
+  loginError?: string;
+}
+
+const { action = "/WorldLore", loginError = "" } = Astro.props;
+---
+
+<section class="world-lore-lock ui-surface" aria-labelledby="world-lore-title">
+  <img class="world-lore-lock-sigil" src={worldLoreSigilArt} alt="" loading="eager" decoding="async" />
+  <p class="recaps-kicker">Private Archive</p>
+  <h1 id="world-lore-title">World Lore</h1>
+  <p>Enter the archive phrase to open the Dungeon Master lore record for the Shattered Crown.</p>
+  <form class="world-lore-lock-form" method="post" action={action}>
+    <label for="world-lore-password">Archive phrase</label>
+    <div class="world-lore-lock-row">
+      <input id="world-lore-password" name="world-lore-password" type="password" autocomplete="current-password" required />
+      <button type="submit">Open</button>
+    </div>
+    {loginError && <p class="world-lore-lock-error" role="alert">{loginError}</p>}
+  </form>
+</section>

@@ -1,0 +1,291 @@
+{
+  "title": "Elandros · The Shattered Crown",
+  "revision": 2,
+  "width": 2040,
+  "height": 1360,
+  "north": "up",
+  "sourceCoordinateSize": [
+    1536,
+    1024
+  ],
+  "scale": 1.328125,
+  "sites": [
+    {
+      "name": "Brightmarch",
+      "x": 132,
+      "y": 170,
+      "rx": 73,
+      "ry": 61,
+      "kind": "great-city",
+      "house": "Solmyre"
+    },
+    {
+      "name": "Crypt of Irillis",
+      "x": 307,
+      "y": 188,
+      "rx": 23,
+      "ry": 21,
+      "kind": "cave"
+    },
+    {
+      "name": "Drakensport",
+      "x": 584,
+      "y": 249,
+      "rx": 99,
+      "ry": 88,
+      "kind": "capital",
+      "rings": 7,
+      "setting": "Terraces cut into a mountain massif; farmland to the south"
+    },
+    {
+      "name": "Silverhold",
+      "x": 951,
+      "y": 152,
+      "rx": 58,
+      "ry": 42,
+      "kind": "great-city",
+      "house": "Drakov",
+      "setting": "A narrow basin enclosed by mountains"
+    },
+    {
+      "name": "Ravenshade",
+      "x": 1448,
+      "y": 229,
+      "rx": 49,
+      "ry": 43,
+      "kind": "great-city",
+      "house": "Caelthorne",
+      "setting": "Woodland on the eastern shore of the northeastern lake"
+    },
+    {
+      "name": "Mallowfen",
+      "x": 279,
+      "y": 337,
+      "rx": 33,
+      "ry": 31,
+      "kind": "small-town"
+    },
+    {
+      "name": "Ruins of Irillis",
+      "x": 177,
+      "y": 507,
+      "rx": 74,
+      "ry": 47,
+      "kind": "ruins"
+    },
+    {
+      "name": "Ironwell",
+      "x": 472,
+      "y": 557,
+      "rx": 84,
+      "ry": 62,
+      "kind": "great-city",
+      "house": "Gravenforge"
+    },
+    {
+      "name": "The Pit",
+      "x": 597,
+      "y": 654,
+      "rx": 28,
+      "ry": 24,
+      "kind": "prison-mine"
+    },
+    {
+      "name": "Ebonmere",
+      "x": 1155,
+      "y": 488,
+      "rx": 103,
+      "ry": 92,
+      "kind": "great-city",
+      "house": "Veynar"
+    },
+    {
+      "name": "Thalmyre",
+      "x": 990,
+      "y": 790,
+      "rx": 84,
+      "ry": 69,
+      "kind": "great-city",
+      "house": "Ardyne",
+      "colleges": 9
+    },
+    {
+      "name": "Reedbank",
+      "x": 1024,
+      "y": 690,
+      "rx": 64,
+      "ry": 63,
+      "kind": "lakeshore-town",
+      "setting": "Continuous from Thalmyre around the eastern and northern shore"
+    },
+    {
+      "name": "Cinderwash",
+      "x": 1090,
+      "y": 896,
+      "rx": 34,
+      "ry": 24,
+      "kind": "small-town"
+    }
+  ],
+  "lakes": [
+    {
+      "name": "Western lake",
+      "x": 385,
+      "y": 309
+    },
+    {
+      "name": "Ravenshade lake",
+      "x": 1315,
+      "y": 208
+    },
+    {
+      "name": "Lake Lethren",
+      "x": 949,
+      "y": 688
+    },
+    {
+      "name": "Gods Wood pool",
+      "x": 948,
+      "y": 599
+    }
+  ],
+  "metrics": {
+    "roofs": 859,
+    "trees": 2691,
+    "peaks": 448,
+    "cityRings": 7,
+    "colleges": 9,
+    "mallowfenHouses": 12,
+    "reedbankHouses": 97,
+    "farmPlots": 180,
+    "swampPools": 20
+  },
+  "farmCounts": {
+    "Drakensport": 43,
+    "Brightmarch": 24,
+    "Ebonmere": 57,
+    "Reedbank": 29,
+    "Ravenshade": 27
+  },
+  "docks": [
+    {
+      "shore": [
+        955.7672,
+        661.3478
+      ],
+      "base": [
+        956.0077338601416,
+        654.3519338304592
+      ],
+      "tip": [
+        955.1514023138895,
+        679.2581191417878
+      ],
+      "tipInWater": true,
+      "baseOnLand": true
+    },
+    {
+      "shore": [
+        987.5932,
+        655.9084
+      ],
+      "base": [
+        987.0557017401244,
+        648.9290665346446
+      ],
+      "tip": [
+        988.8356670228478,
+        672.041646039099
+      ],
+      "tipInWater": true,
+      "baseOnLand": true
+    },
+    {
+      "shore": [
+        1017.8276,
+        661.1135999999999
+      ],
+      "base": [
+        1020.3415096844944,
+        654.5805870581632
+      ],
+      "tip": [
+        1011.3231303243529,
+        678.017065081854
+      ],
+      "tipInWater": true,
+      "baseOnLand": true
+    },
+    {
+      "shore": [
+        1037.7625,
+        674.44875
+      ],
+      "base": [
+        1043.3217555503402,
+        670.1949660696606
+      ],
+      "tip": [
+        1024.5069947834108,
+        684.5914848622979
+      ],
+      "tipInWater": true,
+      "baseOnLand": true
+    },
+    {
+      "shore": [
+        1038.9065,
+        690.7375499999999
+      ],
+      "base": [
+        1044.7526598075497,
+        694.5875390265545
+      ],
+      "tip": [
+        1025.8690510844801,
+        682.151736934439
+      ],
+      "tipInWater": true,
+      "baseOnLand": true
+    },
+    {
+      "shore": [
+        1025.52,
+        705.12
+      ],
+      "base": [
+        1030.085693402553,
+        710.4260761164804
+      ],
+      "tip": [
+        1014.4290122391725,
+        692.2304736833627
+      ],
+      "tipInWater": true,
+      "baseOnLand": true
+    },
+    {
+      "shore": [
+        1011.1528000000001,
+        715.6856
+      ],
+      "base": [
+        1014.9923170485976,
+        721.5386426987618
+      ],
+      "tip": [
+        1001.8575895425367,
+        701.5157804594453
+      ],
+      "tipInWater": true,
+      "baseOnLand": true
+    }
+  ],
+  "geographyChecks": {
+    "reedbankDocksReachWater": true,
+    "ravenshadeEastOfLake": true,
+    "farmlandInAllFiveRegions": true
+  },
+  "geographyAuthority": "User corrections for revision 2 supersede the supplied Map_of_Elandros.png where they differ",
+  "distanceNote": "Cities and landmarks enlarged. Building footprints and minor routes are illustrative, not surveyed. No measured distance scale."
+}

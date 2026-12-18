@@ -2903,8 +2903,25 @@ img {
   transition: transform var(--motion-fast);
 }
 
-.world-lore-seraph-node[open] summary::after {
+.world-lore-seraph-node[open] > summary::after,
+.world-lore-seraph-subpanel[open] > summary::after {
   transform: rotate(225deg) translateY(-0.1rem);
+}
+
+.world-lore-seraph-subpanel {
+  border: 1px solid color-mix(in srgb, var(--node-color) 32%, transparent);
+  border-radius: var(--surface-radius-small);
+}
+
+.world-lore-seraph-node .world-lore-seraph-subpanel > summary {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.world-lore-seraph-subpanel > .world-lore-copy {
+  padding: 0 0.75rem 0.75rem;
 }
 
 .world-lore-node-token {

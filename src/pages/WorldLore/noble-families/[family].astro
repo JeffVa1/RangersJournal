@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import WorldLoreLock from "../../../components/WorldLoreLock.astro";
+import LoreBlocks from "../../../components/LoreBlocks.astro";
+import LoreText from "../../../components/LoreText.astro";
+import { nobleFamilies } from "../../../lib/noble-families";
+import { getWorldLoreAccess } from "../../../lib/world-lore-access";
+
+export const prerender = false;
+
+const { isUnlocked, loginError, redirect } = await getWorldLoreAccess(Astro);
+if (redirect) return redirect;
+const family = nobleFamilies.find(item => item.id === Astro.params.family);
+if (!family) Astro.response.status = 404;
+const title = isUnlocked && family ? `${family.name} | Noble Families | Rangers Journal` : "World Lore | Rangers Journal";
+---
+
+<BaseLayout title={title} bodyClass="world-lore-page noble-family-page">
+  <link slot="head" rel="stylesheet" href="/css/noble-families.css" />
+  <main class={`world-lore-main${isUnlocked ? " is-unlocked" : " is-locked"}`} aria-labelledby="world-lore-title">
+    <div class="world-lore-backdrop" aria-hidden="true">
+      <div class="world-lore-backdrop-image"></div>
+      <div class="world-lore-backdrop-vignette"></div>
+    </div>
+    {!isUnlocked ? <WorldLoreLock action={Astro.url.pathname} loginError={loginError} /> : family ? (
+      <div class="noble-family-record" data-family-record={family.id}>
+        <nav class="noble-family-breadcrumb" aria-label="Breadcrumb">
+          <a href="/WorldLore">World Lore</a><span aria-hidden="true">/</span>
+          <a href="/WorldLore#noble-families">Noble Families</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{family.name}</span>
+        </nav>
+        <header class="noble-family-hero ui-surface">
+          <img src={family.image} alt={`${family.name} family crest`} width="1254" height="1254" decoding="async" />
+          <div>
+            <p class="recaps-kicker">Dungeon Master Archive · {family.standing}</p>
+            <h1 id="world-lore-title">{family.name}</h1>
+            <p class="noble-family-description"><LoreText text={family.summary} /></p>
+            <dl class="noble-family-facts">
+              <div><dt>Lineage</dt><dd>{family.lineage}</dd></div>
+              <div><dt>Seat of power</dt><dd><LoreText text={family.seat} /></dd></div>
+            </dl>
+            <p class="noble-family-status"><strong>Current record</strong><LoreText text={family.status} /></p>
+          </div>
+        </header>
+        <div class="noble-family-layout">
+          <aside class="noble-family-contents ui-surface" aria-label="On this page">
+            <p class="recaps-kicker">On this page</p>
+            <nav>{family.sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}</nav>
+            <a class="noble-family-back" href="/WorldLore#noble-families">← All noble families</a>
+          </aside>
+          <div class="noble-family-sections">
+            <div class="noble-family-controls" data-family-controls hidden>
+              <button type="button" data-family-expand>Expand all</button>
+              <button type="button" data-family-collapse>Collapse all</button>
+            </div>
+            {family.sections.map(section => (
+              <details class="noble-family-section ui-surface" id={section.id} open>
+                <summary><h2><LoreText text={section.title} /></h2><span aria-hidden="true" class="noble-family-toggle">+</span></summary>
+                <div class="noble-family-section-body">
+                  <LoreBlocks blocks={section.blocks} />
+                  {section.entries.map(entry => (
+                    <section class="noble-family-entry">
+                      <h3><LoreText text={entry.title} /></h3>
+                      <LoreBlocks blocks={entry.blocks} />
+                    </section>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <section class="world-lore-lock ui-surface">
+        <p class="recaps-kicker">Archive record not found</p>
+        <h1 id="world-lore-title">Unknown family</h1>
+        <p>This family is not in the noble register.</p>
+        <a href="/WorldLore#noble-families">Return to Noble Families</a>
+      </section>
+    )}
+  </main>
+  <script>
+    const root = document.querySelector<HTMLElement>("[data-family-record]");
+    if (root) {
+      const sections = Array.from(root.querySelectorAll<HTMLDetailsElement>(".noble-family-section"));
+      const controls = root.querySelector<HTMLElement>("[data-family-controls]");
+      if (controls) controls.hidden = false;
+      root.querySelector("[data-family-expand]")?.addEventListener("click", () => sections.forEach(section => section.open = true));
+      root.querySelector("[data-family-collapse]")?.addEventListener("click", () => sections.forEach(section => section.open = false));
+      const revealSection = (id: string) => {
+        const section = sections.find(section => section.id === id);
+        if (section) section.open = true;
+      };
+      root.querySelectorAll<HTMLAnchorElement>("a[href^='#']").forEach(link => {
+        link.addEventListener("click", () => revealSection(link.hash.slice(1)));
+      });
+      const syncSection = () => revealSection(window.location.hash.slice(1));
+      window.addEventListener("hashchange", syncSection);
+      syncSection();
+    }
+  </script>
+</BaseLayout>

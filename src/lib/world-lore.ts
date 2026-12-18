@@ -1,6 +1,7 @@
-import seraphMarkdown from "../content/world-lore/seraph.md?raw";
-import timelineMarkdown from "../content/world-lore/timeline.md?raw";
-import worldTodayMarkdown from "../content/world-lore/world-today.md?raw";
+import worldLoreMeta from "../../content/world-lore/meta.json";
+import seraphMarkdown from "../../content/world-lore/seraph.md?raw";
+import timelineMarkdown from "../../content/world-lore/timeline.md?raw";
+import worldTodayMarkdown from "../../content/world-lore/world-today.md?raw";
 
 export interface LoreLink {
   label: string;
@@ -39,6 +40,7 @@ export interface SeraphNode {
   color: string;
   image: string;
   blocks: LoreTextBlock[];
+  panels: { title: string; blocks: LoreTextBlock[] }[];
 }
 
 export interface WorldLoreMeta {
@@ -103,7 +105,7 @@ const splitHeadingSections = (lines: string[], level: 2 | 3) => {
   const sections: HeadingSection[] = [];
   let activeSection: HeadingSection | null = null;
 
-  lines.forEach((line) => {
+  for (const line of lines) {
     if (line.startsWith(`${marker} `)) {
       if (activeSection) {
         activeSection.lines = trimBlankLines(activeSection.lines);
@@ -114,13 +116,13 @@ const splitHeadingSections = (lines: string[], level: 2 | 3) => {
         title: line.slice(marker.length + 1).trim(),
         lines: []
       };
-      return;
+      continue;
     }
 
     if (activeSection) {
       activeSection.lines.push(line);
     }
-  });
+  }
 
   if (activeSection) {
     activeSection.lines = trimBlankLines(activeSection.lines);
@@ -276,12 +278,8 @@ export const timelineIntro = timelineSource.intro;
 export const seraphIntro = seraphSource.intro;
 export const worldTodayIntro = worldTodaySource.intro;
 
-export const worldLoreSigilArt = encodeURI(
-  "/assets/WorldLoreArt/elandros_sigil_icon_only.png"
-);
-export const worldLoreSeraphArt = encodeURI(
-  "/assets/WorldLoreArt/shattered-seraph-orb.png"
-);
+export const worldLoreSigilArt = encodeURI(worldLoreMeta.sigilArt);
+export const worldLoreSeraphArt = encodeURI(worldLoreMeta.seraphArt);
 
 export const timelineEvents: TimelineEvent[] = timelineSource.sections.map(
   (section) => {
@@ -301,6 +299,7 @@ export const timelineEvents: TimelineEvent[] = timelineSource.sections.map(
 
 export const seraphNodes: SeraphNode[] = seraphSource.sections.map((section) => {
   const { attrs, body } = parseAttributes(section.lines);
+  const { intro, sections } = splitIntroAndSections(body.join("\n"), 3);
 
   return {
     id: slugify(section.title),
@@ -311,7 +310,8 @@ export const seraphNodes: SeraphNode[] = seraphSource.sections.map((section) => 
     summary: getAttr(attrs, "Summary"),
     color: getAttr(attrs, "Color") || "#f2c14e",
     image: encodeImagePath(getAttr(attrs, "Image")),
-    blocks: parseTextBlocks(body)
+    blocks: intro,
+    panels: sections.map(({ title, lines }) => ({ title, blocks: parseTextBlocks(lines) }))
   };
 });
 

@@ -1,0 +1,25 @@
+---
+interface Props { city?: string; name?: string }
+const { city = "", name = "" } = Astro.props;
+---
+<section id="city-handbook-search" class="city-search ui-surface" data-city-search data-search-city={city} aria-label="Search city handbook">
+  <div class="city-search-fields">
+    <label class="city-search-query">Find it at the table · Ctrl+K
+      <input type="search" data-search-input placeholder="NPC, shop, clue, item, scene…" autocomplete="off" aria-controls="city-search-results" aria-describedby="city-search-status" />
+    </label>
+    <label class="city-search-scope">Search in
+      <select data-search-scope>
+        {city && <option value={city}>{name}</option>}
+        <option value="">All cities & modules</option>
+      </select>
+    </label>
+    <button type="button" data-search-clear hidden>Clear</button>
+  </div>
+  <p id="city-search-status" class="city-search-status" data-search-status role="status">Search the full notes, shop stock, and module guides. Results link to the exact section.</p>
+  <ol id="city-search-results" class="city-search-results" data-search-results hidden></ol>
+  <noscript><p>Enable JavaScript to search. All handbook sections remain available below.</p></noscript>
+</section>
+<script>
+  import { initializeCitySearch } from "../scripts/city-search";
+  initializeCitySearch();
+</script>

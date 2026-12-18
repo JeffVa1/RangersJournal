@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import WorldLoreLock from "../../../components/WorldLoreLock.astro";
+import LoreText from "../../../components/LoreText.astro";
+import LoreBlocks from "../../../components/LoreBlocks.astro";
+import CitySearch from "../../../components/CitySearch.astro";
+import CityModules from "../../../components/CityModules.astro";
+import { cities } from "../../../lib/cities";
+import { getRenderedCityDocument } from "../../../lib/city-markdown";
+import { getWorldLoreAccess } from "../../../lib/world-lore-access";
+
+export const prerender = false;
+const { isUnlocked, loginError, redirect } = await getWorldLoreAccess(Astro);
+if (redirect) return redirect;
+const city = cities.find(item => item.id === Astro.params.city);
+if (!city) Astro.response.status = 404;
+const documents = isUnlocked && city ? await Promise.all(city.documents.map(async document => ({
+  ...document, ...await getRenderedCityDocument(city, document)
+}))) : [];
+const title = isUnlocked && city ? `${city.name} | Cities | Rangers Journal` : "World Lore | Rangers Journal";
+const topics = city ? [
+  { id: "modules", title: "Modules & progress", links: city.modules.map(module => ({ id: module.id, title: module.title })) },
+  ...(city.capitalRings.length ? [{ id: "capital-rings", title: "The seven rings", links: [] }] : []),
+  ...documents.map(document => ({ id: document.id, title: document.title, links:
+    ["college", "library"].includes(document.id) ? document.headings.filter(heading => heading.level === 2) : [] })),
+  ...(city.maps.length ? [{ id: "maps", title: "Maps & atlas", links: [] }] : []),
+  ...(city.landmarks ? [{ id: "landmarks", title: "Landmark index", links: [] }] : [])
+] : [];
+---
+<BaseLayout title={title} bodyClass="world-lore-page city-lore-page">
+  <link slot="head" rel="stylesheet" href="/css/noble-families.css" />
+  <link slot="head" rel="stylesheet" href="/css/cities.css" />
+  <main class={`world-lore-main${isUnlocked ? " is-unlocked" : " is-locked"}`} aria-labelledby="world-lore-title">
+    <div class="world-lore-backdrop" aria-hidden="true"><div class="world-lore-backdrop-image"></div><div class="world-lore-backdrop-vignette"></div></div>
+    {!isUnlocked ? <WorldLoreLock action={Astro.url.pathname} loginError={loginError} /> : city ? (
+      <div class="noble-family-record" data-city-record={city.id}>
+        <nav class="noble-family-breadcrumb" aria-label="Breadcrumb">
+          <a href="/WorldLore">World Lore</a><span aria-hidden="true">/</span>
+          <a href="/WorldLore#cities">Cities</a><span aria-hidden="true">/</span><span aria-current="page">{city.name}</span>
+        </nav>
+        <header class="noble-family-hero city-hero ui-surface">
+          <div>
+            <p class="recaps-kicker">DM session handbook · {city.kind}</p>
+            <h1 id="world-lore-title">{city.name}</h1>
+            <p class="noble-family-description"><LoreText text={city.summary} /></p>
+            <dl class="noble-family-facts">
+              {city.families.length > 0 && <div><dt>{city.id === "drakensport" ? "Noble houses in the capital" : "Ruling family"}</dt><dd class="city-family-links">{city.families.map(family => <a class="lore-entity-link" href={family.href}>{family.name}</a>)}</dd></div>}
+              <div><dt>Known for</dt><dd><LoreText text={city.specialty} /></dd></div>
+            </dl>
+            <nav class="city-quick-links" aria-label="Quick reference">
+              <a href="#modules">{city.modules.length} modules</a>
+              {documents.some(doc => doc.id === "college") && <a href="#college">The College</a>}
+              {documents.some(doc => doc.id === "library") && <a href="#library">Library</a>}
+              {documents.some(doc => doc.id === "npcs") && <a href="#npcs">People & NPCs</a>}
+              {documents.some(doc => doc.id === "shops") && <a href="#shops">Shops & stock</a>}
+              {documents.some(doc => doc.id === "current-events") && <a href="#current-events">Current events</a>}
+              {city.maps.length > 0 && <a href="#maps">Maps</a>}
+            </nav>
+          </div>
+        </header>
+        <CitySearch city={city.id} name={city.name} />
+        <div class="noble-family-layout">
+          <aside class="noble-family-contents ui-surface" aria-label="Choose handbook topics">
+            <label class="city-switch-label" for="city-switch">Change city</label>
+            <select id="city-switch" data-city-switch>{cities.map(item => <option value={item.href} selected={item.id === city.id}>{item.name}</option>)}</select>
+            <p class="recaps-kicker">Active topics</p>
+            <p class="city-topic-help">Check a topic to show its panel. Search always includes every topic.</p>
+            <div class="city-topic-tools" data-topic-tools hidden><button type="button" data-topics-all>Select all</button><button type="button" data-topics-clear>Clear</button></div>
+            <nav class="city-topic-checklist" aria-label="Topic checklist">
+              {topics.map(topic => <div class="city-topic-option">
+                <label class="city-topic-choice"><input type="checkbox" data-topic-toggle={topic.id} aria-controls={topic.id} checked={topic.id === "general-info"} disabled /><span>{topic.title}</span></label>
+                {topic.links.length > 0 && <details class="city-topic-subnav"><summary>{topic.id === "college" ? "Schools & professors" : topic.id === "library" ? "Exhibit & research" : "Module shortcuts"}</summary><nav aria-label={`${topic.title} shortcuts`}>{topic.links.map(link => <a href={`#${link.id}`}>{link.title}</a>)}</nav></details>}
+              </div>)}
+            </nav>
+            <p class="city-save-status" data-topic-status role="status">Enable JavaScript to choose topics. All notes remain available without it.</p>
+            <a class="noble-family-back" href="#city-handbook-search">Search all notes · Ctrl+K</a>
+            <p class="city-save-status" data-progress-status role="status">Enable JavaScript to save progress on this browser.</p>
+            <a class="noble-family-back" href="/WorldLore#cities">All cities</a>
+            <a class="noble-family-back" href="/WorldLore#noble-families">Noble families</a>
+          </aside>
+          <div class="noble-family-sections">
+            <div class="noble-family-controls" data-city-controls hidden><button type="button" data-city-expand>Expand all</button><button type="button" data-city-collapse>Collapse all</button></div>
+            <div class="city-empty-panel ui-surface" data-topic-empty hidden><h2>No topics selected</h2><p>Check a topic in the sidebar to build your session view, or search above to reveal a specific note.</p></div>
+            <CityModules city={city} />
+            {city.capitalRings.length > 0 && (
+              <details class="noble-family-section ui-surface" id="capital-rings" data-city-topic open>
+                <summary><h2>The seven rings</h2><span aria-hidden="true" class="noble-family-toggle">+</span></summary>
+                <div class="noble-family-section-body">{city.capitalRings.map(ring => <section class="noble-family-entry"><h3>{ring.title}</h3><LoreBlocks blocks={ring.blocks} /></section>)}</div>
+              </details>
+            )}
+            {documents.map(document => (
+              <details class="noble-family-section ui-surface" id={document.id} data-city-topic open={document.id === "general-info"} data-city-document={document.source}>
+                <summary><h2>{document.title}</h2><span aria-hidden="true" class="noble-family-toggle">+</span></summary>
+                <div class="noble-family-section-body city-document">
+                  {document.isEmpty && <p class="city-empty-note">No details have been recorded in this section yet.</p>}
+                  {!document.isEmpty && <nav class="city-jump-links" aria-label={`${document.title} sections`}>{document.headings.filter(heading => document.id === "shops" && city.id === "thalmyre" ? heading.group : document.id === "npcs" ? heading.level === 3 : heading.level === 2).map(heading => <a href={`#${heading.id}`}>{heading.title}</a>)}</nav>}
+                  <div set:html={document.html} />
+                </div>
+              </details>
+            ))}
+            {city.maps.length > 0 && <details class="noble-family-section ui-surface" id="maps" data-city-topic>
+              <summary><h2>Maps & atlas</h2><span aria-hidden="true" class="noble-family-toggle">+</span></summary>
+              <div class="noble-family-section-body city-map-grid">{city.maps.map(map => <figure>
+                <a href={map.href} target="_blank" rel="noopener" aria-label={`Open ${city.name}: ${map.title} map at full size`}><img src={map.href} alt={`${city.name}: ${map.title}`} loading="lazy" decoding="async" width="2048" height="2048" /></a>
+                <figcaption><LoreText text={map.title} /><a href={map.href} target="_blank" rel="noopener">Open full-size map ↗</a></figcaption>
+              </figure>)}</div>
+            </details>}
+            {city.landmarks && <details class="noble-family-section ui-surface" id="landmarks" data-city-topic>
+              <summary><h2>Landmark index</h2><span aria-hidden="true" class="noble-family-toggle">+</span></summary>
+              <div class="noble-family-section-body city-document">
+                <p><LoreText text={city.landmarks.distanceNote} /></p>
+                <p>Map dimensions: {city.landmarks.width} × {city.landmarks.height} pixels. North: {city.landmarks.north}.</p>
+                <div class="city-table-scroll" role="region" aria-label="City landmarks" tabindex="0"><table><thead><tr><th scope="col">No.</th><th scope="col">Landmark</th><th scope="col">Area</th><th scope="col">Source</th></tr></thead><tbody>{city.landmarks.landmarks.map(landmark => <tr><td>{landmark.n}</td><th scope="row"><LoreText text={landmark.name} /></th><td>{landmark.area}</td><td><LoreText text={landmark.source} /></td></tr>)}</tbody></table></div>
+                <details class="city-map-data"><summary>Full landmark data & map coordinates</summary><pre><code>{JSON.stringify(city.landmarks, null, 2)}</code></pre></details>
+              </div>
+            </details>}
+          </div>
+        </div>
+      </div>
+    ) : <section class="world-lore-lock ui-surface"><p class="recaps-kicker">Archive record not found</p><h1 id="world-lore-title">Unknown city</h1><p>This city is not in the archive.</p><a href="/WorldLore#cities">Return to Cities</a></section>}
+  </main>
+  <script>
+    import { initializeCityHandbook } from "../../../scripts/city-handbook";
+    import { initializeCityTopics } from "../../../scripts/city-topics";
+    initializeCityHandbook();
+    const root = document.querySelector<HTMLElement>("[data-city-record]");
+    if (root) initializeCityTopics(root);
+  </script>
+</BaseLayout>

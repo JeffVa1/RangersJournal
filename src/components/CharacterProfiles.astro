@@ -88,12 +88,12 @@ interface Character {
   detailPosition: string;
 }
 
-const profileModules = import.meta.glob("../content/character-profiles/*/profile.json", {
+const profileModules = import.meta.glob("../../content/character-profiles/**/profile.json", {
   eager: true
 });
 
 const imageModules = import.meta.glob<string>(
-  "../content/character-profiles/**/*.{png,jpg,jpeg,webp}",
+  "../../content/character-profiles/**/*.{png,jpg,jpeg,webp}",
   {
     eager: true,
     import: "default",

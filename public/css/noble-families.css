@@ -1,0 +1,85 @@
+/* Noble-family register and private house records. */
+.world-lore-main .lore-entity-link { color: #e8c98e; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.world-lore-main .lore-entity-link:hover { color: #fff0ca; }
+.world-lore-main .lore-entity-link:focus-visible { outline: 3px solid #e0bb75; outline-offset: 3px; }
+.noble-family-card { position: relative; }
+.noble-family-primary-link { color: inherit; text-decoration: none; }
+.noble-family-primary-link::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; }
+.noble-family-card .lore-entity-link { position: relative; z-index: 1; }
+.noble-family-card:focus-within { border-color: #e0bb75; }
+.noble-family-primary-link:focus-visible { outline: 3px solid #e0bb75; outline-offset: 4px; }
+.noble-family-group { margin: 2rem 0 2.8rem; }
+.noble-family-group > header { margin-bottom: 1rem; }
+.noble-family-group > header h3 { margin: 0 0 .45rem; font: 500 1.6rem Georgia, serif; }
+.noble-family-group > header p { margin: 0; color: #d1c9ba; font: 1rem/1.6 Georgia, serif; }
+.noble-family-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.noble-family-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; color: #f2ebdd; text-decoration: none; border-radius: 1rem; transition: border-color .18s, background-color .18s; }
+.noble-family-card:hover { border-color: #c4a46b; background-color: rgba(30, 24, 19, .92); }
+.noble-family-card:focus-visible, .noble-family-record a:focus-visible, .noble-family-record button:focus-visible, .noble-family-section summary:focus-visible { outline: 3px solid #e0bb75; outline-offset: 4px; }
+.noble-family-card-art { padding: 1.15rem; background: rgba(0, 0, 0, .3); border-bottom: 1px solid rgba(218, 191, 142, .18); }
+.noble-family-card-art img { display: block; width: 100%; height: 10rem; object-fit: contain; }
+.noble-family-card-body { display: flex; flex: 1; flex-direction: column; align-items: start; gap: .7rem; padding: 1.2rem; }
+.noble-family-card-body h4 { margin: 0; font: 500 1.5rem/1.2 Georgia, serif; }
+.noble-family-card-body p { margin: 0; font: 1rem/1.6 Georgia, serif; letter-spacing: 0; color: #e1d8c8; }
+.noble-family-card-body .noble-family-card-lineage { font: .76rem/1.5 Arial, sans-serif; color: #c9b082; }
+.noble-family-card-link { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: auto; padding-top: .9rem; color: #e3c792; font: .82rem/1.4 Arial, sans-serif; }
+.noble-family-record { max-width: 72rem; margin: 0 auto; min-width: 0; }
+.noble-family-breadcrumb { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.3rem; font: .82rem/1.6 Arial, sans-serif; color: #c9bfae; }
+.noble-family-breadcrumb a, .noble-family-contents a { color: #ead8b4; text-decoration: none; }
+.noble-family-breadcrumb a:hover, .noble-family-contents a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.noble-family-hero { display: grid; grid-template-columns: 12rem minmax(0, 1fr); align-items: center; gap: 2rem; padding: 2rem; border-radius: 1.3rem; }
+.noble-family-hero > img { display: block; width: 100%; height: auto; object-fit: contain; }
+.noble-family-hero h1 { margin: .65rem 0 1rem; font: 500 clamp(2rem, 4vw, 3.6rem)/1.1 Georgia, serif; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.noble-family-description { margin: 0; max-width: 48rem; color: #e1d8c8; font: 1.1rem/1.65 Georgia, serif; letter-spacing: 0; }
+.noble-family-facts { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.4rem 0; }
+.noble-family-facts dt { color: #c7b188; font: .72rem/1.6 Arial, sans-serif; }
+.noble-family-facts dd { margin: .2rem 0 0; color: #f2ebdd; font: 1rem/1.5 Georgia, serif; }
+.noble-family-status { margin: 0; padding-top: 1rem; border-top: 1px solid rgba(218, 191, 142, .2); color: #d3cabc; font: .95rem/1.6 Georgia, serif; letter-spacing: 0; }
+.noble-family-status strong { display: block; margin-bottom: .2rem; color: #c7b188; font: .72rem/1.6 Arial, sans-serif; }
+.noble-family-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.4rem; align-items: start; margin-top: 1.5rem; }
+.noble-family-contents { padding: 1.2rem; border-radius: 1rem; position: sticky; top: 1rem; }
+.noble-family-contents nav { display: grid; gap: .65rem; margin: 1rem 0 1.3rem; }
+.noble-family-contents a { font: .91rem/1.5 Georgia, serif; letter-spacing: 0; }
+.noble-family-back { display: block; padding-top: 1rem; border-top: 1px solid rgba(218, 191, 142, .2); }
+.noble-family-sections { min-width: 0; }
+.noble-family-controls { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.noble-family-controls[hidden] { display: none; }
+.noble-family-controls button { padding: .6rem .9rem; border: 1px solid rgba(218, 191, 142, .35); border-radius: 999px; background: rgba(0, 0, 0, .5); color: #ead8b4; font: .78rem/1.3 Arial, sans-serif; cursor: pointer; }
+.noble-family-controls button:hover { border-color: #dcb775; background: rgba(56, 42, 24, .6); }
+.noble-family-section { overflow: hidden; border-radius: 1rem; margin-bottom: 1rem; scroll-margin-top: 1.5rem; }
+.noble-family-section summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.5rem; list-style: none; cursor: pointer; }
+.noble-family-section summary::-webkit-details-marker { display: none; }
+.noble-family-section summary h2 { margin: 0; color: #f1e5cc; font: 500 1.5rem/1.3 Georgia, serif; letter-spacing: 0; }
+.noble-family-toggle { flex-shrink: 0; color: #dcb775; font: 1.4rem/1 Arial, sans-serif; }
+.noble-family-section[open] .noble-family-toggle { font-size: 0; }
+.noble-family-section[open] .noble-family-toggle::after { content: "−"; font: 1.4rem/1 Arial, sans-serif; }
+.noble-family-section[open] summary { border-bottom: 1px solid rgba(218, 191, 142, .16); }
+.noble-family-section-body { padding: .3rem 1.5rem 1.4rem; color: #e1d8c8; font: 1.04rem/1.8 Georgia, serif; letter-spacing: 0; overflow-wrap: anywhere; }
+.noble-family-section-body p { margin: 1rem 0 0; }
+.noble-family-section-body ul { margin: 1rem 0 0; padding-left: 1.3rem; }
+.noble-family-section-body li + li { margin-top: .65rem; }
+.noble-family-entry { margin-top: 1.5rem; }
+.noble-family-entry + .noble-family-entry { border-top: 1px solid rgba(218, 191, 142, .16); padding-top: 1.35rem; }
+.noble-family-entry h3 { margin: 0; color: #efd5a4; font: 500 1.18rem/1.5 Georgia, serif; }
+@media (max-width: 1050px) {
+  .noble-family-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .noble-family-layout { grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; }
+}
+@media (max-width: 720px) {
+  .noble-family-layout { grid-template-columns: minmax(0, 1fr); }
+  .noble-family-contents { position: static; }
+  .noble-family-contents nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .noble-family-hero { grid-template-columns: 7rem minmax(0, 1fr); padding: 1.2rem; gap: 1rem; }
+  .noble-family-hero .recaps-kicker { font-size: .65rem; }
+  .noble-family-description { font-size: 1rem; }
+}
+@media (max-width: 520px) {
+  .noble-family-grid { grid-template-columns: minmax(0, 1fr); }
+  .noble-family-hero { grid-template-columns: minmax(0, 1fr); }
+  .noble-family-hero > img { width: 8rem; margin: 0 auto; }
+  .noble-family-contents nav { grid-template-columns: minmax(0, 1fr); }
+  .noble-family-section summary { padding: 1.1rem; }
+  .noble-family-section summary h2 { font-size: 1.3rem; }
+  .noble-family-section-body { padding: .2rem 1.1rem 1.2rem; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .noble-family-card { transition: none; } }

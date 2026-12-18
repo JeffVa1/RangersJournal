@@ -107,7 +107,7 @@ const getSynopsisPath = (book) => {
     return book.cover.replace(/\/pages\/[^/]+$/, "/synopsis.txt");
   }
 
-  return `assets/books/${book?.id ?? "book"}/synopsis.txt`;
+  return `/data/books/${book?.id ?? "book"}/synopsis.txt`;
 };
 
 const parseSynopsis = (text) => {

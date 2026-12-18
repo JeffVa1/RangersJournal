@@ -1,0 +1,218 @@
+{
+  "createdAt": "2026-09-28T02:55:18.877Z",
+  "application": "Pixel Foundry",
+  "artworkGeneration": "Built-in image generation using the current campaign portraits as visual references",
+  "rendererErrors": [],
+  "characters": [
+    {
+      "name": "Rellim",
+      "project": "Rellim.pxf",
+      "width": 1024,
+      "height": 1536,
+      "layers": [
+        "Rellim illustration"
+      ],
+      "nativeBytes": 8389309,
+      "layerHash": "249146e024d2d9c05f7caf56cf2bbe24de778e9fc0f13bedfe9803a49fe960ab",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "f5ada9228fee784e2b548b312999ab1da4014d5b957c44c2f2c5dccf23146f48",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Rellim-2048x3072.png",
+          "width": 2048,
+          "height": 3072,
+          "bytes": 4946446,
+          "sha256": "67f9a53898d9af43550d15d7b1482e6a511bbc0dfc481665823307bdce7dd80b",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Rellim-4096x6144.png",
+          "width": 4096,
+          "height": 6144,
+          "bytes": 6060164,
+          "sha256": "0c3a55e8efdc6a84bdaec7d4dabfa5af58efe416bf2be7171b7f655f7546bf06",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ace",
+      "project": "Ace.pxf",
+      "width": 1024,
+      "height": 1536,
+      "layers": [
+        "Ace illustration"
+      ],
+      "nativeBytes": 8389303,
+      "layerHash": "7e53a026e18cde44309fe4bc7c4c0542b98b7107548b1726345ac233eeea0387",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "99ae8adec64245a142041edc75f94531176a5a4ddd4e2fb87f969f51df3662fc",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Ace-2048x3072.png",
+          "width": 2048,
+          "height": 3072,
+          "bytes": 5333063,
+          "sha256": "5552edbf3d9a53e84052064d18f19fd1549a0d345e24ec89248a8c3aca4d13f3",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Ace-4096x6144.png",
+          "width": 4096,
+          "height": 6144,
+          "bytes": 6320151,
+          "sha256": "59c62b002e62719981570de80508ffc1494fec10b764b68c6f68b92eb10bf8ee",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kaelthar",
+      "project": "Kaelthar.pxf",
+      "width": 1024,
+      "height": 1536,
+      "layers": [
+        "Kaelthar illustration"
+      ],
+      "nativeBytes": 8389313,
+      "layerHash": "7d15d0a48e9a74adb02dcc198277e7269937ee0df6921688a70e4769d959ad40",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "4cb8d3f65743702da646643294ffa4e06e3a9e484892db863e960ff874da32b2",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Kaelthar-2048x3072.png",
+          "width": 2048,
+          "height": 3072,
+          "bytes": 5378706,
+          "sha256": "b213c720c0efb9b7aa765aefa1764cb36368b0f73a4a93aa62c3e106fbfd1ba9",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Kaelthar-4096x6144.png",
+          "width": 4096,
+          "height": 6144,
+          "bytes": 6379719,
+          "sha256": "b7c5865a5073407f2c5e508074eaf6fbb4024fe62b3cf4f5a04592271ea94675",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Elyndor",
+      "project": "Elyndor.pxf",
+      "width": 1024,
+      "height": 1536,
+      "layers": [
+        "Elyndor illustration"
+      ],
+      "nativeBytes": 8389311,
+      "layerHash": "2a33e8877c93b1c2cc72b5c8916cf5a97576c29fc76d9acc759ac4f731c6b53f",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "e8335fda9930937e4f58a6ae8b1dfb8055ad6073fda94eecef416f9f4f733405",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Elyndor-2048x3072.png",
+          "width": 2048,
+          "height": 3072,
+          "bytes": 5259869,
+          "sha256": "353acaa05b3b9180788449c7d78fc615c7a71de8c01960355c04ef19c62d7cb2",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Elyndor-4096x6144.png",
+          "width": 4096,
+          "height": 6144,
+          "bytes": 6281152,
+          "sha256": "96c24d53c653964539cb5067801a4e81f58bf951546826c6bce8e3206d9d4578",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evander",
+      "project": "Evander.pxf",
+      "width": 1024,
+      "height": 1536,
+      "layers": [
+        "Evander illustration"
+      ],
+      "nativeBytes": 8389311,
+      "layerHash": "abd7196e0614dd2bf72982bc553db717c79b46973c386f6764778c1ee424d2b8",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "3d344a08589f2ba3440d79507e21047b9585090c3f15febc2996db4fa64c889c",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Evander-2048x3072.png",
+          "width": 2048,
+          "height": 3072,
+          "bytes": 5195654,
+          "sha256": "990e87b3dc5b51b584a558088b11b20f778904e94640beb6ec2cdae389d0cd27",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Evander-4096x6144.png",
+          "width": 4096,
+          "height": 6144,
+          "bytes": 6256282,
+          "sha256": "4c8c695ca6452fb277df8b54931295cb90b9209dc82a28ed7d63653d21cad938",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    }
+  ]
+}

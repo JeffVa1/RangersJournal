@@ -1,0 +1,151 @@
+{
+  "checkedAt": "2026-09-27T23:38:14.5860654-04:00",
+  "count": 12,
+  "visualReview": "All 12 family names, principal devices, and full-image compositions reviewed. Drevik background artifact corrected with ImageGen.",
+  "files": [
+    {
+      "house": "Veynar",
+      "file": "house-veynar.png",
+      "seat": "Ebonmere",
+      "lineage": "Black",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3027778,
+      "sha256": "F527B63044EC3DB66B162F02CFC530751E22780B72BBC1751287BD09EBF0A426",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Drakov",
+      "file": "house-drakov.png",
+      "seat": "Silverhold",
+      "lineage": "Red",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3245429,
+      "sha256": "B52D4C97DE218CF902F1084ABD0B523559EC1FC9A05D7C495FDF26E4BF572F11",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Ardyne",
+      "file": "house-ardyne.png",
+      "seat": "Thalmyre",
+      "lineage": "Blue",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3118654,
+      "sha256": "B3670F01ED2FD32EDBE375FFC3502673F095B030D451FCB783C3F89ED8161CAB",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Caelthorne",
+      "file": "house-caelthorne.png",
+      "seat": "Ravenshade",
+      "lineage": "Green",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3212115,
+      "sha256": "B81FDEF85ECECDFD7A7A89A25FDE7400D0D967A2CA4E8B2A09CC950DBC984618",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Solmyre",
+      "file": "house-solmyre.png",
+      "seat": "Brightmarch",
+      "lineage": "Gold",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3115121,
+      "sha256": "9626DCE76AED2373DB7466AB7015948089D26675A6D0E09CB70D0836A7D97D15",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Gravenforge",
+      "file": "house-gravenforge.png",
+      "seat": "Ironwell",
+      "lineage": "Bronze",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3151201,
+      "sha256": "03B4FB179BD247A05BC9BF8628137301970ED9263308DCA07AAF44586150D85F",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Elowen",
+      "file": "house-elowen.png",
+      "seat": "Drakensport",
+      "lineage": "Silver",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3124072,
+      "sha256": "DFEE809B2D156EE5E57E9E101A298BF6DD7BD0FAB3B8914593A688F15A74582E",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Marrak",
+      "file": "house-marrak.png",
+      "seat": "Drakensport",
+      "lineage": "White",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3127901,
+      "sha256": "BD8BF9941E3FA18EBC98D2C0D288BAA799F852EA91F53B458DEBE241BD4E06FF",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Thalos",
+      "file": "house-thalos.png",
+      "seat": "Drakensport",
+      "lineage": "Copper",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3060328,
+      "sha256": "291886F8BBE3879D8C100D8BB5D80E84DE5500DC11B866E65DC4A61082540EAB",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Fenwick",
+      "file": "house-fenwick.png",
+      "seat": "Drakensport",
+      "lineage": "Brass",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3035597,
+      "sha256": "DB07DD792D89F6B7467A4ED52E6ACAC27ED184C551BD71DFBF3D42F45DFE477A",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Nytheris",
+      "file": "house-nytheris.png",
+      "seat": "Drakensport",
+      "lineage": "Emerald",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3088238,
+      "sha256": "254279E753BEC3D0190C8393B08AC1473382A294FF6BA25C9A98AFED0495F2F7",
+      "matchesGenerationSource": true
+    },
+    {
+      "house": "Drevik",
+      "file": "house-drevik.png",
+      "seat": "Drakensport",
+      "lineage": "Rust",
+      "width": 1254,
+      "height": 1254,
+      "pixelFormat": "Format24bppRgb",
+      "bytes": 3112473,
+      "sha256": "9B4CF3E777419B18A534706FF40D2D68E88978432EDD17AC2B1896CBE2F8D436",
+      "matchesGenerationSource": true
+    }
+  ]
+}

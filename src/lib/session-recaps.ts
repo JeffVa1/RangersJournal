@@ -1,5 +1,8 @@
-import part1Markdown from "../content/session-recaps/part-1.md?raw";
-import part2Markdown from "../content/session-recaps/part-2.md?raw";
+import recapConfig from "../../content/session-recaps/arcs.json";
+import part1Markdown from "../../content/session-recaps/part-1.md?raw";
+import part2Markdown from "../../content/session-recaps/part-2.md?raw";
+import part3Markdown from "../../content/session-recaps/part-3.md?raw";
+import part4Markdown from "../../content/session-recaps/part-4.md?raw";
 
 export interface RecapParagraph {
   text: string;
@@ -51,6 +54,19 @@ interface RecapArcSource {
   markdown: string;
 }
 
+interface RecapArcConfig {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  volumeLabel: string;
+  description: string;
+  sourceFile: string;
+  bookId: string;
+  cover: string;
+  background: string;
+  color: string;
+}
+
 interface DraftSection {
   title: string;
   lines: string[];
@@ -67,37 +83,6 @@ interface DraftSession {
   title: string;
 }
 
-const arcSources: RecapArcSource[] = [
-  {
-    slug: "part-1",
-    title: "The Lost Scroll",
-    shortTitle: "Part I",
-    volumeLabel: "Vol I",
-    description:
-      "The first road from Drakensport into the hidden legacy of Irillis.",
-    sourceFile: "src/content/session-recaps/part-1.md",
-    bookId: "book1",
-    cover: "/assets/books/book1/book_assets/cover.png",
-    background: "/assets/books/book1/background.png",
-    color: "#d60000",
-    markdown: part1Markdown
-  },
-  {
-    slug: "part-2",
-    title: "The Pit",
-    shortTitle: "Part II",
-    volumeLabel: "Vol II",
-    description:
-      "The road into Ironwell, the depths of the Pit, and the first foothold of a wider rebellion.",
-    sourceFile: "src/content/session-recaps/part-2.md",
-    bookId: "book2",
-    cover: "/assets/books/book2/book_assets/cover.png",
-    background: "/assets/books/book2/background.png",
-    color: "#9900d1",
-    markdown: part2Markdown
-  }
-];
-
 interface RedactionRange {
   sourceFile: string;
   startLine: number;
@@ -105,35 +90,37 @@ interface RedactionRange {
   label: string;
 }
 
+interface RecapConfig {
+  arcs: RecapArcConfig[];
+  redactions: RedactionRange[];
+}
+
+const markdownBySourceFile: Record<string, string> = {
+  "content/session-recaps/part-1.md": part1Markdown,
+  "content/session-recaps/part-2.md": part2Markdown,
+  "content/session-recaps/part-3.md": part3Markdown,
+  "content/session-recaps/part-4.md": part4Markdown
+};
+
+const { arcs, redactions } = recapConfig as RecapConfig;
+
+const arcSources: RecapArcSource[] = arcs.map((source) => {
+  const markdown = markdownBySourceFile[source.sourceFile];
+
+  if (!markdown) {
+    throw new Error(`No recap markdown registered for ${source.sourceFile}`);
+  }
+
+  return {
+    ...source,
+    markdown
+  };
+});
+
 const redactionNotice = (label: string) =>
   `[Redacted for player-facing publication: ${label}.]`;
 
-const selectedRedactions: RedactionRange[] = [
-  {
-    sourceFile: "src/content/session-recaps/part-1.md",
-    startLine: 41,
-    endLine: 47,
-    label: "private character vision"
-  },
-  {
-    sourceFile: "src/content/session-recaps/part-2.md",
-    startLine: 255,
-    endLine: 256,
-    label: "Shattered Seraph lore"
-  },
-  {
-    sourceFile: "src/content/session-recaps/part-2.md",
-    startLine: 323,
-    endLine: 339,
-    label: "private Dominion bargain"
-  },
-  {
-    sourceFile: "src/content/session-recaps/part-2.md",
-    startLine: 131,
-    endLine: 131,
-    label: "Nullite lore"
-  }
-];
+const selectedRedactions = redactions;
 
 const slugify = (value: string) =>
   value
