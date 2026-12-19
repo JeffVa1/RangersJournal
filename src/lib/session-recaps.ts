@@ -174,11 +174,7 @@ const getSessionRange = (sessions: RecapSession[]) => {
     return "No sessions";
   }
 
-  if (first === last) return `Session ${first}`;
-
-  const extras = sessions.map(({ number }) => number).filter((number) => !Number.isInteger(number));
-  const range = `Sessions ${first}–${last}`;
-  return extras.length ? `${range} (including ${extras.join(", ")})` : range;
+  return first === last ? `Session ${first}` : `Sessions ${first}–${last}`;
 };
 
 const parseArc = (source: RecapArcSource): RecapArc => {
