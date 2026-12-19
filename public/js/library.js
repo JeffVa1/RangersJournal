@@ -50,7 +50,7 @@ let readerResizeObserver = null;
 const SPREAD_ASPECT_RATIO = 3540 / 2580;
 
 const encodeAssetUrl = (path) =>
-  typeof path === "string" && path.trim() ? encodeURI(path) : "";
+  typeof path === "string" && path.trim() ? new URL(path, window.location.origin).href : "";
 
 const getAlternateImagePath = (path) => {
   if (typeof path !== "string" || !path.trim()) {
@@ -187,6 +187,9 @@ const setBackground = (book) => {
 };
 
 const setAriaView = (view) => {
+  galleryGrid?.closest(".library-gallery")?.toggleAttribute("inert", view !== "gallery");
+  detail?.toggleAttribute("inert", view !== "detail");
+  reader?.toggleAttribute("inert", view !== "reader");
   detail?.setAttribute("aria-hidden", String(view !== "detail"));
   reader?.setAttribute("aria-hidden", String(view !== "reader"));
 };
@@ -259,6 +262,7 @@ const applyView = ({ view, bookId }) => {
 
   app.dataset.view = view;
   app.dataset.activeBook = activeBook?.id ?? "";
+  app.style.setProperty("--book-color", activeBook?.color || "transparent");
   setAriaView(view);
   setBackground(activeBook);
 
@@ -358,6 +362,7 @@ const applySynopsisParagraphs = (book, paragraphs) => {
 
   synopsisContent.dataset.bookId = book.id;
   synopsisContent.replaceChildren(...paragraphs.map(createParagraph));
+  synopsisContent.parentElement.scrollTop = 0;
 };
 
 const prepareDetailContent = (book, paragraphs) => {
@@ -696,7 +701,8 @@ const updateReaderControls = (viewOverride) => {
     );
     const start = Math.min(...interiorEntries.map((entry) => entry.pageNumber));
     const end = Math.max(...interiorEntries.map((entry) => entry.pageNumber));
-    readerIndicator.textContent = `Pages ${start}-${end} of ${activeReaderInteriorPageCount}`;
+    const label = start === end ? `Page ${start}` : `Pages ${start}-${end}`;
+    readerIndicator.textContent = `${label} of ${activeReaderInteriorPageCount}`;
   }
 
   readerPrev.disabled = readerIsTurning;
@@ -1110,6 +1116,7 @@ const createBookCard = (book) => {
   card.className = "library-book-card";
   card.type = "button";
   card.dataset.bookId = book.id;
+  card.style.setProperty("--book-color", book.color || "transparent");
   card.setAttribute("aria-label", `Open ${book.title}`);
 
   const image = document.createElement("span");
@@ -1135,7 +1142,7 @@ const createBookCard = (book) => {
 
 const init = async () => {
   try {
-    const books = (await loadBooks()).slice(0, 2);
+    const books = await loadBooks();
     books.forEach((book) => booksById.set(book.id, book));
     galleryGrid?.replaceChildren(...books.map(createBookCard));
     syncFromLocation();

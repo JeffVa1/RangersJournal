@@ -409,12 +409,13 @@ img {
 }
 
 .library-gallery-grid {
-  width: min(72rem, 78vw);
+  width: min(88rem, 84vw);
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-columns: repeat(2, minmax(16rem, 1fr));
-  gap: clamp(2.75rem, 6vw, 5rem);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
   align-items: stretch;
 }
 
@@ -457,6 +458,10 @@ img {
     transform var(--motion-slow);
 }
 
+.library-book-card[data-book-id="book3"] .library-book-image {
+  background-position: 78% center;
+}
+
 .library-book-card:hover .library-book-image,
 .library-book-card:focus-visible .library-book-image {
   filter: saturate(1.05) brightness(1);
@@ -476,12 +481,12 @@ img {
 .library-book-overlay {
   position: relative;
   z-index: 2;
-  width: min(15.5rem, 68%);
+  width: min(15.5rem, 80%);
   min-height: clamp(17rem, 43vh, 29rem);
-  padding: clamp(2.1rem, 5vh, 4rem) 1.5rem;
+  padding: clamp(2.1rem, 5vh, 4rem) 1rem;
   border: 1px solid var(--surface-border);
   border-radius: var(--surface-radius-small);
-  background: var(--surface-bg);
+  background: color-mix(in srgb, var(--book-color) 10%, var(--surface-bg));
   box-shadow: var(--surface-shadow);
   backdrop-filter: var(--surface-blur);
   display: grid;
@@ -495,7 +500,7 @@ img {
 .library-book-title {
   display: block;
   max-inline-size: 9.5rem;
-  font-size: 2.4rem;
+  font-size: clamp(1.85rem, 2.85vw, 2.4rem);
   line-height: 1.02;
   text-align: center;
   text-wrap: balance;
@@ -541,7 +546,7 @@ img {
   padding: clamp(2rem, 4vw, 4rem);
   border: 1px solid var(--surface-border);
   border-radius: var(--surface-radius);
-  background: var(--surface-bg-strong);
+  background: color-mix(in srgb, var(--book-color) 6%, var(--surface-bg-strong));
   box-shadow: var(--surface-shadow-strong);
   backdrop-filter: var(--surface-blur);
   overflow: auto;

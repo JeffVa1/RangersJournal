@@ -24,5 +24,18 @@
     "manifest": "/data/books/book2/manifest.json",
     "synopsis": "/data/books/book2/synopsis.txt",
     "color": "#9900d1"
+  },
+  {
+    "id": "book3",
+    "title": "The Black City",
+    "volumeLabel": "Vol III",
+    "background": "assets/books/book3/background.png",
+    "cover": "assets/books/book3/book_assets/cover.png",
+    "frontCover": "assets/books/book3/book_assets/cover.png",
+    "backCover": "assets/books/book3/book_assets/end-cover.png",
+    "spine": "assets/books/book3/book_assets/spine.png",
+    "manifest": "/data/books/book3/manifest.json",
+    "synopsis": "/data/books/book3/synopsis.txt",
+    "color": "#383838"
   }
 ]
