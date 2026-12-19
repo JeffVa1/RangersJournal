@@ -23,6 +23,18 @@
       "cover": "/assets/books/book2/book_assets/cover.png",
       "background": "/assets/books/book2/background.png",
       "color": "#9900d1"
+    },
+    {
+      "slug": "part-3",
+      "title": "The Black City",
+      "shortTitle": "Part III",
+      "volumeLabel": "Vol III",
+      "description": "From the Harvest Festival to the Victory Pits, the Fifth Flame uncovers a plot against the heir of House Veynar.",
+      "sourceFile": "content/session-recaps/part-3.md",
+      "bookId": "book3",
+      "cover": "/assets/books/book3/book_assets/cover.png",
+      "background": "/assets/books/book3/background.png",
+      "color": "#383838"
     }
   ],
   "redactions": [
@@ -49,6 +61,36 @@
       "startLine": 131,
       "endLine": 131,
       "label": "Nullite lore"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-3.md",
+      "startLine": 17,
+      "endLine": 17,
+      "label": "private patron warning"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-3.md",
+      "startLine": 456,
+      "endLine": 456,
+      "label": "private message"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-3.md",
+      "startLine": 915,
+      "endLine": 923,
+      "label": "private offer"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-3.md",
+      "startLine": 1167,
+      "endLine": 1169,
+      "label": "private command"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-3.md",
+      "startLine": 1181,
+      "endLine": 1185,
+      "label": "private bargain"
     }
   ]
 }

@@ -106,6 +106,7 @@ const otherArcs = recapArcs.filter((item) => item.slug !== arc.slug);
                 <header class="recap-session-header">
                   <p>{session.date}</p>
                   <h2>{session.title}</h2>
+                  {session.subtitle && <p>{session.subtitle}</p>}
                 </header>
 
                 <div class="recap-section-list">
@@ -175,7 +176,7 @@ const otherArcs = recapArcs.filter((item) => item.slug !== arc.slug);
       const scrollToSession = (sessionId, smooth = false) => {
         const activeSession = sessions.find((session) => session.id === sessionId);
         const activeNavLink = sessionNavLinks.find(
-          (link) => link.getAttribute("data-recap-session-nav") === sessionId
+          (link) => link.getAttribute("data-recap-session-nav") === sessionId && link.getClientRects().length > 0
         );
 
         activeSession?.scrollIntoView({

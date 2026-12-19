@@ -19,6 +19,7 @@ export interface RecapSession {
   number: number;
   date: string;
   title: string;
+  subtitle?: string;
   anchor: string;
   sections: RecapSection[];
 }
@@ -77,11 +78,7 @@ interface ParsedSectionDraft {
   paragraphs: RecapParagraph[];
 }
 
-interface DraftSession {
-  number: number;
-  date: string;
-  title: string;
-}
+type DraftSession = Omit<RecapSession, "anchor" | "sections">;
 
 interface RedactionRange {
   sourceFile: string;
@@ -177,7 +174,11 @@ const getSessionRange = (sessions: RecapSession[]) => {
     return "No sessions";
   }
 
-  return first === last ? `Session ${first}` : `Sessions ${first}-${last}`;
+  if (first === last) return `Session ${first}`;
+
+  const extras = sessions.map(({ number }) => number).filter((number) => !Number.isInteger(number));
+  const range = `Sessions ${first}–${last}`;
+  return extras.length ? `${range} (including ${extras.join(", ")})` : range;
 };
 
 const parseArc = (source: RecapArcSource): RecapArc => {
@@ -199,6 +200,13 @@ const parseArc = (source: RecapArcSource): RecapArc => {
         title: activeSection.title,
         paragraphs
       });
+    } else if (
+      activeSession &&
+      activeSection.title !== "Recap" &&
+      draftSections.every((section) => section.title === "Recap")
+    ) {
+      // A standalone heading before the first scene names the whole session.
+      activeSession.subtitle ??= activeSection.title;
     }
 
     activeSection = null;
@@ -230,10 +238,10 @@ const parseArc = (source: RecapArcSource): RecapArc => {
   };
 
   lines.forEach((line) => {
-    const sessionMatch = line.match(/^##\s+Session\s+(\d+)\s+-\s+(.+)$/);
+    const sessionMatch = line.match(/^##\s+Session\s+(\d+(?:\.\d+)?)\s+-\s+(.+)$/);
     if (sessionMatch) {
       flushSession();
-      const number = Number.parseInt(sessionMatch[1] ?? "", 10);
+      const number = Number(sessionMatch[1]);
       activeSession = {
         number,
         date: sessionMatch[2]?.trim() ?? "",

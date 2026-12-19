@@ -1881,9 +1881,9 @@ img {
 
 .recaps-arc-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.35rem;
-  width: min(72rem, 100%);
+  width: min(82rem, 100%);
 }
 
 .recaps-arc-card {
@@ -1982,6 +1982,33 @@ img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+@media (min-width: 1081px) {
+  .recaps-arc-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 1.1rem;
+    text-align: center;
+  }
+
+  .recaps-arc-cover {
+    grid-row: 1;
+    width: clamp(7rem, 16vh, 10rem);
+  }
+
+  .recaps-arc-copy {
+    gap: 0.65rem;
+  }
+
+  .recaps-arc-title {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+  }
+
+  .recaps-arc-description {
+    min-height: 4.26em;
+    text-wrap: balance;
+  }
 }
 
 .recaps-detail-header {
@@ -3583,7 +3610,16 @@ img {
     box-shadow: var(--surface-shadow);
     backdrop-filter: var(--surface-blur);
     overflow-x: auto;
+    min-width: 0;
     scrollbar-width: none;
+  }
+
+  .recaps-mobile-session-nav a[href*="."] {
+    flex-basis: 3.6em;
+  }
+
+  .recap-session {
+    scroll-margin-top: calc(4.25rem + var(--safe-top));
   }
 
   .recaps-mobile-session-nav::-webkit-scrollbar {
