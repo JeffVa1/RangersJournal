@@ -412,14 +412,6 @@ const getReaderAssets = (book, manifest) => {
     });
   });
 
-  if (manifest.endPage) {
-    contentPages.push({
-      type: "end",
-      src: manifest.endPage,
-      side: "left"
-    });
-  }
-
   const displayPages = [{ type: "guard", guardRole: "front-cover" }];
   if (manifest.titlePage) {
     displayPages.push(
@@ -437,14 +429,14 @@ const getReaderAssets = (book, manifest) => {
   );
 
   if (manifest.endPage) {
-    if ((displayPages.length + 1) % 2 !== 0) {
-      displayPages.push({ type: "guard", guardRole: "before-end" });
+    // Interior pages start on the left. An odd last page faces the closing art.
+    const side = interiorPages.length % 2 === 1 ? "right" : "left";
+    const endPage = { type: "end", src: manifest.endPage, side };
+    contentPages.push(endPage);
+    displayPages.push(endPage);
+    if (side === "left") {
+      displayPages.push({ type: "guard", guardRole: "end-right" });
     }
-
-    displayPages.push(
-      { type: "end", src: manifest.endPage, side: "left" },
-      { type: "guard", guardRole: "end-right" }
-    );
   }
 
   displayPages.push({ type: "guard", guardRole: "back-cover" });
@@ -693,7 +685,7 @@ const updateReaderControls = (viewOverride) => {
 
   if (isTitleView(visibleContentEntries)) {
     readerIndicator.textContent = "Title Page";
-  } else if (isEndView(visibleContentEntries)) {
+  } else if (isEndView(visibleContentEntries) && visibleContentEntries.length === 1) {
     readerIndicator.textContent = "End Page";
   } else {
     const interiorEntries = visibleContentEntries.filter(
