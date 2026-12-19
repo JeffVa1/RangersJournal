@@ -1,0 +1,530 @@
+{
+  "title": "Ebonmere · City & Gods Wood",
+  "width": 2048,
+  "height": 2048,
+  "north": "up",
+  "distanceNote": "Illustrative city plan. Witch cave distance compressed; only the woodland fringe shown.",
+  "geography": {
+    "x": 685,
+    "y": 1085,
+    "rx": 470,
+    "ry": 460
+  },
+  "landmarks": [
+    {
+      "n": 1,
+      "name": "House Veynar Estate / Keep",
+      "x": 680,
+      "y": 1024,
+      "w": 162,
+      "h": 152,
+      "kind": "palace",
+      "marker": [
+        680,
+        1118
+      ],
+      "area": "central",
+      "source": "general-info.md; guilds.md; recaps 17–25"
+    },
+    {
+      "n": 2,
+      "name": "Marshal’s Office & Keep",
+      "x": 552,
+      "y": 1160,
+      "w": 101,
+      "h": 93,
+      "kind": "marshal",
+      "marker": [
+        553,
+        1220
+      ],
+      "area": "central",
+      "source": "general-info.md; recaps 13, 16, 21"
+    },
+    {
+      "n": 3,
+      "name": "The Ebon Bank",
+      "x": 828,
+      "y": 1148,
+      "w": 106,
+      "h": 79,
+      "kind": "bank",
+      "marker": [
+        830,
+        1198
+      ],
+      "area": "central",
+      "source": "general-info.md; shops.md; recap 12"
+    },
+    {
+      "n": 4,
+      "name": "Merchants Guild · Trade Hall",
+      "x": 729,
+      "y": 1254,
+      "w": 133,
+      "h": 49,
+      "kind": "hall",
+      "marker": [
+        729,
+        1293
+      ],
+      "area": "central",
+      "source": "guilds.md; recaps 17, 21"
+    },
+    {
+      "n": 5,
+      "name": "Mages Guild · Vacant",
+      "x": 535,
+      "y": 947,
+      "w": 94,
+      "h": 87,
+      "kind": "mage",
+      "marker": [
+        535,
+        1003
+      ],
+      "area": "central",
+      "source": "guilds.md; user central placement"
+    },
+    {
+      "n": 6,
+      "name": "Church of the God-King",
+      "x": 817,
+      "y": 929,
+      "w": 79,
+      "h": 105,
+      "kind": "church",
+      "marker": [
+        817,
+        994
+      ],
+      "area": "central",
+      "source": "general-info.md; guilds.md"
+    },
+    {
+      "n": 7,
+      "name": "Chronozar Home · Kaelthar",
+      "x": 397,
+      "y": 1328,
+      "w": 28,
+      "h": 32,
+      "kind": "house",
+      "marker": [
+        397,
+        1358
+      ],
+      "area": "inner-southwest",
+      "color": "#a1514e",
+      "source": "user correction: ordinary house in southwest inner ring; recaps 12–13"
+    },
+    {
+      "n": 8,
+      "name": "Whimsical Willow · Otto",
+      "x": 1060,
+      "y": 1088,
+      "w": 49,
+      "h": 43,
+      "kind": "magic",
+      "marker": [
+        1060,
+        1123
+      ],
+      "area": "inner-east",
+      "source": "user eastern placement; shops.md; recap 12"
+    },
+    {
+      "n": 9,
+      "name": "Quiet Current · Couriers",
+      "x": 761,
+      "y": 1470,
+      "w": 43,
+      "h": 33,
+      "kind": "shop",
+      "marker": [
+        761,
+        1501
+      ],
+      "area": "inner",
+      "source": "shops.md; recap 13: near gates"
+    },
+    {
+      "n": 10,
+      "name": "Obsidian Flame · Smithy",
+      "x": 883,
+      "y": 1430,
+      "w": 55,
+      "h": 36,
+      "kind": "smith",
+      "marker": [
+        882,
+        1461
+      ],
+      "area": "inner",
+      "source": "shops.md; recaps 18, 22"
+    },
+    {
+      "n": 11,
+      "name": "Simple Tonic · Potions",
+      "x": 969,
+      "y": 957,
+      "w": 43,
+      "h": 35,
+      "kind": "shop",
+      "marker": [
+        969,
+        988
+      ],
+      "area": "inner",
+      "source": "shops.md; recap 13"
+    },
+    {
+      "n": 12,
+      "name": "The Ivory Reserve",
+      "x": 931,
+      "y": 816,
+      "w": 74,
+      "h": 51,
+      "kind": "inn",
+      "marker": [
+        931,
+        855
+      ],
+      "area": "inner",
+      "source": "general-info.md; recaps 17–22"
+    },
+    {
+      "n": 13,
+      "name": "The Emerald Goblet",
+      "x": 346,
+      "y": 1199,
+      "w": 49,
+      "h": 37,
+      "kind": "inn",
+      "marker": [
+        346,
+        1233
+      ],
+      "area": "inner",
+      "source": "general-info.md"
+    },
+    {
+      "n": 14,
+      "name": "Seraphic Meadery",
+      "x": 407,
+      "y": 838,
+      "w": 54,
+      "h": 35,
+      "kind": "inn",
+      "marker": [
+        407,
+        870
+      ],
+      "area": "inner",
+      "source": "general-info.md"
+    },
+    {
+      "n": 15,
+      "name": "Silver Thread · Tailor",
+      "x": 1058,
+      "y": 1209,
+      "w": 44,
+      "h": 33,
+      "kind": "shop",
+      "marker": [
+        1058,
+        1239
+      ],
+      "area": "inner",
+      "source": "recaps 17–18; inner commercial placement inferred"
+    },
+    {
+      "n": 16,
+      "name": "Jeweler / Gem Appraiser",
+      "x": 839,
+      "y": 1376,
+      "w": 41,
+      "h": 33,
+      "kind": "shop",
+      "marker": [
+        839,
+        1406
+      ],
+      "area": "inner",
+      "source": "recaps 16, 22; inner commercial placement inferred"
+    },
+    {
+      "n": 17,
+      "name": "Drunken Gnoll · Basement ring",
+      "x": 473,
+      "y": 1641,
+      "w": 58,
+      "h": 43,
+      "kind": "tavern",
+      "marker": [
+        473,
+        1680
+      ],
+      "area": "south-slums",
+      "source": "guilds.md; recap 12; user southern shops"
+    },
+    {
+      "n": 18,
+      "name": "The Haggard Stump",
+      "x": 324,
+      "y": 1559,
+      "w": 51,
+      "h": 41,
+      "kind": "tavern",
+      "marker": [
+        324,
+        1596
+      ],
+      "area": "south-slums",
+      "source": "general-info.md; southern placement inferred"
+    },
+    {
+      "n": 19,
+      "name": "Stix / “Sticks” · Herbalist",
+      "x": 657,
+      "y": 1725,
+      "w": 45,
+      "h": 36,
+      "kind": "herbalist",
+      "marker": [
+        657,
+        1758
+      ],
+      "area": "south-slums",
+      "source": "shops.md; recap 17; user southern shops"
+    },
+    {
+      "n": 20,
+      "name": "Stilks Supplies · General goods",
+      "x": 770,
+      "y": 1625,
+      "w": 51,
+      "h": 39,
+      "kind": "shop",
+      "marker": [
+        770,
+        1660
+      ],
+      "area": "south-slums",
+      "source": "shops.md; NPC list variant Wilks; user southern shops"
+    },
+    {
+      "n": 21,
+      "name": "Southern Orphanage",
+      "x": 913,
+      "y": 1710,
+      "w": 66,
+      "h": 43,
+      "kind": "orphanage",
+      "marker": [
+        913,
+        1748
+      ],
+      "area": "south-slums",
+      "source": "general-info.md; exact parcel inferred"
+    },
+    {
+      "n": 22,
+      "name": "La Panada · Sylvara meeting",
+      "x": 1125,
+      "y": 669,
+      "w": 61,
+      "h": 41,
+      "kind": "tavern",
+      "marker": [
+        1125,
+        707
+      ],
+      "area": "northeast-slums",
+      "source": "user northeast placement; recap 22"
+    },
+    {
+      "n": 23,
+      "name": "Ebonmere Foundry & Factories",
+      "x": 612,
+      "y": 523,
+      "w": 119,
+      "h": 64,
+      "kind": "foundry",
+      "marker": [
+        612,
+        571
+      ],
+      "area": "north-slums",
+      "source": "general-info.md; Ace profile; exact parcel inferred"
+    },
+    {
+      "n": 24,
+      "name": "Victory Pits · Great fighting pit",
+      "x": 1320,
+      "y": 1052,
+      "w": 226,
+      "h": 265,
+      "kind": "arena",
+      "marker": [
+        1320,
+        1061
+      ],
+      "area": "east-slums",
+      "source": "user eastern placement; recaps 19, 21"
+    },
+    {
+      "n": 25,
+      "name": "Harvest Festival Grounds",
+      "x": 1320,
+      "y": 1220,
+      "w": 0,
+      "h": 0,
+      "kind": "place",
+      "marker": [
+        1320,
+        1220
+      ],
+      "area": "east-slums",
+      "source": "general-info.md; user eastern placement"
+    },
+    {
+      "n": 26,
+      "name": "Wobblewink’s Wonders",
+      "x": 1245,
+      "y": 1295,
+      "w": 47,
+      "h": 37,
+      "kind": "tent",
+      "marker": [
+        1245,
+        1333
+      ],
+      "area": "festival",
+      "source": "recap 18; internal stall position inferred"
+    },
+    {
+      "n": 27,
+      "name": "Silks and Shadows",
+      "x": 1350,
+      "y": 1295,
+      "w": 48,
+      "h": 37,
+      "kind": "tent",
+      "marker": [
+        1350,
+        1333
+      ],
+      "area": "festival",
+      "source": "recap 18; internal stall position inferred"
+    },
+    {
+      "n": 28,
+      "name": "Fortunes and Fates",
+      "x": 1432,
+      "y": 1380,
+      "w": 39,
+      "h": 43,
+      "kind": "tent",
+      "marker": [
+        1432,
+        1422
+      ],
+      "area": "festival",
+      "source": "recap 18; internal stall position inferred"
+    },
+    {
+      "n": 29,
+      "name": "Festival games & Knife Toss",
+      "x": 1257,
+      "y": 1430,
+      "w": 68,
+      "h": 53,
+      "kind": "games",
+      "marker": [
+        1257,
+        1483
+      ],
+      "area": "festival",
+      "source": "recaps 18–19; internal placement inferred"
+    },
+    {
+      "n": 30,
+      "name": "Aethon Ardyne’s Villa",
+      "x": 1136,
+      "y": 326,
+      "w": 137,
+      "h": 96,
+      "kind": "villa",
+      "marker": [
+        1136,
+        397
+      ],
+      "area": "northeast-wood",
+      "color": "#5c7b92",
+      "source": "user northeast Gods Wood placement; recap 24"
+    },
+    {
+      "n": 31,
+      "name": "Witch’s Cave · Woodland locator",
+      "x": 274,
+      "y": 323,
+      "w": 78,
+      "h": 61,
+      "kind": "cave",
+      "marker": [
+        274,
+        377
+      ],
+      "area": "northwest-wood",
+      "color": "#5d8555",
+      "source": "user green dot; recaps 13–15; distance compressed"
+    },
+    {
+      "n": 32,
+      "name": "Northern Gate",
+      "x": 685,
+      "y": 625,
+      "w": 0,
+      "h": 0,
+      "kind": "gate",
+      "marker": [
+        685,
+        650
+      ],
+      "area": "gate",
+      "source": "general-info.md"
+    },
+    {
+      "n": 33,
+      "name": "Eastern Gate",
+      "x": 1155,
+      "y": 1085,
+      "w": 0,
+      "h": 0,
+      "kind": "gate",
+      "marker": [
+        1169,
+        1125
+      ],
+      "area": "gate",
+      "source": "general-info.md"
+    },
+    {
+      "n": 34,
+      "name": "Southern Gate",
+      "x": 685,
+      "y": 1545,
+      "w": 0,
+      "h": 0,
+      "kind": "gate",
+      "marker": [
+        685,
+        1572
+      ],
+      "area": "gate",
+      "source": "general-info.md"
+    }
+  ],
+  "roofCount": 1275,
+  "legendBottom": 1779
+}

@@ -1,0 +1,9 @@
+Use case: precise-object-edit. Make ONE very localized anatomy clarification in this supplied 1536x1024 pixel-art rescue scene. Preserve every burn wound, burned-away shoulder clothing, Seralyth's missing near-side entire arm, his remaining far arm, faces, moustache, hairstyles, bodies, poses, clothing, background, colors and rendering.
+
+ONLY revise ACE'S TWO BROWN-GLOVED HANDS so they are plainly separate rather than overlapping or merging. Ace is the small orange-haired gnome at the left. He must have EXACTLY TWO intact connected arms and hands.
+- Keep his RIGHT arm crossing his green torso and its existing brown glove gripping the purple cloth near image coordinate (710, 440). Make that one fist clear.
+- His LEFT arm is the one descending from his burned exposed shoulder near image coordinate (670, 270). Trace this arm continuously through its existing elbow and brown leather bracer, then extend its FOREARM diagonally down-right into a SECOND clearly visible brown-gloved hand gripping the purple robe across Seralyth's upper chest, approximately image coordinate (870, 525). This second hand must be separated from the first by visible robe/space (around 100 pixels), with readable fingers, thumb, wrist and connection to Ace's forearm.
+- Remove/reposition the ambiguous overlapping glove shapes near the first fist. Do not add a third hand. Do not attach the new hand to Seralyth; the wrist must visibly connect back to Ace's burned-shoulder arm.
+- This is a strong pulling grip: both small brown-gloved fists grasp cloth at different points, bracing the larger wounded dragonborn to drag him from the fire.
+
+Seralyth must still have his near-side arm entirely missing from the shoulder and only his far-side arm/black-scaled hand remaining. Do not restore that missing arm or reduce either character's burns. No other changes. Keep precise detailed pixel-art style and 1536x1024 landscape.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shattered Crown Continuity"
+  short_description: "D&D recap, lore, and continuity guide"
+  default_prompt: "Use $shattered-crown-continuity to write or plan Rangers Journal campaign content while preserving canon."

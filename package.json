@@ -1,0 +1,28 @@
+{
+  "name": "rangers-journal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:city-maps": "node scripts/prepare-city-maps.mjs",
+    "prepare:thalmyre-library": "node scripts/prepare-thalmyre-library.mjs",
+    "predev": "npm run prepare:city-maps && npm run prepare:thalmyre-library",
+    "dev": "astro dev",
+    "prebuild": "npm run prepare:city-maps && npm run prepare:thalmyre-library",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "6.3.11",
+    "@astrojs/vercel": "^8.2.8",
+    "astro": "^5.15.5",
+    "sharp": "0.34.5"
+  },
+  "devDependencies": {
+    "vercel": "^48.6.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,612 @@
+---
+import { getWorldLoreAccess } from "../lib/world-lore-access";
+import WorldLoreLock from "../components/WorldLoreLock.astro";
+import { familyGroups } from "../lib/noble-families";
+import { cities } from "../lib/cities";
+import CitySearch from "../components/CitySearch.astro";
+import LoreBlocks from "../components/LoreBlocks.astro";
+import LoreText from "../components/LoreText.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  seraphAspectNodes,
+  seraphIntro,
+  seraphPhysicalNodes,
+  timelineEvents,
+  timelineIntro,
+  worldLoreSeraphArt,
+  worldTodayGroups,
+  worldTodayIntro
+} from "../lib/world-lore";
+
+export const prerender = false;
+
+const { isUnlocked, loginError, redirect } = await getWorldLoreAccess(Astro);
+if (redirect) return redirect;
+
+const tabs = [
+  { id: "timeline", label: "Timeline" },
+  { id: "seraph", label: "The Seraph" },
+  { id: "world-today", label: "The World Today" },
+  { id: "noble-families", label: "Noble Families" },
+  { id: "cities", label: "Cities" }
+];
+
+const dropdowns = [
+  {
+    id: "noble-families", label: "Browse noble families", overview: "View all noble families",
+    groups: familyGroups.map(group => ({ label: `The ${group.name}`, links: group.families }))
+  },
+  {
+    id: "cities", label: "Browse cities", overview: "View all cities",
+    groups: [{ label: "Cities & ruins", links: cities }]
+  }
+];
+
+const seraphBranches = [
+  {
+    id: "physical-elements",
+    title: "Physical Elements",
+    nodes: seraphPhysicalNodes
+  },
+  {
+    id: "syllables",
+    title: "Syllables of the True Name",
+    nodes: seraphAspectNodes
+  }
+];
+
+const eventArtStyle = (src: string) =>
+  `--event-art-url: url("${src.replace(/"/g, "%22")}")`;
+---
+
+<BaseLayout title="World Lore | Rangers Journal" bodyClass="world-lore-page">
+  <link slot="head" rel="stylesheet" href="/css/noble-families.css" />
+  <link slot="head" rel="stylesheet" href="/css/cities.css" />
+  <link slot="head" rel="stylesheet" href="/css/world-lore-navigation.css" />
+  <main
+    class={`world-lore-main${isUnlocked ? " is-unlocked" : " is-locked"}`}
+    data-world-lore={isUnlocked ? "unlocked" : undefined}
+    aria-labelledby="world-lore-title"
+  >
+    <div class="world-lore-backdrop" aria-hidden="true">
+      <div class="world-lore-backdrop-image"></div>
+      <div class="world-lore-backdrop-vignette"></div>
+    </div>
+
+    {
+      !isUnlocked ? (
+        <WorldLoreLock loginError={loginError} />
+      ) : (
+        <>
+          <header class="world-lore-hero">
+            <section class="world-lore-hero-copy" aria-labelledby="world-lore-title">
+              <p class="recaps-kicker">Dungeon Master Archive</p>
+              <h1 id="world-lore-title">World Lore</h1>
+              <p>
+                A private reference for the Shattered Crown's hidden cosmology,
+                imperial history, and current power structure.
+              </p>
+            </section>
+          </header>
+
+          <nav class="world-lore-tabs" aria-label="World lore sections" role="tablist">
+            {tabs.map((tab, index) => (
+              <div class:list={["world-lore-tab-item", { "has-dropdown": dropdowns.some(menu => menu.id === tab.id) }]} role="presentation">
+              <button
+                class={`world-lore-tab${index === 0 ? " is-active" : ""}`}
+                id={`world-lore-tab-${tab.id}`}
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`world-lore-panel-${tab.id}`}
+                tabindex={index === 0 ? 0 : -1}
+                data-lore-tab={tab.id}
+              >
+                {tab.label}
+              </button>
+              {dropdowns.filter(menu => menu.id === tab.id).map(menu => (
+                <button type="button" class="world-lore-dropdown-toggle" aria-label={menu.label} aria-expanded="false" aria-controls={`world-lore-menu-${menu.id}`} popovertarget={`world-lore-menu-${menu.id}`} data-lore-dropdown={menu.id}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+              ))}
+              </div>
+            ))}
+          </nav>
+
+          {dropdowns.map(menu => (
+            <nav class="world-lore-dropdown" id={`world-lore-menu-${menu.id}`} popover="auto" data-lore-menu={menu.id} aria-label={menu.label}>
+              <a class="world-lore-dropdown-overview" href={`/WorldLore#${menu.id}`} data-lore-overview={menu.id}>{menu.overview}<span aria-hidden="true">↗</span></a>
+              {menu.groups.map(group => (
+                <section aria-label={group.label}>
+                  <h2>{group.label}</h2>
+                  <ul>{group.links.map(link => <li><a href={link.href}>{link.name}</a></li>)}</ul>
+                </section>
+              ))}
+            </nav>
+          ))}
+
+          <section
+            class="world-lore-panel is-active"
+            id="world-lore-panel-timeline"
+            role="tabpanel"
+            aria-labelledby="world-lore-tab-timeline"
+            data-lore-panel="timeline"
+          >
+            <header class="world-lore-panel-header">
+              <p class="recaps-kicker">Hidden History</p>
+              <h2>Timeline</h2>
+              {timelineIntro.map((block) =>
+                block.type === "list" ? (
+                  <ul>{block.items?.map((item) => <li><LoreText text={item} /></li>)}</ul>
+                ) : (
+                  <p><LoreText text={block.text} /></p>
+                )
+              )}
+            </header>
+
+            <div class="world-lore-timeline">
+              <ol class="world-lore-timeline-nodes" aria-label="Major lore events">
+                {timelineEvents.map((event, index) => (
+                  <li>
+                    <button
+                      class={`world-lore-timeline-node${index === 0 ? " is-active" : ""}`}
+                      type="button"
+                      aria-controls={`world-lore-event-${event.id}`}
+                      aria-expanded={index === 0 ? "true" : "false"}
+                      data-lore-event-trigger={event.id}
+                    >
+                      <span>{event.era}</span>
+                      <strong>{event.title}</strong>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+
+              <div class="world-lore-event-stack">
+                {timelineEvents.map((event, index) => (
+                  <article
+                    class={`world-lore-event ui-surface${index === 0 ? " is-active" : ""}`}
+                    id={`world-lore-event-${event.id}`}
+                    data-lore-event={event.id}
+                    hidden={index > 0}
+                  >
+                    <p class="recaps-kicker">{event.era}</p>
+                    <h3><LoreText text={event.title} /></h3>
+                    <p class="world-lore-event-summary"><LoreText text={event.summary} /></p>
+                    {event.images.length > 0 && (
+                      <div class="world-lore-event-gallery">
+                        {event.images.map((image) => (
+                          <figure class="world-lore-event-art">
+                            <div
+                              class="world-lore-event-art-media"
+                              style={eventArtStyle(image.src)}
+                            >
+                              <img
+                                src={image.src}
+                                alt={image.alt}
+                                loading={index === 0 ? "eager" : "lazy"}
+                                decoding="async"
+                              />
+                            </div>
+                            {image.caption && <figcaption><LoreText text={image.caption} /></figcaption>}
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                    <div class="world-lore-copy">
+                      {event.blocks.map((block) =>
+                        block.type === "list" ? (
+                          <ul>{block.items?.map((item) => <li><LoreText text={item} /></li>)}</ul>
+                        ) : (
+                          <p><LoreText text={block.text} /></p>
+                        )
+                      )}
+                    </div>
+                    {event.links.length > 0 && (
+                      <footer class="world-lore-link-row" aria-label="Related recaps">
+                        {event.links.map((link) => (
+                          <a href={link.href}>{link.label}</a>
+                        ))}
+                      </footer>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="world-lore-panel"
+            id="world-lore-panel-seraph"
+            role="tabpanel"
+            aria-labelledby="world-lore-tab-seraph"
+            data-lore-panel="seraph"
+            hidden
+          >
+            <header class="world-lore-panel-header">
+              <p class="recaps-kicker">The Shattered God</p>
+              <h2>The Seraph</h2>
+              {seraphIntro.map((block) =>
+                block.type === "list" ? (
+                  <ul>{block.items?.map((item) => <li><LoreText text={item} /></li>)}</ul>
+                ) : (
+                  <p><LoreText text={block.text} /></p>
+                )
+              )}
+            </header>
+
+            <section class="world-lore-seraph-tree" aria-label="Seraph fragments">
+              <div class="world-lore-seraph-root ui-surface">
+                <img src={worldLoreSeraphArt} alt="" loading="lazy" decoding="async" />
+                <span>The Shattered Seraph</span>
+              </div>
+
+              <div class="world-lore-seraph-branch-grid">
+                {seraphBranches.map((branch, branchIndex) => (
+                  <section
+                    class="world-lore-seraph-branch"
+                    aria-labelledby={`seraph-branch-${branch.id}`}
+                  >
+                    <h3 id={`seraph-branch-${branch.id}`}>{branch.title}</h3>
+                    <div class="world-lore-seraph-branches">
+                      {branch.nodes.map((node, nodeIndex) => (
+                        <details
+                          class="world-lore-seraph-node ui-surface"
+                          style={`--node-color: ${node.color};`}
+                          open={branchIndex === 0 && nodeIndex === 0}
+                        >
+                          <summary>
+                            <span class="world-lore-node-token">{node.syllable}</span>
+                            <span>
+                              <strong>{node.name}</strong>
+                              <small>{node.kind}</small>
+                            </span>
+                          </summary>
+                          <div class="world-lore-seraph-node-body">
+                            {node.image && (
+                              <img src={node.image} alt="" loading="lazy" decoding="async" />
+                            )}
+                            <p class="world-lore-event-summary"><LoreText text={node.summary} /></p>
+                            <div class="world-lore-copy">
+                              <LoreBlocks blocks={node.blocks} />
+                            </div>
+                            {node.panels.map((panel) => (
+                              <details class="world-lore-seraph-subpanel">
+                                <summary>{panel.title}</summary>
+                                <div class="world-lore-copy">
+                                  <LoreBlocks blocks={panel.blocks} />
+                                </div>
+                              </details>
+                            ))}
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </section>
+          </section>
+
+          <section
+            class="world-lore-panel"
+            id="world-lore-panel-world-today"
+            role="tabpanel"
+            aria-labelledby="world-lore-tab-world-today"
+            data-lore-panel="world-today"
+            hidden
+          >
+            <header class="world-lore-panel-header">
+              <p class="recaps-kicker">Aurelion Under the Eternal Reign</p>
+              <h2>The World Today</h2>
+              {worldTodayIntro.map((block) =>
+                block.type === "list" ? (
+                  <ul>{block.items?.map((item) => <li><LoreText text={item} /></li>)}</ul>
+                ) : (
+                  <p><LoreText text={block.text} /></p>
+                )
+              )}
+            </header>
+
+            <div class="world-lore-world-sections">
+              {worldTodayGroups.map((group, index) => (
+                <details
+                  class="world-lore-world-group"
+                  open={index === 0}
+                >
+                  <summary>
+                    <span>
+                      <span class="recaps-kicker"><LoreText text={group.summary} /></span>
+                      <strong id={`world-group-${group.id}`}><LoreText text={group.title} /></strong>
+                    </span>
+                  </summary>
+
+                  <div class="world-lore-world-group-body">
+                    <div class="world-lore-copy">
+                      {group.blocks.map((block) =>
+                        block.type === "list" ? (
+                          <ul>{block.items?.map((item) => <li><LoreText text={item} /></li>)}</ul>
+                        ) : (
+                          <p><LoreText text={block.text} /></p>
+                        )
+                      )}
+                    </div>
+
+                    <div class="world-lore-card-grid">
+                      {group.items.map((item) => (
+                        <article class="world-lore-card ui-surface">
+                          {item.image && (
+                            <img
+                              class="world-lore-card-image"
+                              src={item.image}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          <div class="world-lore-card-copy">
+                            <h4><LoreText text={item.title} /></h4>
+                            {item.meta.length > 0 && (
+                              <dl>
+                                {item.meta.map((meta) => (
+                                  <>
+                                    <dt>{meta.label}</dt>
+                                    <dd><LoreText text={meta.value} /></dd>
+                                  </>
+                                ))}
+                              </dl>
+                            )}
+                            <div class="world-lore-copy">
+                              {item.blocks.map((block) =>
+                                block.type === "list" ? (
+                                  <ul>{block.items?.map((listItem) => <li><LoreText text={listItem} /></li>)}</ul>
+                                ) : (
+                                  <p><LoreText text={block.text} /></p>
+                                )
+                              )}
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+          <section
+            class="world-lore-panel"
+            id="world-lore-panel-noble-families"
+            role="tabpanel"
+            aria-labelledby="world-lore-tab-noble-families"
+            data-lore-panel="noble-families"
+            hidden
+          >
+            <header class="world-lore-panel-header">
+              <p class="recaps-kicker">Twelve Dragonborn Bloodlines</p>
+              <h2>Noble Families</h2>
+              <p>The Great Six rule the major cities. The Lesser Six hold power in the capital. Explore each house's people, influence, and recorded history.</p>
+            </header>
+            {familyGroups.map(group => (
+              <section class="noble-family-group" aria-labelledby={`family-group-${group.name.replace(" ", "-").toLowerCase()}`}>
+                <header>
+                  <h3 id={`family-group-${group.name.replace(" ", "-").toLowerCase()}`}>The {group.name}</h3>
+                  <p><LoreText text={group.description} /></p>
+                </header>
+                <div class="noble-family-grid">
+                  {group.families.map(family => (
+                    <article class="noble-family-card ui-surface">
+                      <div class="noble-family-card-art">
+                        <img src={family.image} alt={`${family.name} family crest`} width="1254" height="1254" loading="lazy" decoding="async" />
+                      </div>
+                      <div class="noble-family-card-body">
+                        <p class="noble-family-card-lineage">{family.lineage} · <LoreText text={family.seat} /></p>
+                        <h4><a class="noble-family-primary-link" href={family.href} aria-label={`View ${family.name}`}>{family.name}</a></h4>
+                        <p><LoreText text={family.summary} /></p>
+                        <span class="noble-family-card-link">View house <span aria-hidden="true">↗</span></span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </section>
+          <section class="world-lore-panel" id="world-lore-panel-cities" role="tabpanel" aria-labelledby="world-lore-tab-cities" data-lore-panel="cities" hidden>
+            <header class="world-lore-panel-header">
+              <p class="recaps-kicker">Cities & Ruins of Elandros</p>
+              <h2>Cities</h2>
+              <p>Your session handbooks for Elandros. Find a name, open a module, check shop stock, or jump straight to the notes you need.</p>
+            </header>
+            <CitySearch />
+            <div class="city-grid">
+              {cities.map(city => <article class="city-card ui-surface">
+                <p class="city-card-label">{city.kind} · {city.documents.length} records · {city.modules.length} modules</p>
+                <h3><a href={city.href} aria-label={`Explore ${city.name}`}>{city.name}</a></h3>
+                <p><LoreText text={city.summary} /></p>
+                <div class="city-family-links">{city.families.map(family => <a class="lore-entity-link" href={family.href}>{family.name}</a>)}</div>
+                <p class="city-card-footer">Open session handbook</p>
+              </article>)}
+            </div>
+          </section>
+        </>
+      )
+    }
+  </main>
+
+  {
+    isUnlocked && (
+      <script>
+        const loreRoot = document.querySelector("[data-world-lore='unlocked']");
+
+        if (loreRoot) {
+          const tabs = Array.from(loreRoot.querySelectorAll<HTMLButtonElement>("[data-lore-tab]"));
+          const panels = Array.from(loreRoot.querySelectorAll<HTMLElement>("[data-lore-panel]"));
+          const eventButtons = Array.from(
+            loreRoot.querySelectorAll("[data-lore-event-trigger]")
+          );
+          const eventPanels = Array.from(loreRoot.querySelectorAll<HTMLElement>("[data-lore-event]"));
+
+          const setActiveTab = (tabId: string, updateHash = false) => {
+            loreRoot.querySelectorAll<HTMLElement>("[data-lore-menu]:popover-open").forEach(menu => menu.hidePopover());
+            const hasPanel = panels.some(
+              (panel) => panel.getAttribute("data-lore-panel") === tabId
+            );
+            const activeTabId = hasPanel ? tabId : "timeline";
+
+            tabs.forEach((tab) => {
+              const isActive = tab.getAttribute("data-lore-tab") === activeTabId;
+              tab.classList.toggle("is-active", isActive);
+              tab.setAttribute("aria-selected", String(isActive));
+              tab.tabIndex = isActive ? 0 : -1;
+            });
+
+            panels.forEach((panel) => {
+              const isActive = panel.getAttribute("data-lore-panel") === activeTabId;
+              panel.classList.toggle("is-active", isActive);
+              panel.hidden = !isActive;
+            });
+
+            if (updateHash) {
+              window.history.replaceState(null, "", `#${activeTabId}`);
+            }
+          };
+
+          const setActiveEvent = (eventId: string) => {
+            eventButtons.forEach((button) => {
+              const isActive = button.getAttribute("data-lore-event-trigger") === eventId;
+              button.classList.toggle("is-active", isActive);
+              button.setAttribute("aria-expanded", String(isActive));
+            });
+
+            eventPanels.forEach((panel) => {
+              const isActive = panel.getAttribute("data-lore-event") === eventId;
+              panel.classList.toggle("is-active", isActive);
+              panel.hidden = !isActive;
+            });
+          };
+
+          const dropdowns = Array.from(loreRoot.querySelectorAll<HTMLButtonElement>("[data-lore-dropdown]")).map(button => {
+            const menu = document.getElementById(button.getAttribute("aria-controls")!)!;
+            const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>("a"));
+            let focusLast = false;
+            const position = () => {
+              const anchor = button.parentElement!.getBoundingClientRect();
+              const margin = 12;
+              const below = window.innerHeight - anchor.bottom - margin;
+              const above = anchor.top - margin;
+              const openBelow = below >= 240 || below >= above;
+              menu.style.maxHeight = `${Math.max(100, (openBelow ? below : above) - 6)}px`;
+              const bounds = menu.getBoundingClientRect();
+              menu.style.left = `${Math.max(margin, Math.min(anchor.right - bounds.width, document.documentElement.clientWidth - bounds.width - margin))}px`;
+              menu.style.top = `${Math.max(margin, openBelow ? anchor.bottom + 6 : anchor.top - bounds.height - 6)}px`;
+            };
+            const open = (last = false) => {
+              focusLast = last;
+              button.scrollIntoView({ block: "nearest", inline: "nearest" });
+              if (!menu.matches(":popover-open")) button.click();
+              else (last ? links.at(-1) : links[0])?.focus({ preventScroll: true });
+            };
+            menu.addEventListener("beforetoggle", event => {
+              const isOpen = (event as ToggleEvent).newState === "open";
+              button.setAttribute("aria-expanded", String(isOpen));
+            });
+            menu.addEventListener("toggle", event => {
+              if ((event as ToggleEvent).newState !== "open") return;
+              position();
+              (focusLast ? links.at(-1) : links[0])?.focus({ preventScroll: true });
+              focusLast = false;
+            });
+            button.addEventListener("click", () => requestAnimationFrame(() => {
+              if (menu.matches(":popover-open")) position();
+            }));
+            button.addEventListener("keydown", event => {
+              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+              event.preventDefault();
+              open(event.key === "ArrowUp");
+            });
+            menu.addEventListener("keydown", event => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                menu.hidePopover();
+                button.focus({ preventScroll: true });
+                return;
+              }
+              const current = links.indexOf(document.activeElement as HTMLAnchorElement);
+              const next = event.key === "ArrowDown" ? (current + 1) % links.length
+                : event.key === "ArrowUp" ? (current - 1 + links.length) % links.length
+                : event.key === "Home" ? 0 : event.key === "End" ? links.length - 1 : -1;
+              if (next < 0) return;
+              event.preventDefault();
+              links[next].focus();
+            });
+            menu.querySelector<HTMLAnchorElement>("[data-lore-overview]")?.addEventListener("click", event => {
+              event.preventDefault();
+              const id = button.dataset.loreDropdown!;
+              setActiveTab(id, true);
+              tabs.find(tab => tab.dataset.loreTab === id)?.focus({ preventScroll: true });
+            });
+            return { button, menu, position };
+          });
+          document.addEventListener("focusin", event => {
+            dropdowns.forEach(({ button, menu }) => {
+              if (menu.matches(":popover-open") && event.target !== button && !menu.contains(event.target as Node)) menu.hidePopover();
+            });
+          });
+          const repositionMenus = () => dropdowns.forEach(({ button, menu, position }) => {
+            if (!menu.matches(":popover-open")) return;
+            const anchor = button.getBoundingClientRect();
+            if (anchor.bottom < 0 || anchor.top > window.innerHeight) menu.hidePopover();
+            else position();
+          });
+          window.addEventListener("resize", repositionMenus);
+          document.addEventListener("scroll", repositionMenus, { capture: true, passive: true });
+
+          tabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => {
+              const tabId = tab.getAttribute("data-lore-tab");
+              if (tabId) {
+                setActiveTab(tabId, true);
+              }
+            });
+            tab.addEventListener("keydown", (event) => {
+              const dropdown = tab.parentElement?.querySelector<HTMLButtonElement>("[data-lore-dropdown]");
+              if (event.key === "ArrowDown" && dropdown) {
+                event.preventDefault();
+                dropdown.click();
+                return;
+              }
+              const nextIndex = event.key === "ArrowRight" ? (index + 1) % tabs.length
+                : event.key === "ArrowLeft" ? (index - 1 + tabs.length) % tabs.length
+                : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
+              if (nextIndex < 0) return;
+              event.preventDefault();
+              const next = tabs[nextIndex];
+              setActiveTab(next.dataset.loreTab!, true);
+              next.focus();
+              next.scrollIntoView({ block: "nearest", inline: "nearest" });
+            });
+          });
+
+          eventButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+              const eventId = button.getAttribute("data-lore-event-trigger");
+              if (eventId) {
+                setActiveEvent(eventId);
+              }
+            });
+          });
+
+          const syncHash = () => {
+            const tabId = window.location.hash.slice(1);
+            if (tabId) {
+              setActiveTab(tabId, false);
+            }
+          };
+
+          window.addEventListener("hashchange", syncHash);
+          syncHash();
+        }
+      </script>
+    )
+  }
+</BaseLayout>

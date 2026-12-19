@@ -1,0 +1,113 @@
+[
+  {
+    "character": "Rellim",
+    "title": "The Father in the Pit",
+    "moment": "Session 10 — Chains Broken",
+    "identityReferences": [
+      {
+        "path": "C:/Users/crook/Repos/RangersJournal/content/character-profiles/main-party/Rellim-Cindralis/Rellim.SOLO.png",
+        "sha256": "a1af9b1451f47ffb45ef0f124e5fd0e37e610bb017e8cd4dfddc2d3392725073"
+      }
+    ],
+    "canonSources": [
+      {
+        "path": "content/session-recaps/part-2.md",
+        "lines": [
+          341,
+          355
+        ]
+      }
+    ]
+  },
+  {
+    "character": "Ace",
+    "title": "Into the Fire",
+    "moment": "Session 19.5 — Fire and Accusation",
+    "identityReferences": [
+      {
+        "path": "C:/Users/crook/Repos/RangersJournal/content/character-profiles/main-party/Ace-Irontusk/ACE.png",
+        "sha256": "4f57c6b76f50054a8d927871e115e4ad25593004e17b7447cd55b177c8be7220"
+      }
+    ],
+    "canonSources": [
+      {
+        "path": "content/session-recaps/part-3.md",
+        "lines": [
+          1071,
+          1093
+        ]
+      },
+      {
+        "path": "content/world-lore/cities/Ebonmere/npcs.md",
+        "lines": [
+          3,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "character": "Kaelthar",
+    "title": "The Vanishing Message",
+    "moment": "Session 13 — The Secret of the Study",
+    "identityReferences": [
+      {
+        "path": "C:/Users/crook/Repos/RangersJournal/content/character-profiles/main-party/Kaelthar-Chronozar/Kaelthar.SOLO.png",
+        "sha256": "cb9f238129337f274efca687d17666eb939f18056d6a23c5842391ae8db31852"
+      },
+      {
+        "path": "C:/Users/crook/Repos/RangersJournal/content/character-profiles/main-party/Rellim-Cindralis/Rellim.SOLO.png",
+        "sha256": "a1af9b1451f47ffb45ef0f124e5fd0e37e610bb017e8cd4dfddc2d3392725073"
+      }
+    ],
+    "canonSources": [
+      {
+        "path": "content/session-recaps/part-3.md",
+        "lines": [
+          171,
+          205
+        ]
+      }
+    ]
+  },
+  {
+    "character": "Elyndor",
+    "title": "A Vision of Light",
+    "moment": "Session 2 — A Vision of Light",
+    "identityReferences": [
+      {
+        "path": "C:/Users/crook/Repos/RangersJournal/content/character-profiles/main-party/Elyndor-Vaelith/Elyndor.SOLO.png",
+        "sha256": "4ac1082f7ed1f3623ce1367dcc29ea535a1eaaa90f1289e44fdcf61a03e9a7c2"
+      }
+    ],
+    "canonSources": [
+      {
+        "path": "content/session-recaps/part-1.md",
+        "lines": [
+          29,
+          47
+        ]
+      }
+    ]
+  },
+  {
+    "character": "Evander",
+    "title": "The Dragon Bows",
+    "moment": "Session 10 — The Crystal Dragon",
+    "identityReferences": [
+      {
+        "path": "C:/Users/crook/Repos/RangersJournal/content/character-profiles/main-party/Evander/Evander.SOLO.png",
+        "sha256": "dace05d791762be272ec773a3ae5fe79bbbf52f866887726a1df8586299475df"
+      }
+    ],
+    "canonSources": [
+      {
+        "path": "content/session-recaps/part-2.md",
+        "lines": [
+          305,
+          339
+        ]
+      }
+    ]
+  }
+]

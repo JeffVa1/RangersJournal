@@ -1,0 +1,30 @@
+# Ace Irontusk
+
+Ace Irontusk was born into a military family in Ironwell. He grew up as a soldier, taught to follow orders rather than question them. His older brother, Asikar Irontusk, showed him how to play dice, cards, and other games. Ace did not understand the numbers well, but Asikar taught him something more important: how to read a person's face and bluff his way to victory.
+
+Asikar often befriended prisoners and enslaved people by gambling with them, even though it was looked down on. Late one night, Ace woke to a screaming match between Asikar and their father, who warned that Asikar could not keep making friends with "their kind." As Asikar walked away, he found Ace eavesdropping and told him to get out at any cost. Asikar mysteriously disappeared after that, and their father never spoke of him again.
+
+Not knowing whether Asikar had been killed, imprisoned, or had left on his own, Ace ran away before the same thing could happen to him. To this day, he regrets leaving without looking harder for answers. All he has to remember Asikar by is the headdress his brother left behind.
+
+Ace left Ironwell to follow his passion for gambling and search for information about Asikar's disappearance. Along the way, he found someone with strange magic that allowed him to cut ties with his heritage by changing his race from half-orc. Ace gambled for the chance to become a giant, ferocious Goliath, but he lost and became a gnome instead. His headdress and weapon barely fit him now, but the transformation also gave him wild magic powers. Those powers cannot do exactly what he wants, but they let him gamble on what might happen in the heat of battle.
+
+Since then, Ace has taken the name "Ace" in honor of his brother and learned to love his new body
+
+## Current Events
+- The story of the Fifth Flame begins with all five party members meeting in Drakensport at the Dragons Breath Inn, down in the lower slums. A strange man named Hammond makes a plea to the masses: "Now is the time to fight back against this tyrany!". His words inspire the party to hear him out, and he gives them the quest to recover the Lost Scrolls of Irillis.
+- Shortly after recieving their first quest, the marshals arrived with an Inquisitor close behind. Ace could not bear to abandon Meek (a lowly barkeeps ward) when the Marshals arrived. Meek was killed as Ace turned back for him, and Ace's fury carried him into the party's first direct clash with the Marshals.
+- In the crypts of Irillis, Ace chose the bowl marked "All chains must break," cut his hand, and awakened the Lost Scrolls of Irillis.
+- In the Nullite Forge, Ace resisted the Pit's crushing pressure, held back an influenced Evander long enough to protect the party, endured the Warden's assault, and shoved the Warden from the lift.
+- Evander offered The Wardens Nullite Forge Hammer to Ace, in gratitude for saving the party, and ensuring Evander could not kill them under the influence of Dominions bloodlust.
+- After the Pit, Ace helped support the freed prisoners by gathering supplies in Ebonmere, including bluffing a merchant with Elyndor to secure goods for the hidden resistance.
+- During the search for Clara, Ace helped follow the trail into the Godswood and was the first to spot her inside the witch's lair. The witch's magic felt familiar to him, resonating in a way that reminded him of the woman who transformed him into a gnome.
+- When the party was transported to the Fey Realm for the final showdown, Ace saw the original witch they had been fighting, along with six other witches who seemed to be more than illusions. They appeared to be projections of each witch's consciousness, casting magic from afar to support the witch the party was actively fighting.
+- During the fight, the witch whispered to Ace, "Sister Sybil sends her regards. She was right, the whimsy is strong in you." Ace struck the witch with his nullite hammer, and after the party survived the battle and the ritual brought Clara back changed, he helped manage the painful return to Clara's family.
+- At the Harvest Auction, Ace secured the broom of flight and stayed behind with Lord Biigs, playing music through the night with a magical drum Biigs created for him. The drum vanished when Ace left, but he could still sense its presence within him.
+- Ace's Ebonmere story became personal through Seralyth Veynar, a rumor that Asikar may have passed through the city, and his concern for the refugees beyond the walls. He intended to seek Leucin (manager at the Ebonmere Foundry) for possible mining work that could help the refugees build a future, and to follow a thread that his brother worked there for a short time.
+- When Ace noticed suspicious pyrotechnics near House Veynar and worried Seralyth had not returned, he investigated alone. After the explosion in Seralyth's room, Ace ran into the fire, dragged Seralyth out, and spent every healing potion he had trying to save him.
+- Ebonmere treated Ace's rescue attempt as guilt. He was stripped of his gear, questioned under magic, imprisoned, named Seralyth's assassin, and sentenced to execution before escaping through a duplicate created by Otto's craft and Veynar influence.
+- Ace returned to the Seralyth conspiracy not just to survive it. He helped identify a pyrotechnic tied to the assassination, demanded an audience with Maelrix Veynar, and worked with Rellim to infiltrate Valera's chambers, where they found letters tying Valera to Sylvara's plot.
+- During House Veynar's internal coup, Ace helped secure Seralyth's room, killed Valera believing it would end the enchantment driving the violence, and was nearly seized again before Kaelthar's magic pulled him away.
+- After Seralyth survived and the coup's cost became clear, Ace helped him downstairs. The empire still marked Ace as Valera's killer, forcing him and Evander to disappear from Ebonmere's upper rings for their own survival.
+- Ace was later pardoned by Seralyth for services to the city of Ebonmere. Ace gained the family name BlackBane after saving Seralyth, the heir to Ebonmere,

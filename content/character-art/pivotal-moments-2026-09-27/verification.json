@@ -1,0 +1,280 @@
+{
+  "createdAt": "2026-09-28T03:39:42.312Z",
+  "application": "Pixel Foundry",
+  "artworkGeneration": "Built-in image generation using the current campaign portraits as visual references",
+  "rendererErrors": [],
+  "characters": [
+    {
+      "name": "Rellim",
+      "title": "The Father in the Pit",
+      "moment": "Session 10 — Chains Broken",
+      "canonSources": [
+        {
+          "path": "content/session-recaps/part-2.md",
+          "lines": [
+            341,
+            355
+          ]
+        }
+      ],
+      "project": "Rellim.pxf",
+      "width": 1536,
+      "height": 1024,
+      "layers": [
+        "The Father in the Pit"
+      ],
+      "nativeBytes": 8389311,
+      "layerHash": "d220554e1675ade831e73715f33f4e8314c5ef7c30f3c9ee9910d996b7ffda5d",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "3f7932e567f99ceada6a82a17e99e273a9e937fb1b2e8fd7e41e8162a5e273df",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Rellim-3072x2048.png",
+          "width": 3072,
+          "height": 2048,
+          "bytes": 4873097,
+          "sha256": "010d3c89be692125366cc7d3db0476d7c9df9b64f7fd5cde94a25474b3f67e78",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Rellim-6144x4096.png",
+          "width": 6144,
+          "height": 4096,
+          "bytes": 5989504,
+          "sha256": "bc1892e4e9171c8630e304f045338a4bae26d2b08b290f4d6a68b1e488c0c609",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ace",
+      "title": "Into the Fire",
+      "moment": "Session 19.5 — Fire and Accusation",
+      "canonSources": [
+        {
+          "path": "content/session-recaps/part-3.md",
+          "lines": [
+            1071,
+            1093
+          ]
+        },
+        {
+          "path": "content/world-lore/cities/Ebonmere/npcs.md",
+          "lines": [
+            3,
+            18
+          ]
+        }
+      ],
+      "project": "Ace.pxf",
+      "width": 1536,
+      "height": 1024,
+      "layers": [
+        "Into the Fire"
+      ],
+      "nativeBytes": 8389300,
+      "layerHash": "15db60213a56ba6974a0df3ab98298c8093eed589834477a644df84f0eb14a54",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "1532741244c257946648f85088ef2da10b4ac324e4166d6129523d8f5e6e5ffa",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Ace-3072x2048.png",
+          "width": 3072,
+          "height": 2048,
+          "bytes": 4917855,
+          "sha256": "597be37803c3d55cb05f07d4675ebe18b378edd2e2880b4fc6fb443162da2282",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Ace-6144x4096.png",
+          "width": 6144,
+          "height": 4096,
+          "bytes": 5989043,
+          "sha256": "b876400747e8b54b6ec106c1c665c519ae37baceb71e830decc7bf2ca87f694d",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kaelthar",
+      "title": "The Vanishing Message",
+      "moment": "Session 13 — The Secret of the Study",
+      "canonSources": [
+        {
+          "path": "content/session-recaps/part-3.md",
+          "lines": [
+            171,
+            205
+          ]
+        }
+      ],
+      "project": "Kaelthar.pxf",
+      "width": 1536,
+      "height": 1024,
+      "layers": [
+        "The Vanishing Message"
+      ],
+      "nativeBytes": 8389313,
+      "layerHash": "e6004c0525cea69b4febc56fa721a28fc2391ce146f50a0474f559dd935f1142",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "f5692ddba14854dcd0343e2b61b80dc27024b3b6d598f11c6eb5d3cede00a2a1",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Kaelthar-3072x2048.png",
+          "width": 3072,
+          "height": 2048,
+          "bytes": 4872801,
+          "sha256": "726c68976a87f3be20dab638bb6666fd3354d9302938b796c0bd024aa374dbec",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Kaelthar-6144x4096.png",
+          "width": 6144,
+          "height": 4096,
+          "bytes": 5936383,
+          "sha256": "0ba0a4f8330990b2a199d24616b7b7ce0057c717addb285099defd8c6f29668a",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Elyndor",
+      "title": "A Vision of Light",
+      "moment": "Session 2 — A Vision of Light",
+      "canonSources": [
+        {
+          "path": "content/session-recaps/part-1.md",
+          "lines": [
+            29,
+            47
+          ]
+        }
+      ],
+      "project": "Elyndor.pxf",
+      "width": 1536,
+      "height": 1024,
+      "layers": [
+        "A Vision of Light"
+      ],
+      "nativeBytes": 8389308,
+      "layerHash": "0f65f9bcae4448cd989fe3d6f2f9a516311eb37257cb6371ecb7c37448a9f743",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "c20701a1a5d512bbc81166757e33df56d70fa070adadc535cbd1e0eb2b5c2416",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Elyndor-3072x2048.png",
+          "width": 3072,
+          "height": 2048,
+          "bytes": 4980699,
+          "sha256": "9c8090131b4be0909b16e72972f40d72a17b52c43eb47e388de08d2db62e53af",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Elyndor-6144x4096.png",
+          "width": 6144,
+          "height": 4096,
+          "bytes": 6050092,
+          "sha256": "46ea7f6929c3346c7f091726cd92db0c9fcb65647da0da8459881048a0591dec",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evander",
+      "title": "The Dragon Bows",
+      "moment": "Session 10 — The Crystal Dragon",
+      "canonSources": [
+        {
+          "path": "content/session-recaps/part-2.md",
+          "lines": [
+            305,
+            339
+          ]
+        }
+      ],
+      "project": "Evander.pxf",
+      "width": 1536,
+      "height": 1024,
+      "layers": [
+        "The Dragon Bows"
+      ],
+      "nativeBytes": 8389306,
+      "layerHash": "17619a80b5c306e9685abce3f2979e8dcac78f6632a56d242f3a94de84643c72",
+      "savedAndReopenedInPixelFoundry": true,
+      "sourceSha256": "3982a18c3d6adb3fa2f7505d86b16c40ef9b9e80907c006dc11e7d781efc2974",
+      "nativeRoundtrip": true,
+      "exports": [
+        {
+          "file": "Evander-3072x2048.png",
+          "width": 3072,
+          "height": 2048,
+          "bytes": 5068355,
+          "sha256": "bab4ff53c1a5e894520b7c5dd9163484f854563af1d1d74e87afe76e4bf9d145",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 6291456,
+            "scale": 2
+          }
+        },
+        {
+          "file": "Evander-6144x4096.png",
+          "width": 6144,
+          "height": 4096,
+          "bytes": 6115418,
+          "sha256": "5b0e992cafeeb61623f2e1fc56fac3fc46a98d83526017d77632d10afceb0aff",
+          "pixelCheck": {
+            "maxChannelDelta": 0,
+            "changedPixels": 0,
+            "checkedPixels": 25165824,
+            "scale": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "createdAt": "2026-09-22T05:07:39.857Z",
+  "projectFile": "C:\\Users\\crook\\Repos\\RangersJournal\\content\\world-lore\\maps\\Elandros\\Elandros-atlas.pxf",
+  "projectBytes": 88781996,
+  "rendererErrors": [],
+  "nativeRoundtrip": true,
+  "layerPixelHashes": [
+    "153f134238d905b5013d0dff2a87db39232ff6b8bd1d110fc53c511e25848a79",
+    "b0c327907ae41432bec6736f1a5d90f379dc66fc844ce328dd71ad1c6e2fe711",
+    "f9f84e188c07c7392596569531efcf2311602a5956f4cb85f4f740ff4eaa6d41",
+    "8e78370d6d3fcfe2ffda53f0a9ddc2ce62f1a7a843b0518dce619e02a8e636dd",
+    "88491feef4a59113b132c2ec6d1fddaa332852302ed8283d3b8bef1b2d21f08e",
+    "3e4db624d841e2acc9ff3b190b82b88a53b4d3adff0dcb5f23d27daa51ad8d77"
+  ],
+  "openedSavedAndExportedInPixelFoundry": true,
+  "pixelCheck": {
+    "maxChannelDelta": 1,
+    "changedChannels": 299088,
+    "totalChannels": 11097600
+  },
+  "exports": [
+    {
+      "path": "C:\\Users\\crook\\Repos\\RangersJournal\\content\\world-lore\\maps\\Elandros\\Elandros-atlas.png",
+      "width": 2040,
+      "height": 1360,
+      "bytes": 5026445,
+      "sha256": "042e906198271b347c45c1651556a6cef17ae76ad87454f508529c48689cc9af"
+    },
+    {
+      "path": "C:\\Users\\crook\\Repos\\RangersJournal\\content\\world-lore\\maps\\Elandros\\Elandros-atlas-4080.png",
+      "width": 4080,
+      "height": 2720,
+      "bytes": 7437217,
+      "sha256": "740d4c869b99d4e21e012aff568797b5f149b20105d9346c87333d48baf94ce9"
+    },
+    {
+      "path": "C:\\Users\\crook\\Repos\\RangersJournal\\content\\world-lore\\maps\\Elandros\\Elandros-atlas-6120.png",
+      "width": 6120,
+      "height": 4080,
+      "bytes": 8512073,
+      "sha256": "a1a76f3a364dfce12ccf9dfe2fe0cfbce38386e78a8cdb1d48795a0b8649044c"
+    }
+  ],
+  "revision": 2,
+  "width": 2040,
+  "height": 1360,
+  "layers": [
+    "01 · Parchment",
+    "02 · Coast, lakes & rivers",
+    "03 · Mountains, woodland & desert",
+    "04 · Roads & rural land",
+    "05 · Cities, towns & landmarks",
+    "06 · Lettering, compass & border"
+  ],
+  "sites": 13,
+  "roofs": 859,
+  "trees": 2691,
+  "peaks": 448,
+  "cityRings": 7,
+  "colleges": 9,
+  "mallowfenHouses": 12,
+  "reedbankHouses": 97,
+  "farmPlots": 180,
+  "swampPools": 20,
+  "farmCounts": {
+    "Drakensport": 43,
+    "Brightmarch": 24,
+    "Ebonmere": 57,
+    "Reedbank": 29,
+    "Ravenshade": 27
+  },
+  "geographyChecks": {
+    "reedbankDocksReachWater": true,
+    "ravenshadeEastOfLake": true,
+    "farmlandInAllFiveRegions": true
+  }
+}

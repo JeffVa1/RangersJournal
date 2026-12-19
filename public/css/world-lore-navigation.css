@@ -1,0 +1,15 @@
+/* Split tabs keep the overview and individual-record navigation distinct. */
+.world-lore-tab-item { display: flex; flex: 1 0 auto; align-items: stretch; min-width: 0; }
+.world-lore-tab-item.has-dropdown .world-lore-tab { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: 0; }
+.world-lore-dropdown-toggle { display: grid; place-items: center; flex: 0 0 2.75rem; min-height: 2.75rem; padding: 0; border: 1px solid var(--surface-border); border-radius: 0 999px 999px 0; background: rgba(0, 0, 0, .42); color: #ead8b4; cursor: pointer; }
+.world-lore-tab-item:has(.is-active) .world-lore-dropdown-toggle { background: rgba(255, 255, 255, .08); }
+.world-lore-dropdown-toggle:hover, .world-lore-dropdown-toggle[aria-expanded="true"] { border-color: #c4a46b; background: rgba(255, 255, 255, .12); }
+.world-lore-dropdown-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.world-lore-dropdown-toggle:focus-visible, .world-lore-dropdown a:focus-visible { outline: 2px solid #e0bb75; outline-offset: -3px; }
+.world-lore-dropdown { position: fixed; inset: auto; margin: 0; width: min(21rem, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: .5rem; border: 1px solid #776346; border-radius: 1rem; background: #14120f; color: #f1e5cc; box-shadow: 0 18px 48px rgba(0, 0, 0, .6); font: 1rem/1.5 Georgia, serif; letter-spacing: 0; }
+.world-lore-dropdown::backdrop { background: transparent; }
+.world-lore-dropdown h2 { margin: 1rem .7rem .35rem; color: #bda77f; font: .7rem/1.5 Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.world-lore-dropdown ul { margin: 0; padding: 0; list-style: none; }
+.world-lore-dropdown a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem; box-sizing: border-box; padding: .55rem .7rem; border-radius: .45rem; color: #f1e5cc; font: inherit; text-decoration: none; }
+.world-lore-dropdown a:hover, .world-lore-dropdown a:focus-visible { background: rgba(218, 191, 142, .12); color: #fff0ca; }
+.world-lore-dropdown .world-lore-dropdown-overview { margin-bottom: .4rem; border-bottom: 1px solid rgba(218, 191, 142, .25); border-radius: .45rem .45rem 0 0; color: #e8c98e; }

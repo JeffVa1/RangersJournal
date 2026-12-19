@@ -1,0 +1,10 @@
+---
+import type { LoreTextBlock } from "../lib/world-lore";
+import LoreText from "./LoreText.astro";
+interface Props { blocks: LoreTextBlock[] }
+const { blocks } = Astro.props;
+---
+{blocks.map(block => block.type === "list"
+  ? <ul>{block.items?.map(item => <li><LoreText text={item} /></li>)}</ul>
+  : <p><LoreText text={block.text} /></p>
+)}

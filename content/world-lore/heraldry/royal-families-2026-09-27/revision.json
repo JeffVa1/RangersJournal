@@ -1,0 +1,8 @@
+{
+  "house": "Drevik",
+  "original": "C:\\Users\\crook\\.codex\\generated_images\\01a0e60c-a81f-7882-9f13-1b247075d4be\\exec-e34686c5-0fe5-499c-9be4-dda59263466d.png",
+  "finalSource": "C:\\Users\\crook\\.codex\\generated_images\\01a0e60c-a81f-7882-9f13-1b247075d4be\\exec-7a360487-3b2a-4095-a06a-5e1894cd9e02.png",
+  "tool": "Built-in ImageGen",
+  "reason": "Clean parchment background replacing transparency and fringe artifacts.",
+  "prompt": "Edit this House Drevik heraldic crest. Change ONLY the background and edge compositing: replace all transparent, black, noisy, red or yellow fringe regions outside the crest with clean warm pale ivory parchment with subtle fine paper grain, like an illuminated medieval armorial page. The entire square canvas must be opaque ivory parchment behind the complete crest, including holes in the acanthus mantling. Remove all color-fringing artifacts outside the artwork. Preserve exactly the rust-red dragon, iron sword, gold laurel, slate shield, weathered border, ornamentation, composition, hand-painted ink and gold-leaf style, and the ribbon text 'HOUSE DREVIK'. Keep original square resolution and all shield/name details. No new objects, no extra text, no crop."
+}

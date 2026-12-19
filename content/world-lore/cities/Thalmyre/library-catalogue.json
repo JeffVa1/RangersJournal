@@ -1,0 +1,786 @@
+{
+  "categories": [
+    {
+      "name": "History and Irillis",
+      "learningSkill": "Intelligence (History)"
+    },
+    {
+      "name": "Abjuration",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Conjuration",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Divination",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Enchantment",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Evocation",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Illusion",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Necromancy",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Transmutation",
+      "learningSkill": "Intelligence (Arcana)"
+    },
+    {
+      "name": "Nature",
+      "learningSkill": "Intelligence (Nature)"
+    },
+    {
+      "name": "Mathematics",
+      "learningSkill": "Intelligence (Investigation)"
+    },
+    {
+      "name": "Law and Civic Administration",
+      "learningSkill": "Intelligence (History)"
+    },
+    {
+      "name": "Geography and Navigation",
+      "learningSkill": "Intelligence (History)"
+    },
+    {
+      "name": "Medicine",
+      "learningSkill": "Wisdom (Medicine)"
+    },
+    {
+      "name": "Languages and Scholarship",
+      "learningSkill": "Intelligence (Investigation)"
+    },
+    {
+      "name": "Fieldcraft and Practical Arts",
+      "learningSkill": "Intelligence (Investigation)"
+    },
+    {
+      "name": "Religion and Funerary Customs",
+      "learningSkill": "Intelligence (Religion)"
+    },
+    {
+      "name": "Chronurgy and Timekeeping",
+      "learningSkill": "Intelligence (Arcana)"
+    }
+  ],
+  "books": [
+    {
+      "id": "P01",
+      "title": "Reeds, Rain, and Safe Ground",
+      "author": "Hollen Marsh",
+      "category": "Fieldcraft and Practical Arts",
+      "information": "Dry ground, windbreaks, drainage, and the signs of a campsite that will flood.",
+      "benefit": "Advantage on one Wisdom (Survival) check to find a dry campsite or weather shelter.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P02",
+      "title": "A Fisher's Eye",
+      "author": "Dena Pike",
+      "category": "Fieldcraft and Practical Arts",
+      "information": "Surface weeds, changing water color, snagged lines, and visible hazards around fishing boats.",
+      "benefit": "Advantage on one Wisdom (Perception) check to spot a visible hazard on or beside ordinary water. Does not identify an unseen laboratory.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P03",
+      "title": "Tracks at the Waterline",
+      "author": "Orris Fen",
+      "category": "Fieldcraft and Practical Arts",
+      "information": "How mud, reeds, and wave action preserve or erase tracks at a shoreline.",
+      "benefit": "Advantage on one Wisdom (Survival) check to follow tracks through mud, reeds, or a shoreline. Does not create tracks where none exist.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P04",
+      "title": "The Patient Mind",
+      "author": "Sister Vala",
+      "category": "Enchantment",
+      "information": "Attention exercises for slowing down, observing carefully, and separating fear from evidence.",
+      "benefit": "Advantage on one Wisdom ability check of the reader's choice. This broad benefit still excludes saving throws and follows all shared limits.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P05",
+      "title": "Hands Before the Healer",
+      "author": "Meret Dorn",
+      "category": "Medicine",
+      "information": "Basic triage, signs of shock, and when an injury requires a trained healer.",
+      "benefit": "Advantage on one Wisdom (Medicine) check to stabilize a creature or assess an ordinary injury. No healing points are granted.",
+      "access": "Public",
+      "learningSkill": "Wisdom (Medicine)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P06",
+      "title": "Leaves Worth Knowing",
+      "author": "Alda Senn",
+      "category": "Nature",
+      "information": "Common useful plants and their harmful lookalikes; no recipe creates a healing potion.",
+      "benefit": "Advantage on one Intelligence (Nature) check to identify a plant or distinguish ordinary useful plants from harmful ones.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Nature)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P07",
+      "title": "Clouds over the Great Wastes",
+      "author": "Peren Holt",
+      "category": "Geography and Navigation",
+      "information": "Visible cloud and wind patterns on the desert margin and ordinary weather forecasting.",
+      "benefit": "Advantage on one Wisdom (Survival) check to predict near-term weather from visible signs.",
+      "access": "Public",
+      "learningSkill": "Intelligence (History)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P08",
+      "title": "Beasts That Bite the Hand",
+      "author": "Torra Ash",
+      "category": "Nature",
+      "information": "How ordinary animals signal fear, aggression, and readiness to follow a handler.",
+      "benefit": "Advantage on one Wisdom (Animal Handling) check to calm or guide a frightened nonmagical animal.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Nature)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P09",
+      "title": "Barrels, Knots, and Bad Backs",
+      "author": "Fenna Coil",
+      "category": "Fieldcraft and Practical Arts",
+      "information": "Hauling angles, secure knots, and moving heavy loads with available ropes.",
+      "benefit": "Advantage on one Strength (Athletics) check to haul a load or secure a moving rope under strain.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P10",
+      "title": "Walking Where the Ice Thins",
+      "author": "Jessa Mire",
+      "category": "Fieldcraft and Practical Arts",
+      "information": "Reading a slippery surface and choosing a stable path across wet timber or thin ice.",
+      "benefit": "Advantage on one Dexterity (Acrobatics) check to keep balance on a slippery surface.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P11",
+      "title": "Reading a Market Face",
+      "author": "Davren Pell",
+      "category": "Law and Civic Administration",
+      "information": "Bargaining habits, pressure tactics, and common misrepresentations in a market.",
+      "benefit": "Advantage on one Wisdom (Insight) check to assess a seller's immediate bargaining intentions. It does not read thoughts.",
+      "access": "Public",
+      "learningSkill": "Intelligence (History)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P12",
+      "title": "A Fair Measure",
+      "author": "Bellis Marr",
+      "category": "Mathematics",
+      "information": "Weights, delivery receipts, and comparing private totals with a public assessment.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to find an inconsistency in ordinary weights, invoices, or accounts.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P13",
+      "title": "Speak So They Listen",
+      "author": "Lethra Vale",
+      "category": "Law and Civic Administration",
+      "information": "How to state a specific practical request clearly enough for an official to act.",
+      "benefit": "Advantage on one Charisma (Persuasion) check to present a practical request to a clerk or administrator.",
+      "access": "Public",
+      "learningSkill": "Intelligence (History)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P14",
+      "title": "Roads of Elandros: A Traveler's Index",
+      "author": "The Surveyors' Table",
+      "category": "History and Irillis",
+      "information": "Established settlements and trade routes, including ordinary travel references toward Ravenshade.",
+      "benefit": "Advantage on one Intelligence (History) check about a known settlement or established trade route. No unrecorded secret route is supplied.",
+      "access": "Public",
+      "learningSkill": "Intelligence (History)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P15",
+      "title": "The Lantern and the Audience",
+      "author": "Caressa Tor",
+      "category": "Languages and Scholarship",
+      "information": "Structuring a short address so a small audience remembers the useful point.",
+      "benefit": "Advantage on one Charisma (Performance) check to tell a story or address a small audience.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "P16",
+      "title": "Small Mends, Lasting Work",
+      "author": "Hesta Loom",
+      "category": "Fieldcraft and Practical Arts",
+      "information": "Practical repairs to straps, hinges, covers, and other handheld mundane objects.",
+      "benefit": "Advantage on one Dexterity check using an appropriate artisan's tool to repair a mundane handheld object. The reader still needs the required tools.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "S01",
+      "title": "Nine Colleges, One City",
+      "author": "Venna Rhask",
+      "category": "History and Irillis",
+      "information": "The eight magic colleges and general studies, their public functions, and their shared administration.",
+      "benefit": "Advantage on one Intelligence (History) check about Thalmyre's public college organization or traditions.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (History)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S02",
+      "title": "Dynasties of the Eastern Seats",
+      "author": "Professor Halvren Sarth",
+      "category": "History and Irillis",
+      "information": "Officially recorded noble successions, with obvious imperial bias; its claims are not proof of secret history.",
+      "benefit": "Advantage on one Intelligence (History) check about officially recorded noble succession. The text is partisan; the benefit helps recall its claims, not certify hidden truths.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (History)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S03",
+      "title": "Before the Footnote",
+      "author": "Darel Winn",
+      "category": "Languages and Scholarship",
+      "information": "Comparing editions, recognizing missing citations, and identifying passages changed by a later copyist.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to compare two documents for discrepancies or later alterations.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S04",
+      "title": "A Grammar of Old Trade Speech",
+      "author": "Ressa Nhal",
+      "category": "Languages and Scholarship",
+      "information": "Related mundane trade-language forms and how to infer the rough sense of a short inscription.",
+      "benefit": "Advantage on one Intelligence check to infer the general meaning of a short mundane inscription in a related language. Does not grant language proficiency or decode a private cipher.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S05",
+      "title": "Measured Wards",
+      "author": "Orvek Thann",
+      "category": "Abjuration",
+      "information": "Common visible protective inscriptions and the questions needed before testing a ward.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to interpret an observable protective inscription. Does not dispel or bypass it.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S06",
+      "title": "The Honest Illusion",
+      "author": "Mirava Vesh",
+      "category": "Illusion",
+      "information": "Observation exercises for scrutinizing an apparent visual illusion when its effect permits investigation.",
+      "benefit": "Advantage on one Intelligence (Investigation) check made to scrutinize an apparent visual illusion when the actual effect permits that check.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S07",
+      "title": "Principles of Changed Matter",
+      "author": "Belthran Kest",
+      "category": "Transmutation",
+      "information": "Observable signs of changed materials and why one successful demonstration does not prove permanence.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to interpret visible evidence of a material transmutation. No identification of an unknown specimen's maker.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S08",
+      "title": "Stars for the Late Traveler",
+      "author": "Ilyra Thesk",
+      "category": "Divination",
+      "information": "Reading visible stars to establish an ordinary direction of travel.",
+      "benefit": "Advantage on one Wisdom (Survival) check to navigate by visible stars.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S09",
+      "title": "The Copyist's Unsteady Hand",
+      "author": "Korrin Page",
+      "category": "Languages and Scholarship",
+      "information": "Letter forms, stroke order, ink habits, and inconsistencies in mundane forged documents.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to detect inconsistent handwriting or a forged mundane document.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S10",
+      "title": "On Listening Before Replying",
+      "author": "Caldris Orenn",
+      "category": "Enchantment",
+      "information": "Negotiation questions, pauses, and changes of behavior that may reveal immediate intentions.",
+      "benefit": "Advantage on one Wisdom (Insight) check during a formal negotiation. It cannot establish facts unavailable from the speaker's behavior.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S11",
+      "title": "Ash, Oil, and the First Spark",
+      "author": "Rhazek Tor",
+      "category": "Evocation",
+      "information": "Mundane fire patterns, fuel, soot, and how to distinguish an ignition point from later spread.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to trace the likely mundane origin of a visible fire.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "S12",
+      "title": "Maps without Mountains",
+      "author": "Solren Vey",
+      "category": "Geography and Navigation",
+      "information": "Comparing a map with visible terrain and checking distances with cartographic tools.",
+      "benefit": "Advantage on one Intelligence check using cartographer's tools to compare a map with visible terrain. Tools are still required.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (History)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "R01",
+      "title": "Northern Masonry before the Present Age",
+      "author": "author disputed",
+      "category": "History and Irillis",
+      "information": "Documented northern masonry traditions; it does not reveal the true fall of Irillis.",
+      "benefit": "Advantage on one Intelligence (History) check to recognize a documented northern architectural tradition. Does not reveal the true history of Irillis by itself.",
+      "access": "Special",
+      "learningSkill": "Intelligence (History)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "R02",
+      "title": "Errors in Repeated Timekeeping",
+      "author": "annotated faculty copy",
+      "category": "Chronurgy and Timekeeping",
+      "information": "How to record a visible timing anomaly without assuming its cause; no private pupil cadence is supplied.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to analyze a visible timing anomaly. Does not reproduce Veythar's private pupil cadence or reveal Kronos's fate.",
+      "access": "Special",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "R03",
+      "title": "Funerary Customs of the Old River Towns",
+      "author": "Selda Nym",
+      "category": "Religion and Funerary Customs",
+      "information": "Recorded burial customs, memorial forms, and respectful treatment of ordinary remains.",
+      "benefit": "Advantage on one Intelligence (Religion) check to interpret a documented burial custom. Does not locate Durlin's body.",
+      "access": "Special",
+      "learningSkill": "Intelligence (Religion)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "R04",
+      "title": "The Seal and Its Successors",
+      "author": "Othrek Varr",
+      "category": "Abjuration",
+      "information": "Layers of visible ward inscriptions and signs that a later generation repaired an older seal.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to distinguish generations of visible ward inscriptions. Does not open them.",
+      "access": "Special",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "R05",
+      "title": "Courts of Petition: Forms and Precedents",
+      "author": "Registry compilation",
+      "category": "Law and Civic Administration",
+      "information": "Ordinary petition forms, defined requests, and precedents for correcting an administrative record.",
+      "benefit": "Advantage on one Charisma (Persuasion) check to present a properly framed procedural request to an official. Does not compel a pardon or lawful outcome.",
+      "access": "Special",
+      "learningSkill": "Intelligence (History)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "R06",
+      "title": "Numbers That Refuse to Agree",
+      "author": "Talvara Senn",
+      "category": "Mathematics",
+      "information": "Reconciling conflicting totals and showing exactly which missing entry would explain the discrepancy.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to reconcile conflicting account totals. Missing records remain missing.",
+      "access": "Special",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "R07",
+      "title": "Attention under Interrogation",
+      "author": "an approved teaching transcript",
+      "category": "Enchantment",
+      "information": "Recognizing a questioner's immediate tactic without granting immunity to coercion or magic.",
+      "benefit": "Advantage on one Wisdom (Insight) check to recognize a questioner's immediate tactic during an interrogation. No immunity to magic or fear.",
+      "access": "Special",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "R08",
+      "title": "The Unhurried Observer",
+      "author": "anonymous, restored copy",
+      "category": "Divination",
+      "information": "A method for noticing small physical details through sustained, deliberate observation.",
+      "benefit": "Advantage on one Wisdom (Perception) check to notice a small physical detail after at least one minute of deliberate observation. Does not pierce total concealment automatically.",
+      "access": "Special",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "N01",
+      "title": "The Wardwright's Maintenance Book",
+      "author": "Eris Vale",
+      "category": "Abjuration",
+      "information": "Recognize worn visible ward boundaries and document the fault before anyone touches them.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to diagnose visible damage to a protective inscription.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N02",
+      "title": "Anchors Before Arrival",
+      "author": "Vessa Coil",
+      "category": "Conjuration",
+      "information": "The ordinary preparations of a receiving space, destination records, and keeping landing areas clear.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to interpret an observable conjuration receiving circle.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N03",
+      "title": "A Summoner's Safe Distance",
+      "author": "Pellin Marr",
+      "category": "Conjuration",
+      "information": "How to recognize a marked summoning boundary and record its visible containment features.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to assess visible markings of a summoning boundary.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N04",
+      "title": "Porters at the Impossible Door",
+      "author": "Della Dorn",
+      "category": "Conjuration",
+      "information": "Mundane packing, labels, and inventory habits around magically transported goods.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to reconcile a mundane cargo manifest with a delivered load.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N05",
+      "title": "Questions a Mirror Cannot Answer",
+      "author": "Ilyra Thesk",
+      "category": "Divination",
+      "information": "Distinguishing observation, inference, and an unanswered question in a written magical forecast.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to interpret an available written divinatory forecast without treating it as certainty.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N06",
+      "title": "A Circle Clear of Houses",
+      "author": "Rhazek Tor",
+      "category": "Evocation",
+      "information": "Planning an exercise area and interpreting visible energy damage after a magical demonstration.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to analyze visible damage from an evocation effect.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N07",
+      "title": "The Apprentice's Banked Ember",
+      "author": "Hara Flint",
+      "category": "Evocation",
+      "information": "Practical control of ordinary heat, lamps, fuel stores, and a workroom fire.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to find an ordinary fire hazard in a room or workshop.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N08",
+      "title": "The Ear Behind the Curtain",
+      "author": "Mira Vale",
+      "category": "Illusion",
+      "information": "Listening for repeated sounds, echoes, and mundane inconsistencies in a performance space.",
+      "benefit": "Advantage on one Wisdom (Perception) check to locate an audible sound source in a room. It does not bypass magical silence.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N09",
+      "title": "Facades and Their Edges",
+      "author": "Mirava Vesh",
+      "category": "Illusion",
+      "information": "The visible seams and construction methods used in ordinary stage scenery and projected displays.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to interpret the visible structure of an illusion display.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N10",
+      "title": "Registers of the Quiet Hall",
+      "author": "Faculty teaching copy",
+      "category": "Necromancy",
+      "information": "How ordinary remains are named, received, and recorded in publicly authorized anatomy work. No secret subject lists are included.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to find a discrepancy in an ordinary remains-intake register.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N11",
+      "title": "Signs of Unquiet Remains",
+      "author": "Orven Kall",
+      "category": "Necromancy",
+      "information": "Observable signs associated with documented undead, without identifying an unknown creature's creator.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to interpret visible evidence of undeath.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N12",
+      "title": "A Measured Account of Life Force",
+      "author": "Restricted seminar transcript",
+      "category": "Necromancy",
+      "information": "The vocabulary used to compare documented life-force effects; no experimental facility or victim is named.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to analyze an observable necromantic effect. No spell or control of undead is granted.",
+      "access": "Special",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 15,
+      "hours": 4
+    },
+    {
+      "id": "N13",
+      "title": "Glass, Grain, and Treated Stone",
+      "author": "Belthran Kest",
+      "category": "Transmutation",
+      "information": "Repeatability, sample labeling, and visible differences between treated and untreated materials.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to compare an available material sample with a documented reference.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N14",
+      "title": "The Boundary of a Change",
+      "author": "Tera Wynn",
+      "category": "Transmutation",
+      "information": "How to record a transformation's observable extent and avoid assuming it affects an entire object.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to assess the visible extent of a transmutation effect.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N15",
+      "title": "Marsh Life beside Lake Lethren",
+      "author": "Nessa Pike",
+      "category": "Nature",
+      "information": "Ordinary reeds, fish, nesting animals, and signs of a disturbed freshwater habitat.",
+      "benefit": "Advantage on one Intelligence (Nature) check about an observed freshwater plant or animal.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Nature)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N16",
+      "title": "The Load-Bearing Curve",
+      "author": "Talvara Senn",
+      "category": "Mathematics",
+      "information": "Basic load calculations, stress diagrams, and why a damaged support cannot be judged by appearance alone.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to assess an ordinary structure using visible measurements.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Investigation)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N17",
+      "title": "Milestones of the Northern Roads",
+      "author": "Surveyors' Table",
+      "category": "Geography and Navigation",
+      "information": "Public northern road references and how to compare an itinerary with known waypoints. No hidden laboratory is mapped.",
+      "benefit": "Advantage on one Intelligence (History) check to recall a publicly recorded northern road or waypoint.",
+      "access": "Public",
+      "learningSkill": "Intelligence (History)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N18",
+      "title": "Cold Hands, Clear Decisions",
+      "author": "Meret Dorn",
+      "category": "Medicine",
+      "information": "Recognizing ordinary exposure and choosing a practical sequence of warming, shelter, and assessment.",
+      "benefit": "Advantage on one Wisdom (Medicine) check to assess a creature suffering ordinary cold exposure.",
+      "access": "Public",
+      "learningSkill": "Wisdom (Medicine)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N19",
+      "title": "Clean Water, Clean Instruments",
+      "author": "Talla Reed",
+      "category": "Medicine",
+      "information": "Mundane hygiene, contaminated supplies, and visible signs that a work area needs cleaning.",
+      "benefit": "Advantage on one Wisdom (Medicine) check to assess an ordinary contamination risk in medical supplies or a treatment space.",
+      "access": "Public",
+      "learningSkill": "Wisdom (Medicine)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N20",
+      "title": "Calendars of the River Shrines",
+      "author": "Sela Orr",
+      "category": "Religion and Funerary Customs",
+      "information": "Public observances, seasonal offerings, and common religious dates. No hidden Seraph history is supplied.",
+      "benefit": "Advantage on one Intelligence (Religion) check to recognize a documented public rite or observance.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Religion)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N21",
+      "title": "The Offering and the Ledger",
+      "author": "Dorrin Vale",
+      "category": "Religion and Funerary Customs",
+      "information": "Comparing public shrine donations with mundane accounts and assigned uses.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to find a discrepancy in ordinary donation accounts.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Religion)",
+      "dc": 13,
+      "hours": 2
+    },
+    {
+      "id": "N22",
+      "title": "Pendulums, Escapements, and Error",
+      "author": "Veythar, teaching edition",
+      "category": "Chronurgy and Timekeeping",
+      "information": "Ordinary clock mechanics and systematic recording of a fault; no pupil seal or private training is encoded.",
+      "benefit": "Advantage on one Intelligence (Investigation) check to diagnose an observable mundane timekeeping fault.",
+      "access": "Public",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 10,
+      "hours": 1
+    },
+    {
+      "id": "N23",
+      "title": "Ordering the Observed Moment",
+      "author": "Visiting researchers' compilation",
+      "category": "Chronurgy and Timekeeping",
+      "information": "How to describe the order of witnessed events around a timing anomaly without inventing what was not seen.",
+      "benefit": "Advantage on one Intelligence (Arcana) check to analyze the recorded order of a witnessed timing anomaly.",
+      "access": "Scholars",
+      "learningSkill": "Intelligence (Arcana)",
+      "dc": 13,
+      "hours": 2
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "arcs": [
+    {
+      "slug": "part-1",
+      "title": "The Lost Scroll",
+      "shortTitle": "Part I",
+      "volumeLabel": "Vol I",
+      "description": "The first road from Drakensport into the hidden legacy of Irillis.",
+      "sourceFile": "content/session-recaps/part-1.md",
+      "bookId": "book1",
+      "cover": "/assets/books/book1/book_assets/cover.png",
+      "background": "/assets/books/book1/background.png",
+      "color": "#d60000"
+    },
+    {
+      "slug": "part-2",
+      "title": "The Pit",
+      "shortTitle": "Part II",
+      "volumeLabel": "Vol II",
+      "description": "The road into Ironwell, the depths of the Pit, and the first foothold of a wider rebellion.",
+      "sourceFile": "content/session-recaps/part-2.md",
+      "bookId": "book2",
+      "cover": "/assets/books/book2/book_assets/cover.png",
+      "background": "/assets/books/book2/background.png",
+      "color": "#9900d1"
+    }
+  ],
+  "redactions": [
+    {
+      "sourceFile": "content/session-recaps/part-1.md",
+      "startLine": 41,
+      "endLine": 47,
+      "label": "private character vision"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-2.md",
+      "startLine": 255,
+      "endLine": 256,
+      "label": "Shattered Seraph lore"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-2.md",
+      "startLine": 323,
+      "endLine": 339,
+      "label": "private Dominion bargain"
+    },
+    {
+      "sourceFile": "content/session-recaps/part-2.md",
+      "startLine": 131,
+      "endLine": 131,
+      "label": "Nullite lore"
+    }
+  ]
+}

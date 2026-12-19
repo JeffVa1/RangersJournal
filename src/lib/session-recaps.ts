@@ -1,0 +1,292 @@
+import recapConfig from "../../content/session-recaps/arcs.json";
+import part1Markdown from "../../content/session-recaps/part-1.md?raw";
+import part2Markdown from "../../content/session-recaps/part-2.md?raw";
+import part3Markdown from "../../content/session-recaps/part-3.md?raw";
+import part4Markdown from "../../content/session-recaps/part-4.md?raw";
+
+export interface RecapParagraph {
+  text: string;
+  redacted?: boolean;
+}
+
+export interface RecapSection {
+  id: string;
+  title: string;
+  paragraphs: RecapParagraph[];
+}
+
+export interface RecapSession {
+  number: number;
+  date: string;
+  title: string;
+  anchor: string;
+  sections: RecapSection[];
+}
+
+export interface RecapArc {
+  slug: string;
+  href: string;
+  title: string;
+  shortTitle: string;
+  volumeLabel: string;
+  description: string;
+  sourceFile: string;
+  bookId: string;
+  journalHref: string;
+  cover: string;
+  background: string;
+  color: string;
+  sessions: RecapSession[];
+  sessionRange: string;
+}
+
+interface RecapArcSource {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  volumeLabel: string;
+  description: string;
+  sourceFile: string;
+  bookId: string;
+  cover: string;
+  background: string;
+  color: string;
+  markdown: string;
+}
+
+interface RecapArcConfig {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  volumeLabel: string;
+  description: string;
+  sourceFile: string;
+  bookId: string;
+  cover: string;
+  background: string;
+  color: string;
+}
+
+interface DraftSection {
+  title: string;
+  lines: string[];
+}
+
+interface ParsedSectionDraft {
+  title: string;
+  paragraphs: RecapParagraph[];
+}
+
+interface DraftSession {
+  number: number;
+  date: string;
+  title: string;
+}
+
+interface RedactionRange {
+  sourceFile: string;
+  startLine: number;
+  endLine: number;
+  label: string;
+}
+
+interface RecapConfig {
+  arcs: RecapArcConfig[];
+  redactions: RedactionRange[];
+}
+
+const markdownBySourceFile: Record<string, string> = {
+  "content/session-recaps/part-1.md": part1Markdown,
+  "content/session-recaps/part-2.md": part2Markdown,
+  "content/session-recaps/part-3.md": part3Markdown,
+  "content/session-recaps/part-4.md": part4Markdown
+};
+
+const { arcs, redactions } = recapConfig as RecapConfig;
+
+const arcSources: RecapArcSource[] = arcs.map((source) => {
+  const markdown = markdownBySourceFile[source.sourceFile];
+
+  if (!markdown) {
+    throw new Error(`No recap markdown registered for ${source.sourceFile}`);
+  }
+
+  return {
+    ...source,
+    markdown
+  };
+});
+
+const redactionNotice = (label: string) =>
+  `[Redacted for player-facing publication: ${label}.]`;
+
+const selectedRedactions = redactions;
+
+const slugify = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const toParagraphs = (lines: string[]) =>
+  lines
+    .join("\n")
+    .split(/\n{2,}/)
+    .map((paragraph) =>
+      paragraph
+        .replace(/\s*\n\s*/g, " ")
+        .trim()
+        .replace(/^\*(.+)\*$/u, "$1")
+    )
+    .filter(Boolean);
+
+const toRecapParagraphs = (lines: string[]): RecapParagraph[] =>
+  toParagraphs(lines).map((text) => ({
+    text,
+    redacted: text.startsWith("[Redacted for player-facing publication:")
+  }));
+
+const applyRedactions = (source: RecapArcSource) => {
+  const ranges = selectedRedactions.filter(
+    (redaction) => redaction.sourceFile === source.sourceFile
+  );
+
+  if (ranges.length === 0) {
+    return source.markdown;
+  }
+
+  const lines = source.markdown.replace(/\r\n?/g, "\n").split("\n");
+
+  ranges.forEach((range) => {
+    lines[range.startLine - 1] = redactionNotice(range.label);
+
+    for (let index = range.startLine; index < range.endLine; index += 1) {
+      lines[index] = "";
+    }
+  });
+
+  return lines.join("\n");
+};
+
+const getSessionRange = (sessions: RecapSession[]) => {
+  const first = sessions[0]?.number;
+  const last = sessions[sessions.length - 1]?.number;
+
+  if (!first || !last) {
+    return "No sessions";
+  }
+
+  return first === last ? `Session ${first}` : `Sessions ${first}-${last}`;
+};
+
+const parseArc = (source: RecapArcSource): RecapArc => {
+  const lines = applyRedactions(source).replace(/\r\n?/g, "\n").split("\n");
+  const sessions: RecapSession[] = [];
+
+  let activeSession: DraftSession | null = null;
+  let activeSection: DraftSection | null = null;
+  let draftSections: ParsedSectionDraft[] = [];
+
+  const flushSection = () => {
+    if (!activeSection) {
+      return;
+    }
+
+    const paragraphs = toRecapParagraphs(activeSection.lines);
+    if (paragraphs.length > 0) {
+      draftSections.push({
+        title: activeSection.title,
+        paragraphs
+      });
+    }
+
+    activeSection = null;
+  };
+
+  const flushSession = () => {
+    flushSection();
+
+    if (!activeSession || draftSections.length === 0) {
+      activeSession = null;
+      draftSections = [];
+      return;
+    }
+
+    const sections = draftSections.map((section, index) => ({
+      id: `session-${activeSession?.number}-${slugify(section.title) || index + 1}`,
+      title: section.title,
+      paragraphs: section.paragraphs
+    }));
+
+    sessions.push({
+      ...activeSession,
+      anchor: `session-${activeSession.number}`,
+      sections
+    });
+
+    activeSession = null;
+    draftSections = [];
+  };
+
+  lines.forEach((line) => {
+    const sessionMatch = line.match(/^##\s+Session\s+(\d+)\s+-\s+(.+)$/);
+    if (sessionMatch) {
+      flushSession();
+      const number = Number.parseInt(sessionMatch[1] ?? "", 10);
+      activeSession = {
+        number,
+        date: sessionMatch[2]?.trim() ?? "",
+        title: `Session ${number}`
+      };
+      return;
+    }
+
+    const sectionMatch = line.match(/^###\s+(.+)$/);
+    if (sectionMatch && activeSession) {
+      flushSection();
+      activeSection = {
+        title: sectionMatch[1]?.trim() ?? "Recap",
+        lines: []
+      };
+      return;
+    }
+
+    if (!activeSession) {
+      return;
+    }
+
+    if (!activeSection) {
+      activeSection = {
+        title: "Recap",
+        lines: []
+      };
+    }
+
+    activeSection.lines.push(line);
+  });
+
+  flushSession();
+
+  return {
+    slug: source.slug,
+    href: `/session-recaps/${source.slug}`,
+    title: source.title,
+    shortTitle: source.shortTitle,
+    volumeLabel: source.volumeLabel,
+    description: source.description,
+    sourceFile: source.sourceFile,
+    bookId: source.bookId,
+    journalHref: `/library#${source.bookId}/read`,
+    cover: source.cover,
+    background: source.background,
+    color: source.color,
+    sessions,
+    sessionRange: getSessionRange(sessions)
+  };
+};
+
+export const recapArcs = arcSources.map(parseArc);
+
+export const getRecapArc = (slug: string | undefined) =>
+  recapArcs.find((arc) => arc.slug === slug);

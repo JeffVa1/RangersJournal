@@ -1,0 +1,6 @@
+---
+import { linkLoreText } from "../lib/lore-links";
+interface Props { text?: string }
+const { text = "" } = Astro.props;
+---
+{linkLoreText(text).map(part => part.href ? <a class="lore-entity-link" href={part.href}>{part.text}</a> : part.text)}
