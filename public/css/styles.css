@@ -200,7 +200,9 @@ img {
   transition:
     width 180ms ease,
     border-radius 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    opacity 600ms ease,
+    visibility 600ms;
   overflow: hidden;
 }
 
@@ -4293,7 +4295,7 @@ img {
 }
 
 @media (max-width: 940px) and (orientation: portrait) {
-  body:not(.session-recaps-page):not(.map-page):not(.world-lore-page)::before {
+  body:not(.home-page):not(.session-recaps-page):not(.map-page):not(.world-lore-page)::before {
     content: "Rotate to landscape";
     position: fixed;
     inset: 0;
@@ -4311,7 +4313,7 @@ img {
     letter-spacing: 0.08em;
   }
 
-  body:not(.session-recaps-page):not(.map-page):not(.world-lore-page)::after {
+  body:not(.home-page):not(.session-recaps-page):not(.map-page):not(.world-lore-page)::after {
     content: "";
     position: fixed;
     inset: 1rem;
