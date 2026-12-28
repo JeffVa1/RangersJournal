@@ -34,7 +34,7 @@ The God-King's rule began from the ruins. His bond with Eternity made him deathl
 Era: 450 years ago
 Group: The Biig Adventure
 Summary: A coven of hags discovered Whimsy in living creatures and learned to extract it into themselves.
-Images: /assets/WorldLoreArt/Biigs.png :: Biigs :: The strange immortal who carries a growing piece of Whimsy.
+Images: /assets/side-stories/biig/biigs.webp :: Biigs :: The strange immortal who carries a growing piece of Whimsy.
 Links:
 
 Whimsy had already spread through the creatures of the land, granting the world a measure of chaos through living will. Biigs carried a larger and stranger piece because Whimsy mistook his broken mind for that of a simple creature.
@@ -68,7 +68,7 @@ GIANT rescued Brooke's missing husband, Puddles, from a passage full of poisonou
 Era: 450 years ago
 Group: The Biig Adventure
 Summary: Opening the coffin freed a halfling and ended the loop. When Maudra turned her dagger on him, her companions took his side.
-Image: /assets/WorldLoreArt/Biigs.png :: Biigs :: The halfling who named himself above the empty pool.
+Image: /assets/side-stories/biig/biigs.webp :: Biigs :: The halfling who named himself above the empty pool.
 
 Maudra caught the escaping Whimsy in her dagger until the lid came free and her hag form stood revealed. Whimsy had given the halfling inside the awareness to ask who he was. GIANT shielded him from her blade. Hidvar's echo dragged Maudra onto poisoned spikes, but she escaped with her grungs by casting Plane Shift. Watching from a ledge, the halfling considered the name Smalls, then chose Biigs.
 
