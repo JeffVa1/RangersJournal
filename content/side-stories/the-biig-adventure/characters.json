@@ -1,0 +1,91 @@
+[
+  {
+    "id": "hadvar",
+    "name": "Hadvar Highdelve",
+    "role": "Dwarven cleric",
+    "portrait": "/assets/side-stories/biig/hadvar.webp",
+    "alt": "Hadvar holding his cast iron pan, his cooking utensils strapped to his pack.",
+    "bio": [
+      "Hadvar Highdelve is a dwarven cleric whose powers resonate through his food. He heals with snacks and meals, blesses with a sprinkle of herbs, and wields his prized cast iron pan as a weapon.",
+      "Hadvar set out from his hometown with his twin brother, Hidvar. Together they decided to explore the world and put their skills to the test, with Hidvar slaying beasts and Hadvar cooking them into exotic delicacies.",
+      "Hadvar dreams of opening a restaurant with food delicious enough to draw in common folk and nobles alike. His greatest flaw is that he sometimes stops to taste the ingredients before Hidvar has finished slaying them.",
+      "Hadvar is fiercely loyal to his twin brother and loves giving him unique meals to taste test, along with anyone else near enough to hand a plate to."
+    ]
+  },
+  {
+    "id": "hidvar",
+    "name": "Hidvar Highdelve",
+    "role": "Dwarven Echo Knight",
+    "portrait": "/assets/side-stories/biig/hidvar.webp",
+    "alt": "Hidvar in dark armor with a fur collar and a sword over his shoulder.",
+    "bio": [
+      "Hidvar Highdelve is a dwarven Echo Knight who travels the wilds alongside his twin brother, Hadvar, in search of exotic and rare creatures worthy of his brother’s cooking pot.",
+      "As the monster hunter of the pair, Hidvar favors practical, head-on solutions, trusting his steel, his instincts, and the warning whispers of his sword. Bold, confident, and quick to face danger, he is often the first to charge into the unknown, especially when his brother’s safety is at stake. Though his courage is undeniable, his greatest weakness may be how fiercely overprotective he is of Hadvar."
+    ]
+  },
+  {
+    "id": "g1-4nt",
+    "name": "G1-4NT",
+    "role": "Warforged armorer artificer",
+    "portrait": "/assets/side-stories/biig/g1-4nt.webp",
+    "alt": "G1-4NT in hammered plate with brass fittings and a workshop apron.",
+    "bio": [
+      "A renowned artificer created G1-4NT as a workshop companion. At his master’s side, G1-4NT learned smithing, tinkering, jewelry making, and enchanting. Customers across the continent knew his master’s wares and magic items.",
+      "After his master died, G1-4NT set off to meet the peoples of the continent and learn how to live among them on his own terms. Each new place gives him a chance to hone his craft. One day, he hopes to carry on his creator’s legacy."
+    ]
+  },
+  {
+    "id": "morkar",
+    "name": "Morkar Moonleaf",
+    "role": "Orc soldier",
+    "portrait": "/assets/side-stories/biig/morkar.webp",
+    "alt": "Morkar in chain mail, resting a notched blade against the ground.",
+    "bio": [
+      "Morkar Moonleaf is a battle-worn orc soldier with a taste for bloodshed."
+    ]
+  },
+  {
+    "id": "dresden",
+    "name": "Dresden Versil",
+    "role": "Half-elf sorcerer",
+    "portrait": "/assets/side-stories/biig/dresden-portrait.webp",
+    "alt": "Dresden Versil in his dark traveling coat, summoning violet psionic magic.",
+    "bio": [
+      "Dresden Versil grew up on the run in Ravenshade. His father knew what being recognized as half-elves could cost them. Before he was captured, he mutilated Dresden’s ears so no one could identify his son by their shape. From then on, Dresden fended for himself on the streets.",
+      "For years, Dresden’s luck was so bad he thought himself cursed. On his seventeenth birthday, his powers awoke. He had grown up hearing stories of the ancient elves, and now he set out to discover how they fell.",
+      "Dresden still takes any chance he gets to cheat a noble. When he struck a noble’s son in Ravenshade, the mayor let the boy’s house cut off Dresden’s hand."
+    ]
+  },
+  {
+    "id": "maudra",
+    "name": "Maudra",
+    "role": "Hexblood witch and antiquarian",
+    "portrait": "/assets/side-stories/biig/maudra.webp",
+    "alt": "Maudra in a broad-brimmed witch’s hat and a dark traveling coat.",
+    "bio": [
+      "Maudra introduced herself to the company as a hexblood witch and collector of ancient artifacts. She had little patience for anyone who came between her and a find. A magical practice that had outlived its practitioners fascinated her, and preserving those traditions shaped her own spellwork.",
+      "At the sarcophagus, the company saw what else she had come to collect. Maudra belonged to a coven of hags that had learned to steal Whimsy from living things. She drew the escaping magic into her dagger. When the lid came off and her hag form stood revealed, she turned that dagger on the halfling inside.",
+      "Biigs escaped her. Back among the witches, Maudra withdrew to study the Whimsy left in her blade, looking for a way to track him or set a trap. Her standing in the coven had suffered. Finding him became an obsession."
+    ]
+  },
+  {
+    "id": "biigs",
+    "name": "Biigs",
+    "role": "Halfling touched by Whimsy",
+    "portrait": "/assets/WorldLoreArt/Biigs.png",
+    "alt": "Biigs in his feathered cap, with a wicker basket on his back.",
+    "bio": [
+      "A halfling in a purple-feathered cap stepped from the coffin asking who he was. Whimsy had given him the awareness to choose an answer. From a ledge above the drained pool, he tried out “Smalls,” thought better of it, and called himself Biigs."
+    ]
+  },
+  {
+    "id": "long-legs",
+    "name": "Long-Legs",
+    "role": "Shapeshifter",
+    "bio": [
+      "When Maudra needed time to open the coffin, Long-Legs took spider form. He spun the webbing that held the company’s net around five snapping hydra heads."
+    ],
+    "portrait": "/assets/side-stories/biig/long-legs.webp",
+    "alt": "A question mark stands in for Long-Legs’s portrait."
+  }
+]

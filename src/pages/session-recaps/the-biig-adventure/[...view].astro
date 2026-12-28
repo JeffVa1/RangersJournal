@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import RecapReader from "../../../components/RecapReader.astro";
+import { parseRecapSessions } from "../../../lib/session-recaps";
+import story from "../../../../content/session-recaps/The Biig Adventure.md?raw";
+import cast from "../../../../content/side-stories/the-biig-adventure/characters.json";
+
+export function getStaticPaths() {
+  return [undefined, "film", "recaps", "characters", ...cast.map(member => `characters/${member.id}`)]
+    .map(view => ({ params: { view } }));
+}
+
+const root = "/session-recaps/the-biig-adventure";
+const view = Astro.params.view ?? "film";
+const [section, characterId] = view.split("/");
+const member = cast.find(character => character.id === characterId);
+const tabs = [
+  { label: "Film", section: "film", href: root },
+  { label: "Recaps", section: "recaps", href: root + "/recaps" },
+  { label: "Characters", section: "characters", href: root + "/characters" }
+];
+const pageTitle = member?.name ?? tabs.find(tab => tab.section === section)?.label;
+const intro = story.split(/^## /m)[0].replace(/^# [^\n]+/, "").trim();
+---
+
+<BaseLayout title={`${pageTitle} | The Biig Adventure`} bodyClass="session-recaps-page">
+  <link slot="head" rel="stylesheet" href="/css/biig-adventure.css" />
+  <main class="recaps-main recaps-detail-main biig-main">
+    <div class="recaps-backdrop" aria-hidden="true">
+      <div class="recaps-backdrop-image"></div>
+      <div class="recaps-backdrop-vignette"></div>
+    </div>
+    <a class="shelf-return" href="/session-recaps#side-stories"><span aria-hidden="true">←</span> Side Stories</a>
+
+    <header class="adventure-heading">
+      <div>
+        <p class="story-eyebrow">Tyler’s one-shot · 450 years before The Fifth Flame</p>
+        <h1>The Biig Adventure</h1>
+      </div>
+    </header>
+    <nav class="adventure-nav" aria-label="The Biig Adventure">
+      {tabs.map(tab => <a href={tab.href} aria-current={tab.section === section ? "page" : undefined}>{tab.label}</a>)}
+    </nav>
+
+    {section === "recaps" && <RecapReader sessions={parseRecapSessions(story)} label="The Biig Adventure" intro={intro} />}
+
+    {section === "characters" && !member && (
+      <section class="cast-grid" aria-label="Character portraits and backstories">
+        {cast.map(character => (
+          <a class="cast-card" href={`${root}/characters/${character.id}`}>
+            <img src={character.portrait} alt="" loading="lazy" />
+            <div>
+              <p>{character.role}</p>
+              <h2>{character.name}</h2>
+            </div>
+          </a>
+        ))}
+      </section>
+    )}
+
+    {member && (
+      <section class="cast-profile" aria-labelledby="character-name">
+        {member.portrait && <a class="cast-portrait" href={member.portrait} aria-label={`View full artwork for ${member.name}`}>
+          <img src={member.portrait} alt={member.alt} />
+        </a>}
+        <div class="profile-copy">
+          <a class="shelf-return" href={root + "/characters"}><span aria-hidden="true">←</span> All characters</a>
+          <p class="story-eyebrow">{member.role}</p>
+          <h2 id="character-name">{member.name}</h2>
+          {member.bio.map(paragraph => <p>{paragraph}</p>)}
+        </div>
+      </section>
+    )}
+
+    {section === "film" && (
+      <section class="adventure-film" aria-labelledby="film-status">
+        <img src="/assets/side-stories/biig/the-biig-adventure-poster.webp" alt="The Biig Adventure movie poster, with the expedition gathered around a coffin beneath a five-headed hydra." />
+        <div class="film-announcement">
+          <h2 id="film-status">Film coming soon</h2>
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>

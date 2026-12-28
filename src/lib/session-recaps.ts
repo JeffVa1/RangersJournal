@@ -16,7 +16,7 @@ export interface RecapSection {
 }
 
 export interface RecapSession {
-  number: number;
+  number: number | null;
   date: string;
   title: string;
   subtitle?: string;
@@ -78,7 +78,7 @@ interface ParsedSectionDraft {
   paragraphs: RecapParagraph[];
 }
 
-type DraftSession = Omit<RecapSession, "anchor" | "sections">;
+type DraftSession = Omit<RecapSession, "sections">;
 
 interface RedactionRange {
   sourceFile: string;
@@ -177,8 +177,8 @@ const getSessionRange = (sessions: RecapSession[]) => {
   return first === last ? `Session ${first}` : `Sessions ${first}–${last}`;
 };
 
-const parseArc = (source: RecapArcSource): RecapArc => {
-  const lines = applyRedactions(source).replace(/\r\n?/g, "\n").split("\n");
+export const parseRecapSessions = (markdown: string): RecapSession[] => {
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
   const sessions: RecapSession[] = [];
 
   let activeSession: DraftSession | null = null;
@@ -217,15 +217,15 @@ const parseArc = (source: RecapArcSource): RecapArc => {
       return;
     }
 
+    const anchor = activeSession.anchor;
     const sections = draftSections.map((section, index) => ({
-      id: `session-${activeSession?.number}-${slugify(section.title) || index + 1}`,
+      id: `${anchor}-${slugify(section.title) || index + 1}`,
       title: section.title,
       paragraphs: section.paragraphs
     }));
 
     sessions.push({
       ...activeSession,
-      anchor: `session-${activeSession.number}`,
       sections
     });
 
@@ -240,9 +240,16 @@ const parseArc = (source: RecapArcSource): RecapArc => {
       const number = Number(sessionMatch[1]);
       activeSession = {
         number,
+        anchor: `session-${number}`,
         date: sessionMatch[2]?.trim() ?? "",
         title: `Session ${number}`
       };
+      return;
+    }
+
+    if (/^## (?:Epilogue|Ending Notes)\s*$/i.test(line)) {
+      flushSession();
+      activeSession = { number: null, date: "", title: "Epilogue", anchor: "epilogue" };
       return;
     }
 
@@ -271,7 +278,11 @@ const parseArc = (source: RecapArcSource): RecapArc => {
   });
 
   flushSession();
+  return sessions;
+};
 
+const parseArc = (source: RecapArcSource): RecapArc => {
+  const sessions = parseRecapSessions(applyRedactions(source));
   return {
     slug: source.slug,
     href: `/session-recaps/${source.slug}`,

@@ -1,0 +1,251 @@
+/* The two shelves share the existing recap layout and its responsive sidebar gutters. */
+.campaign-shelf,
+.story-shelf {
+  min-height: 100svh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.campaign-shelf) { scroll-behavior: smooth; }
+}
+
+.shelf-divider {
+  width: min(82rem, 100%);
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 500;
+}
+
+.shelf-divider a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding-block: 0.7rem;
+  text-decoration: none;
+  color: #f2e4ca;
+}
+
+.shelf-divider a::before,
+.shelf-divider a::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #a48b67);
+}
+
+.shelf-divider a::after { transform: rotate(180deg); }
+.shelf-divider a:hover, .shelf-return:hover { color: white; }
+.shelf-return, .shelf-divider span, .feature-link span { font-family: Georgia, serif; }
+
+.story-shelf {
+  align-content: center;
+  background: linear-gradient(180deg, #16131bee, #0a0b11f5);
+  border-top: 1px solid #74614a;
+  gap: 1.65rem;
+}
+
+.shelf-heading h2 {
+  font-size: clamp(2.2rem, 5vw, 3.65rem);
+  margin: 0.65rem 0 0;
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.shelf-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.55rem;
+  color: #ded2bc;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.featured-adventure {
+  width: min(67rem, 100%);
+  display: grid;
+  grid-template-columns: minmax(10rem, 35%) 1fr;
+  overflow: hidden;
+  color: #fff6e5;
+  text-decoration: none;
+  border: 1px solid #87714e;
+  border-radius: 0.55rem;
+  background: radial-gradient(ellipse at 82% 3%, #3b2c3d, #201b24 56%, #17151a);
+  box-shadow: 0 1rem 3.4rem #0006;
+}
+
+.featured-adventure > img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  display: block;
+  object-fit: contain;
+  background: #100e12;
+}
+
+.feature-copy {
+  padding: clamp(1.5rem, 4vw, 3.7rem);
+  align-self: center;
+}
+
+.story-eyebrow, .feature-copy .story-eyebrow {
+  margin: 0;
+  color: #dfc799;
+  font: 500 0.77rem/1.45 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.feature-copy h3 {
+  font-size: clamp(2rem, 4.6vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0.65rem 0 1rem;
+}
+
+.feature-copy > p:not(.story-eyebrow), .profile-copy > p:not(.story-eyebrow) {
+  font: 1.11rem/1.58 Georgia, serif;
+  color: #e7dfd3;
+  max-width: 56ch;
+}
+
+.feature-link { display: inline-block; margin-top: 0.7rem; color: #f4d89f; }
+.featured-adventure:hover, .cast-card:hover { border-color: #e3cfa7; }
+:is(.featured-adventure, .shelf-divider a, .shelf-return, .adventure-nav a, .cast-card, .cast-portrait):focus-visible {
+  outline: 2px solid #ffe2a3;
+  outline-offset: 3px;
+}
+
+.biig-main { --arc-color: #9a7648; }
+.biig-main > :is(.adventure-heading, .adventure-nav, .recaps-detail-layout, .cast-grid, .cast-profile, .adventure-film) {
+  max-width: 82rem;
+}
+
+.biig-main .recaps-backdrop-image { opacity: 0.3; }
+.adventure-heading {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0 1.4rem;
+}
+
+.adventure-heading h1 {
+  font-size: clamp(2.1rem, 5.2vw, 4.3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0.4rem 0 0;
+}
+.adventure-nav {
+  display: flex;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+  border-block: 1px solid #ad966457;
+}
+
+.adventure-nav a {
+  display: grid;
+  place-content: center;
+  min-height: 3.1rem;
+  padding-inline: 0.3rem;
+  border-bottom: 2px solid transparent;
+  color: #d1c8bb;
+  text-decoration: none;
+}
+.adventure-nav a[aria-current], .adventure-nav a:hover { border-color: #e0bd7e; color: #fff2d8; }
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.cast-card {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  align-items: end;
+  min-width: 0;
+  aspect-ratio: 3/4;
+  color: #fff5e6;
+  text-decoration: none;
+  background: #201c24;
+  border: 1px solid #7e6e56;
+  border-radius: 0.5rem;
+}
+.cast-card img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.cast-card > div {
+  position: relative;
+  padding: 2.5rem 0.9rem 0.95rem;
+  background: linear-gradient(transparent, #100d0ce8 52%, #100d0c);
+}
+.cast-card h2 { font-weight: 500; font-size: 1.35rem; margin: 0.3rem 0 0; }
+.cast-card p { font: 0.85rem/1.35 Georgia, serif; color: #e6cfa9; margin: 0; }
+.cast-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 3.5vw, 3.5rem);
+}
+.cast-portrait {
+  flex: 0 1 28rem;
+  min-width: 0;
+  display: block;
+}
+.cast-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #8e7958;
+  border-radius: 0.5rem;
+}
+.profile-copy { flex: 1; }
+.profile-copy .shelf-return { margin-bottom: 0.9rem; }
+.profile-copy h2 { font-weight: 500; font-size: clamp(1.7rem, 3.3vw, 3rem); line-height: 1.1; margin: 0.5rem 0 1rem; }
+.adventure-film {
+  display: grid;
+  grid-template-columns: minmax(10rem, 24rem) 1fr;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #87714e;
+  border-radius: 0.55rem;
+  background: radial-gradient(ellipse at 15% 65%, #453047, transparent 70%), #141217;
+}
+.adventure-film img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.film-announcement {
+  padding: clamp(1.2rem, 4vw, 4rem);
+  text-align: center;
+}
+.film-announcement h2 {
+  margin: 0;
+  color: #f4e3bd;
+  font-size: clamp(1.65rem, 3.2vw, 3rem);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+@media (max-width: 650px) {
+  .story-shelf { align-content: start; padding-top: 1rem; }
+  .featured-adventure { grid-template-columns: 1fr; }
+  .featured-adventure > img { height: auto; max-height: 52svh; }
+  .adventure-film { grid-template-columns: 1fr; }
+  .adventure-film img { max-height: 65svh; object-fit: contain; }
+  .film-announcement { grid-row: 1; }
+  .feature-copy { padding: 1.2rem; }
+  .feature-copy > p:not(.story-eyebrow) { font-size: 1rem; }
+  .adventure-heading { padding-bottom: 0.7rem; }
+  .adventure-nav { gap: 0; justify-content: space-between; }
+  .cast-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.6rem; }
+  .cast-card { aspect-ratio: 3/4; }
+  .cast-card > div { padding: 2.5rem 0.5rem 0.55rem; }
+  .cast-card h2 { font-size: 1rem; }
+  .cast-card p { font-size: 0.72rem; }
+  .cast-profile { flex-direction: column; }
+  .cast-portrait { flex: none; width: min(100%, 21rem); }
+}
