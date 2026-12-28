@@ -9,3 +9,6 @@ output/
 .astro-*.log
 *.log
 .env*.local
+.DS_Store
+/generated_images/exec-*.png
+/public/assets/side-stories/biig/dresden.webp
