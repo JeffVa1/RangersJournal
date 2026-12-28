@@ -1,0 +1,20 @@
+---
+import type { TimelineEvent } from "../lib/world-lore";
+
+interface Props {
+  event: TimelineEvent;
+  active: boolean;
+}
+
+const { event, active } = Astro.props;
+---
+<button
+  class:list={["world-lore-timeline-node", { "is-active": active }]}
+  type="button"
+  aria-controls={`world-lore-event-${event.id}`}
+  aria-expanded={active}
+  data-lore-event-trigger={event.id}
+>
+  <span>{event.era}</span>
+  <strong>{event.title}</strong>
+</button>

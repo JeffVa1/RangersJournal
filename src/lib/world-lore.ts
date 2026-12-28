@@ -24,6 +24,7 @@ export interface TimelineEvent {
   id: string;
   title: string;
   era: string;
+  group: string;
   summary: string;
   images: LoreImage[];
   links: LoreLink[];
@@ -289,6 +290,7 @@ export const timelineEvents: TimelineEvent[] = timelineSource.sections.map(
       id: slugify(section.title),
       title: section.title,
       era: getAttr(attrs, "Era"),
+      group: getAttr(attrs, "Group"),
       summary: getAttr(attrs, "Summary"),
       images: parseImages(getAttr(attrs, "Images") || getAttr(attrs, "Image")),
       links: parseLinks(getAttr(attrs, "Links")),
@@ -296,6 +298,17 @@ export const timelineEvents: TimelineEvent[] = timelineSource.sections.map(
     };
   }
 );
+
+// Consecutive entries with a group share one disclosure in the navigator.
+export const timelineNavigation: { label: string; events: TimelineEvent[] }[] = [];
+for (const event of timelineEvents) {
+  const previous = timelineNavigation.at(-1);
+  if (event.group && previous?.label === event.group) {
+    previous.events.push(event);
+  } else {
+    timelineNavigation.push({ label: event.group, events: [event] });
+  }
+}
 
 export const seraphNodes: SeraphNode[] = seraphSource.sections.map((section) => {
   const { attrs, body } = parseAttributes(section.lines);

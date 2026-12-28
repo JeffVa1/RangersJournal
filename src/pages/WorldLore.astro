@@ -5,6 +5,7 @@ import { familyGroups } from "../lib/noble-families";
 import { cities } from "../lib/cities";
 import CitySearch from "../components/CitySearch.astro";
 import LoreBlocks from "../components/LoreBlocks.astro";
+import TimelineEventButton from "../components/TimelineEventButton.astro";
 import LoreText from "../components/LoreText.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
@@ -13,6 +14,7 @@ import {
   seraphPhysicalNodes,
   timelineEvents,
   timelineIntro,
+  timelineNavigation,
   worldLoreSeraphArt,
   worldTodayGroups,
   worldTodayIntro
@@ -146,18 +148,23 @@ const eventArtStyle = (src: string) =>
 
             <div class="world-lore-timeline">
               <ol class="world-lore-timeline-nodes" aria-label="Major lore events">
-                {timelineEvents.map((event, index) => (
+                {timelineNavigation.map(({ label, events }) => (
                   <li>
-                    <button
-                      class={`world-lore-timeline-node${index === 0 ? " is-active" : ""}`}
-                      type="button"
-                      aria-controls={`world-lore-event-${event.id}`}
-                      aria-expanded={index === 0 ? "true" : "false"}
-                      data-lore-event-trigger={event.id}
-                    >
-                      <span>{event.era}</span>
-                      <strong>{event.title}</strong>
-                    </button>
+                    {label ? (
+                      <details class="world-lore-timeline-group" open={events.includes(timelineEvents[0])}>
+                        <summary>
+                          <span>{events[0].era.split(" · ")[0]}</span>
+                          <strong>{label}</strong>
+                        </summary>
+                        <ol aria-label={label}>
+                          {events.map(event => (
+                            <li><TimelineEventButton event={event} active={event === timelineEvents[0]} /></li>
+                          ))}
+                        </ol>
+                      </details>
+                    ) : (
+                      <TimelineEventButton event={events[0]} active={events[0] === timelineEvents[0]} />
+                    )}
                   </li>
                 ))}
               </ol>
