@@ -103,21 +103,21 @@
   margin: 0.65rem 0 1rem;
 }
 
-.feature-copy > p:not(.story-eyebrow), .profile-copy > p:not(.story-eyebrow) {
+.feature-copy > p:not(.story-eyebrow) {
   font: 1.11rem/1.58 Georgia, serif;
   color: #e7dfd3;
   max-width: 56ch;
 }
 
 .feature-link { display: inline-block; margin-top: 0.7rem; color: #f4d89f; }
-.featured-adventure:hover, .cast-card:hover { border-color: #e3cfa7; }
-:is(.featured-adventure, .shelf-divider a, .shelf-return, .adventure-nav a, .cast-card, .cast-portrait):focus-visible {
+.featured-adventure:hover { border-color: #e3cfa7; }
+:is(.featured-adventure, .shelf-divider a, .shelf-return, .adventure-nav a):focus-visible {
   outline: 2px solid #ffe2a3;
   outline-offset: 3px;
 }
 
 .biig-main { --arc-color: #9a7648; }
-.biig-main > :is(.adventure-heading, .adventure-nav, .recaps-detail-layout, .cast-grid, .cast-profile, .adventure-film) {
+.biig-main > :is(.adventure-heading, .adventure-nav, .recaps-detail-layout, .adventure-film) {
   max-width: 82rem;
 }
 
@@ -151,59 +151,6 @@
 }
 .adventure-nav a[aria-current], .adventure-nav a:hover { border-color: #e0bd7e; color: #fff2d8; }
 
-.cast-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
-  gap: 1rem;
-}
-
-.cast-card {
-  display: grid;
-  position: relative;
-  overflow: hidden;
-  align-items: end;
-  min-width: 0;
-  aspect-ratio: 3/4;
-  color: #fff5e6;
-  text-decoration: none;
-  background: #201c24;
-  border: 1px solid #7e6e56;
-  border-radius: 0.5rem;
-}
-.cast-card img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-.cast-card > div {
-  position: relative;
-  padding: 2.5rem 0.9rem 0.95rem;
-  background: linear-gradient(transparent, #100d0ce8 52%, #100d0c);
-}
-.cast-card h2 { font-weight: 500; font-size: 1.35rem; margin: 0.3rem 0 0; }
-.cast-card p { font: 0.85rem/1.35 Georgia, serif; color: #e6cfa9; margin: 0; }
-.cast-profile {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(1rem, 3.5vw, 3.5rem);
-}
-.cast-portrait {
-  flex: 0 1 28rem;
-  min-width: 0;
-  display: block;
-}
-.cast-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #8e7958;
-  border-radius: 0.5rem;
-}
-.profile-copy { flex: 1; }
-.profile-copy .shelf-return { margin-bottom: 0.9rem; }
-.profile-copy h2 { font-weight: 500; font-size: clamp(1.7rem, 3.3vw, 3rem); line-height: 1.1; margin: 0.5rem 0 1rem; }
 .adventure-film {
   display: grid;
   grid-template-columns: minmax(10rem, 24rem) 1fr;
@@ -241,11 +188,4 @@
   .feature-copy > p:not(.story-eyebrow) { font-size: 1rem; }
   .adventure-heading { padding-bottom: 0.7rem; }
   .adventure-nav { gap: 0; justify-content: space-between; }
-  .cast-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.6rem; }
-  .cast-card { aspect-ratio: 3/4; }
-  .cast-card > div { padding: 2.5rem 0.5rem 0.55rem; }
-  .cast-card h2 { font-size: 1rem; }
-  .cast-card p { font-size: 0.72rem; }
-  .cast-profile { flex-direction: column; }
-  .cast-portrait { flex: none; width: min(100%, 21rem); }
 }

@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+
 interface AbilityScores {
   strength?: number;
   dexterity?: number;
@@ -81,28 +83,30 @@ interface Character {
   id: string;
   folder: string;
   profile: CharacterProfile;
-  fullImage: string;
-  soloImage: string;
-  compassImage: string;
-  slicePosition: string;
-  detailPosition: string;
+  fullImage: ImageMetadata;
+  soloImage: ImageMetadata;
 }
 
 const profileModules = import.meta.glob("../../content/character-profiles/**/profile.json", {
   eager: true
 });
 
-const imageModules = import.meta.glob<string>(
+const imageModules = import.meta.glob<ImageMetadata>(
   "../../content/character-profiles/**/*.{png,jpg,jpeg,webp}",
   {
     eager: true,
-    import: "default",
-    query: "?url"
+    import: "default"
   }
 );
 
-const slicePositions = ["35%", "20%", "20%", "20%", "22.5%"];
-const detailPositions = ["44%", "41%", "43%", "43%", "40%"];
+// Horizontal focal point and silhouette bounds in the original paintings.
+const framing: Record<string, [number, number, number]> = {
+  "ace-irontusk": [0.35, 0.06, 0.60],
+  "elyndor-vaelith": [0.185, 0.08, 0.39],
+  "evander": [0.20, 0.04, 0.42],
+  "kaelthar-chronozar": [0.185, 0.06, 0.40],
+  "rellim-cindralis": [0.215, 0.03, 0.62]
+};
 
 const getPathParts = (path: string) => path.replace(/\\/g, "/").split("/");
 
@@ -128,7 +132,7 @@ const toProfile = (module: unknown) => {
   return wrapped.default ?? wrapped;
 };
 
-const imagesByFolder = new Map<string, Map<string, string>>();
+const imagesByFolder = new Map<string, Map<string, ImageMetadata>>();
 Object.entries(imageModules).forEach(([path, src]) => {
   const folder = getFolderName(path);
   const file = getFileName(path).toLowerCase();
@@ -142,14 +146,14 @@ Object.entries(imageModules).forEach(([path, src]) => {
 
 const resolveEquipmentImage = (
   imageName: string | undefined,
-  imageMap: Map<string, string>,
+  imageMap: Map<string, ImageMetadata>,
   compassImage: string
 ) => {
   if (!imageName) {
     return compassImage;
   }
 
-  return imageMap.get(imageName.toLowerCase()) ?? compassImage;
+  return imageMap.get(imageName.toLowerCase())?.src ?? compassImage;
 };
 
 const characters = Object.entries(profileModules)
@@ -173,7 +177,7 @@ const characters = Object.entries(profileModules)
     const fullFile = soloFile.replace(/\.solo(\.[^.]+)$/i, "$1");
     const fullImage = imageMap.get(fullFile);
     const soloImage = imageMap.get(soloFile);
-    const compassImage = imageMap.get("moonlit-compass.png") ?? "";
+    const compassImage = imageMap.get("moonlit-compass.png")?.src ?? "";
 
     if (!fullImage || !soloImage) {
       return null;
@@ -192,19 +196,11 @@ const characters = Object.entries(profileModules)
         specialEquipment
       },
       fullImage,
-      soloImage,
-      compassImage,
-      slicePosition: "50%",
-      detailPosition: "42%"
+      soloImage
     };
   })
   .filter((character): character is Character => Boolean(character))
-  .sort((a, b) => (a.profile.order ?? 0) - (b.profile.order ?? 0))
-  .map((character, index) => ({
-    ...character,
-    slicePosition: slicePositions[index] ?? "50%",
-    detailPosition: detailPositions[index] ?? "42%"
-  }));
+  .sort((a, b) => (a.profile.order ?? 0) - (b.profile.order ?? 0));
 
 const formatModifier = (value: number | undefined) => {
   if (typeof value !== "number") {
@@ -241,49 +237,50 @@ const splitBackstory = (backstory: string | undefined) =>
 
     <div class="characters-grid" style={`--character-count: ${characters.length};`}>
       {
-        characters.map((character) => (
-          <button
-            class="character-slice"
-            type="button"
-            data-character-card
-            data-character-id={character.id}
-            data-full-image={character.fullImage}
-            data-solo-image={character.soloImage}
-            data-slice-position={character.slicePosition}
-            data-detail-position={character.detailPosition}
-            style={`--slice-position: ${character.slicePosition};`}
-            aria-label={`Open ${character.profile.name}`}
-          >
-            <span class="character-slice-image" aria-hidden="true">
-              <img
-                src={character.fullImage}
-                alt=""
-                loading="eager"
-                decoding="async"
-                draggable="false"
-              />
-            </span>
-          </button>
-        ))
+        characters.map((character) => {
+          const [focus, left, right] = framing[character.id] ?? [0.5, 0, 1];
+          return (
+            <button
+              class="character-slice"
+              type="button"
+              data-character-card
+              data-character-id={character.id}
+              data-focus={focus}
+              data-left={left}
+              data-right={right}
+              style={`--focus: ${focus * 100}%; --art-ratio: ${character.fullImage.width} / ${character.fullImage.height};`}
+              aria-label={`Open ${character.profile.name}`}
+            >
+              <span class="character-art" aria-hidden="true">
+                {[character.fullImage, character.soloImage].map((src, layer) => (
+                  <Image
+                    src={src}
+                    class={layer ? "character-cutout" : "character-painting"}
+                    format="webp"
+                    quality={86}
+                    widths={[1280, 1920, 2560]}
+                    sizes="(max-aspect-ratio: 1/1) 90vh, 178vh"
+                    alt=""
+                    loading="eager"
+                    draggable="false"
+                  />
+                ))}
+              </span>
+            </button>
+          );
+        })
       }
     </div>
   </section>
-
-  <div class="characters-hover-scrim" aria-hidden="true"></div>
-  <div class="character-solo-stage" aria-hidden="true" data-character-solo-stage>
-    <img alt="" data-character-solo-image decoding="async" draggable="false" />
-  </div>
 
   <section
     class="characters-detail"
     aria-label="Selected character profile"
     aria-hidden="true"
+    inert
     data-character-detail
   >
-    <div class="characters-detail-bg" aria-hidden="true">
-      <img alt="" data-character-detail-image decoding="async" draggable="false" />
-      <div class="characters-detail-vignette"></div>
-    </div>
+    <div class="characters-detail-vignette" aria-hidden="true"></div>
 
     <button
       class="character-back-button"
@@ -298,7 +295,7 @@ const splitBackstory = (backstory: string | undefined) =>
     </button>
 
     <div class="characters-detail-layout">
-      <div class="character-profile-panel">
+      <div class="character-profile-panel" role="region" aria-label="Character sheet" tabindex="0">
         {
           characters.map((character) => {
             const profile = character.profile;

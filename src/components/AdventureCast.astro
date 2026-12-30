@@ -1,0 +1,268 @@
+---
+interface Props {
+  cast: { id: string; name: string; role: string; alt: string; bio: string[] }[];
+  path: string;
+  selected?: string;
+}
+
+const { cast, path, selected } = Astro.props;
+const assets = "/assets/side-stories/biig/cast";
+---
+
+<section class="adventure-cast" aria-label="Character portraits and backstories">
+  <div class="characters-grid" style={`--character-count: ${cast.length}`} inert={!!selected}>
+    {cast.map(({ id, name }) => (
+      <a class="character-slice" href={`${path}/${id}`} aria-label={name}>
+        <span class="character-slice-image">
+          <img src={`${assets}/${id}-scene.webp`} alt="" draggable="false" />
+        </span>
+        <span class="slice-cutout">
+          <span class="figure" data-pose={id}>
+            <img src={`${assets}/${id}.webp`} alt="" draggable="false" />
+          </span>
+        </span>
+        <span class="slice-name">{name.split(" ")[0]}</span>
+      </a>
+    ))}
+  </div>
+
+  {cast.map(({ id, name, role, alt, bio }) => (
+    <article hidden={selected !== id} aria-labelledby={`name-${id}`}>
+      <div class="scene">
+        <div class="painting">
+          <img src={`${assets}/${id}-scene.webp`} alt="" />
+        </div>
+        <div class="figure hero" data-pose={id}>
+          <img src={`${assets}/${id}.webp`} alt={alt} />
+        </div>
+      </div>
+      <div class="backstory">
+        <a class="shelf-return" href={path}><span aria-hidden="true">←</span> All characters</a>
+        <h2 id={`name-${id}`}>{name}</h2>
+        <p class="story-eyebrow">{role}</p>
+        {bio.map(paragraph => <p>{paragraph}</p>)}
+      </div>
+    </article>
+  ))}
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>(".adventure-cast");
+  if (section) {
+    const grid = section.querySelector<HTMLElement>(".characters-grid")!;
+    const links = [...grid.querySelectorAll("a")];
+    const profiles = [...section.querySelectorAll("article")];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Reveal the whole painting from the selected slice, keeping the figure in proportion.
+    function expand(profile: HTMLElement, slice: DOMRect, cutout: DOMRect) {
+      const painting = profile.querySelector(".painting")!;
+      const frame = painting.getBoundingClientRect();
+      const hero = profile.querySelector(".hero")!;
+      const target = hero.getBoundingClientRect();
+      const x = cutout.left - target.left + (cutout.width - target.width) / 2;
+      const y = cutout.top - target.top + (cutout.height - target.height) / 2;
+      const timing = { duration: 680, easing: "cubic-bezier(.18,.82,.22,1)" };
+      const inset = [slice.top - frame.top, frame.right - slice.right, frame.bottom - slice.bottom, slice.left - frame.left];
+      painting.animate([
+        { clipPath: `inset(${inset.join("px ")}px)` },
+        { clipPath: "inset(0px)" }
+      ], timing);
+      hero.animate([
+        { transform: `translate(${x}px, ${y}px) scale(${cutout.height/target.height})` },
+        { transform: "none" }
+      ], timing);
+      profile.querySelector(".backstory")!.animate([
+        { opacity: 0, transform: "translateX(1rem)" },
+        { opacity: 1, transform: "none" }
+      ], { delay: 270, duration: 380, fill: "backwards", easing: "ease-out" });
+    }
+
+    function showCurrent(animate = false) {
+      const index = links.findIndex(link => link.pathname === location.pathname.replace(/\/$/, ""));
+      const previous = profiles.findIndex(profile => !profile.hidden);
+      const link = links[index];
+      const profile = profiles[index];
+      const slice = link?.getBoundingClientRect();
+      const cutout = link?.querySelector(".slice-cutout img")?.getBoundingClientRect();
+      grid.inert = !!profile;
+      profiles.forEach(item => item.hidden = item !== profile);
+      document.title = (link?.getAttribute("aria-label") || "Characters") + " | The Biig Adventure";
+      if (profile) {
+        if (animate && !reduced.matches && cutout?.height && cutout.width) {
+          expand(profile, slice, cutout);
+        }
+        profile.querySelector("a")?.focus({ preventScroll: true });
+        if (profile.getBoundingClientRect().top < 0) profile.scrollIntoView();
+      } else {
+        links[previous]?.focus({ preventScroll: true });
+      }
+    }
+
+    // Retain the static profile URLs for reloads, new tabs and browsers without JS.
+    section.addEventListener("click", event => {
+      const link = event.target instanceof Element && event.target.closest("a");
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const opening = grid.contains(link);
+      if (!opening && history.state?.fromCast) {
+        history.back();
+        return;
+      }
+      history.pushState({ fromCast: opening }, "", link.href);
+      showCurrent(opening);
+    });
+    window.addEventListener("popstate", () => showCurrent());
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") section.querySelector<HTMLAnchorElement>("article:not([hidden]) a")?.click();
+    });
+  }
+</script>
+
+<style>
+  .adventure-cast {
+    position: relative;
+    max-width: 82rem;
+    --panel-height: clamp(24rem, min(43vw, 100svh - 21rem), 43rem);
+  }
+  .adventure-cast [hidden] { display: none; }
+  .characters-grid {
+    gap: clamp(.5rem, 1.3vw, 1.5rem);
+    grid-auto-rows: var(--panel-height);
+    height: auto;
+  }
+  .characters-grid[inert] {
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 480ms ease, visibility 0s 480ms;
+  }
+  .character-slice {
+    overflow: visible;
+    color: var(--text);
+  }
+  .character-slice-image { overflow: hidden; }
+  .slice-cutout, .slice-name {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .slice-cutout {
+    container-type: inline-size;
+    align-items: center;
+    clip-path: inset(0);
+    transition: clip-path var(--motion-med);
+  }
+  .figure {
+    position: relative;
+    aspect-ratio: 2 / 3;
+  }
+  .figure img {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(.25rem .25rem .35rem #08070a80);
+  }
+  /* Each pair of contact shadows follows the soles in the transparent portrait. */
+  .figure::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 16% 1.5% at var(--front), #090607eb, transparent),
+      radial-gradient(ellipse 16% 1.4% at var(--rear), #090607c9, transparent),
+      radial-gradient(ellipse 48% 4% at 50% 96%, #08070a9c, transparent);
+  }
+  [data-pose="hadvar"] { --front: 31% 98%; --rear: 60% 96%; }
+  [data-pose="hidvar"] { --front: 27% 96.6%; --rear: 73% 93%; }
+  [data-pose="g1-4nt"] { --front: 40% 99%; --rear: 58% 95%; }
+  [data-pose="morkar"] { --front: 31% 98.6%; --rear: 49% 90%; }
+  [data-pose="dresden"] { --front: 47% 98.7%; --rear: 57% 92.4%; }
+  [data-pose="maudra"] { --front: 33% 99.2%; --rear: 71% 99.6%; }
+  .slice-cutout .figure {
+    flex: none;
+    height: 92%;
+    transition: transform var(--motion-med);
+  }
+  /* Keep the outer silhouettes clear of the sidebar and the edge of the page. */
+  .character-slice:first-child { --shift: max(0px, 55% - 50cqw - 1rem); }
+  .character-slice:last-child { --shift: min(0px, 50cqw - 55% + 1rem); }
+  .slice-name {
+    top: auto;
+    padding: 3.5rem .15rem 1rem;
+    background: linear-gradient(transparent, #080709e6);
+    font-size: clamp(.9rem, 1.45vw, 1.5rem);
+    text-shadow: 0 2px 5px black;
+    transition: opacity var(--motion-med);
+  }
+  .character-slice:focus-visible { outline: 2px solid #ffe2a3; outline-offset: 3px; }
+  @media (hover: hover) {
+    .characters-grid:has(.character-slice:hover) .character-slice:not(:hover) { filter: brightness(.42); }
+    .character-slice:hover .slice-cutout { clip-path: inset(-10% -180%); }
+    .character-slice:hover .figure { transform: translateX(var(--shift, 0px)) scale(1.09); }
+    .character-slice:hover .slice-name { opacity: 0; }
+  }
+  .character-slice:focus-visible .slice-cutout { clip-path: inset(-10% -180%); }
+  .character-slice:focus-visible .figure { transform: translateX(var(--shift, 0px)) scale(1.09); }
+  .character-slice:focus-visible .slice-name { opacity: 0; }
+
+  article {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 47% 1fr;
+    align-items: center;
+    min-height: var(--panel-height);
+    overflow: hidden;
+  }
+  .scene, .painting, .painting img, .painting::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .scene { container-type: size; z-index: -1; }
+  .painting img { object-fit: cover; object-position: 38% 74%; }
+  .painting::after {
+    content: "";
+    background: linear-gradient(90deg, transparent 20%, #08090da8 45%, #08090de8 60%, #08090dce);
+  }
+  .hero {
+    position: absolute;
+    z-index: 1;
+    bottom: 6%;
+    left: 23.5%;
+    translate: -50% 0;
+    width: min(47%, 60cqh);
+  }
+  .backstory { grid-column: 2; padding: 1.25rem clamp(1rem, 3vw, 3rem) 1.75rem 0; }
+  h2 { margin: .7rem 0 .5rem; font-size: clamp(1.75rem, 3vw, 3rem); line-height: 1.08; font-weight: 500; }
+  .backstory p:not(.story-eyebrow) {
+    max-width: 56ch;
+    margin: 1rem 0 0;
+    font: 1.05rem/1.52 Georgia, serif;
+    color: #eee7db;
+  }
+
+  @media (max-width: 850px) {
+    .characters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(13rem, 43vw, 22rem); }
+    .character-slice:nth-child(3n+1) { --shift: max(0px, 55% - 50cqw - .5rem); }
+    .character-slice:nth-child(3n) { --shift: min(0px, 50cqw - 55% + .5rem); }
+    .slice-name { padding-bottom: .65rem; }
+    article { display: block; }
+    .scene { position: relative; height: clamp(17rem, 58svh, 28rem); }
+    .hero { left: 50%; width: min(100%, 60cqh); }
+    .painting::after { background: linear-gradient(transparent 65%, #08090d); }
+    .backstory { padding: .5rem 1rem 1.5rem; background: #08090d; }
+  }
+  @media (max-width: 380px) {
+    .characters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .character-slice:nth-child(odd) { --shift: max(0px, 55% - 50cqw - .5rem); }
+    .character-slice:nth-child(even) { --shift: min(0px, 50cqw - 55% + .5rem); }
+  }
+</style>

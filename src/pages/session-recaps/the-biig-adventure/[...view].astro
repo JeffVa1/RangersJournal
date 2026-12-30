@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import AdventureCast from "../../../components/AdventureCast.astro";
 import RecapReader from "../../../components/RecapReader.astro";
 import { parseRecapSessions } from "../../../lib/session-recaps";
 import story from "../../../../content/session-recaps/The Biig Adventure.md?raw";
@@ -44,33 +45,7 @@ const intro = story.split(/^## /m)[0].replace(/^# [^\n]+/, "").trim();
 
     {section === "recaps" && <RecapReader sessions={parseRecapSessions(story)} label="The Biig Adventure" intro={intro} />}
 
-    {section === "characters" && !member && (
-      <section class="cast-grid" aria-label="Character portraits and backstories">
-        {cast.map(character => (
-          <a class="cast-card" href={`${root}/characters/${character.id}`}>
-            <img src={character.portrait} alt="" loading="lazy" />
-            <div>
-              <p>{character.role}</p>
-              <h2>{character.name}</h2>
-            </div>
-          </a>
-        ))}
-      </section>
-    )}
-
-    {member && (
-      <section class="cast-profile" aria-labelledby="character-name">
-        {member.portrait && <a class="cast-portrait" href={member.portrait} aria-label={`View full artwork for ${member.name}`}>
-          <img src={member.portrait} alt={member.alt} />
-        </a>}
-        <div class="profile-copy">
-          <a class="shelf-return" href={root + "/characters"}><span aria-hidden="true">←</span> All characters</a>
-          <p class="story-eyebrow">{member.role}</p>
-          <h2 id="character-name">{member.name}</h2>
-          {member.bio.map(paragraph => <p>{paragraph}</p>)}
-        </div>
-      </section>
-    )}
+    {section === "characters" && <AdventureCast cast={cast} selected={member?.id} path={root + "/characters"} />}
 
     {section === "film" && (
       <section class="adventure-film" aria-labelledby="film-status">
