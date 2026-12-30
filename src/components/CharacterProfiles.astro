@@ -16,8 +16,14 @@ interface NamedValue {
   proficient?: boolean;
 }
 
-interface Attack {
+interface Gear {
   name: string;
+  image: string;
+  additionalImages?: string[];
+  quantity: number;
+}
+
+interface Attack extends Gear {
   bonus?: string;
   damage?: string;
   notes?: string;
@@ -36,11 +42,11 @@ interface Spellcasting {
   spells?: string[];
 }
 
-interface SpecialEquipment {
-  name: string;
-  image?: string;
-  imageSrc?: string;
+interface SpecialEquipment extends Gear {
   description?: string;
+  rarity?: string;
+  equipped?: boolean;
+  attuned?: boolean;
 }
 
 interface CharacterProfile {
@@ -64,6 +70,7 @@ interface CharacterProfile {
     hitPoints?: {
       current?: number;
       maximum?: number;
+      temporary?: number;
     };
     hitDice?: string;
   };
@@ -144,17 +151,12 @@ Object.entries(imageModules).forEach(([path, src]) => {
   imagesByFolder.get(folder)?.set(file, src);
 });
 
-const resolveEquipmentImage = (
-  imageName: string | undefined,
-  imageMap: Map<string, ImageMetadata>,
-  compassImage: string
-) => {
-  if (!imageName) {
-    return compassImage;
-  }
-
-  return imageMap.get(imageName.toLowerCase())?.src ?? compassImage;
-};
+const gearImages = (folder: string, item: Gear) =>
+  [item.image, ...(item.additionalImages ?? [])].map((file) => {
+    const image = imagesByFolder.get(folder)?.get(file.toLowerCase());
+    if (!image) throw new Error(`Missing item artwork for ${folder}/${file}`);
+    return image.src;
+  });
 
 const characters = Object.entries(profileModules)
   .map(([path, module]): Character | null => {
@@ -177,24 +179,15 @@ const characters = Object.entries(profileModules)
     const fullFile = soloFile.replace(/\.solo(\.[^.]+)$/i, "$1");
     const fullImage = imageMap.get(fullFile);
     const soloImage = imageMap.get(soloFile);
-    const compassImage = imageMap.get("moonlit-compass.png")?.src ?? "";
 
     if (!fullImage || !soloImage) {
       return null;
     }
 
-    const specialEquipment = (profile.specialEquipment ?? []).map((item) => ({
-      ...item,
-      imageSrc: resolveEquipmentImage(item.image, imageMap, compassImage)
-    }));
-
     return {
       id: slugify(folder),
       folder,
-      profile: {
-        ...profile,
-        specialEquipment
-      },
+      profile,
       fullImage,
       soloImage
     };
@@ -214,6 +207,36 @@ const formatLabel = (value: string) =>
   value
     .replace(/([A-Z])/g, " $1")
     .replace(/^./, (first) => first.toUpperCase());
+
+const gearSections = (profile: CharacterProfile) => [
+  {
+    id: "attacks",
+    title: "Attacks",
+    rows: (profile.attacks ?? []).map((attack) => ({
+      ...attack,
+      // The export also writes some stack counts into the name or range.
+      name: attack.name.replace(/ \(x\d+\)$/i, ""),
+      description: [
+        attack.bonus && `${attack.bonus} to hit`,
+        attack.damage,
+        attack.notes?.replace(/^x\d+ \/ /i, "")
+      ].filter(Boolean).join(" / "),
+      details: ""
+    }))
+  },
+  {
+    id: "equipment",
+    title: "Special Equipment",
+    rows: (profile.specialEquipment ?? []).map((item) => ({
+      ...item,
+      details: [
+        item.rarity && formatLabel(item.rarity),
+        item.equipped && "Equipped",
+        item.attuned && "Attuned"
+      ].filter(Boolean).join(" · ")
+    }))
+  }
+];
 
 const abilityEntries = [
   ["STR", "strength"],
@@ -384,37 +407,38 @@ const splitBackstory = (backstory: string | undefined) =>
                       <dd>{formatModifier(combat.proficiencyBonus)}</dd>
                       <dt>Hit Dice</dt>
                       <dd>{combat.hitDice ?? "-"}</dd>
+                      {hitPoints?.temporary ? (
+                        <>
+                          <dt>Temp HP</dt>
+                          <dd>+{hitPoints.temporary}</dd>
+                        </>
+                      ) : null}
                     </dl>
                   </section>
                 )}
 
-                {Boolean(profile.savingThrows?.length) && (
-                  <section class="profile-section" aria-labelledby={`${character.id}-saves`}>
-                    <h3 id={`${character.id}-saves`}>Saving Throws</h3>
+                {[
+                  { id: "saves", title: "Saving Throws", values: profile.savingThrows },
+                  { id: "skills", title: "Skills", values: profile.skills }
+                ].map(({ id, title, values }) => Boolean(values?.length) && (
+                  <section class="profile-section" aria-labelledby={`${character.id}-${id}`}>
+                    <div class="profile-value-heading">
+                      <h3 id={`${character.id}-${id}`}>{title}</h3>
+                      <small class="proficient">Proficient</small>
+                    </div>
                     <ul class="profile-value-list">
-                      {profile.savingThrows?.map((save) => (
+                      {values?.map((entry) => (
                         <li>
-                          <span>{save.name}</span>
-                          <strong>{formatModifier(save.value)}</strong>
+                          <span class:list={{ proficient: entry.proficient }}>
+                            {entry.name}
+                            {entry.proficient && <span class="sr-only"> (proficient)</span>}
+                          </span>
+                          <strong>{formatModifier(entry.value)}</strong>
                         </li>
                       ))}
                     </ul>
                   </section>
-                )}
-
-                {Boolean(profile.skills?.length) && (
-                  <section class="profile-section" aria-labelledby={`${character.id}-skills`}>
-                    <h3 id={`${character.id}-skills`}>Skills</h3>
-                    <ul class="profile-value-list profile-value-list-dense">
-                      {profile.skills?.map((skill) => (
-                        <li>
-                          <span>{skill.name}</span>
-                          <strong>{formatModifier(skill.value)}</strong>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
+                ))}
 
                 {profile.passives && (
                   <section class="profile-section" aria-labelledby={`${character.id}-passives`}>
@@ -430,23 +454,37 @@ const splitBackstory = (backstory: string | undefined) =>
                   </section>
                 )}
 
-                {Boolean(profile.attacks?.length) && (
-                  <section class="profile-section" aria-labelledby={`${character.id}-attacks`}>
-                    <h3 id={`${character.id}-attacks`}>Attacks</h3>
-                    <ul class="profile-entry-list">
-                      {profile.attacks?.map((attack) => (
+                {gearSections(profile).map(({ id, title, rows }) => Boolean(rows.length) && (
+                  <section class="profile-section" aria-labelledby={`${character.id}-${id}`}>
+                    <h3 id={`${character.id}-${id}`}>{title}</h3>
+                    <ul class="equipment-list">
+                      {rows.map((item) => (
                         <li>
-                          <strong>{attack.name}</strong>
+                          <div class="gear-art">
+                            {gearImages(character.folder, item).map((src, index, images) => (
+                              <button
+                                type="button"
+                                aria-label={`Enlarge ${item.name}${images.length > 1 ? ` (${index + 1} of ${images.length})` : ""}`}
+                                aria-haspopup="dialog"
+                                data-gear-name={item.name}
+                              >
+                                <img src={src} alt="" loading="lazy" decoding="async" />
+                              </button>
+                            ))}
+                          </div>
                           <span>
-                            {[attack.bonus, attack.damage, attack.notes]
-                              .filter(Boolean)
-                              .join(" / ")}
+                            <strong>
+                              {item.name}
+                              {item.quantity > 1 && <small> ×{item.quantity}</small>}
+                            </strong>
+                            {item.details && <small>{item.details}</small>}
+                            {item.description && <em>{item.description}</em>}
                           </span>
                         </li>
                       ))}
                     </ul>
                   </section>
-                )}
+                ))}
 
                 {spellcasting && (
                   <section class="profile-section" aria-labelledby={`${character.id}-spells`}>
@@ -512,23 +550,6 @@ const splitBackstory = (backstory: string | undefined) =>
                   </section>
                 )}
 
-                {Boolean(profile.specialEquipment?.length) && (
-                  <section class="profile-section" aria-labelledby={`${character.id}-equipment`}>
-                    <h3 id={`${character.id}-equipment`}>Special Equipment</h3>
-                    <ul class="equipment-list">
-                      {profile.specialEquipment?.map((item) => (
-                        <li>
-                          {item.imageSrc && <img src={item.imageSrc} alt="" loading="lazy" />}
-                          <span>
-                            <strong>{item.name}</strong>
-                            {item.description && <em>{item.description}</em>}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-
                 {profile.personality && (
                   <section class="profile-section" aria-labelledby={`${character.id}-personality`}>
                     <h3 id={`${character.id}-personality`}>Personality</h3>
@@ -557,6 +578,14 @@ const splitBackstory = (backstory: string | undefined) =>
       </div>
     </div>
   </section>
+
+  <dialog class="gear-preview" aria-labelledby="gear-name">
+    <form method="dialog">
+      <h2 id="gear-name"></h2>
+      <button type="submit" aria-label="Close item image">×</button>
+    </form>
+    <img alt="" />
+  </dialog>
 </main>
 
 <script type="module" src="/js/character-profiles.js"></script>

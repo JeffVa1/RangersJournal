@@ -6,6 +6,7 @@ const panel = detail.querySelector(".character-profile-panel");
 const back = detail.querySelector("[data-character-back]");
 const cards = [...gallery.querySelectorAll("[data-character-card]")];
 const profiles = [...panel.querySelectorAll("[data-character-profile]")];
+const preview = app.querySelector(".gear-preview");
 let selected = null;
 
 // Each painting and its transparent cutout share the same coordinate system.
@@ -45,6 +46,7 @@ function measure() {
 function syncProfile() {
   const next = cards.find(card => card.dataset.characterId === location.hash.slice(1)) ?? null;
   if (next === selected) return;
+  if (preview.open) preview.close();
   const previous = selected;
   selected = next;
   app.dataset.view = next ? "detail" : "gallery";
@@ -84,10 +86,20 @@ for (const card of cards) {
   });
 }
 back.addEventListener("click", closeProfile);
+panel.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-gear-name]");
+  if (!button) return;
+  preview.querySelector("h2").textContent = button.dataset.gearName;
+  preview.querySelector("img").src = button.querySelector("img").src;
+  preview.showModal();
+});
+preview.addEventListener("click", (event) => {
+  if (event.target === preview) preview.close();
+});
 window.addEventListener("popstate", syncProfile);
 window.addEventListener("hashchange", syncProfile);
 window.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !event.repeat) closeProfile();
+  if (event.key === "Escape" && !event.repeat && !preview.open) closeProfile();
 });
 new ResizeObserver(measure).observe(app);
 measure();

@@ -4,152 +4,347 @@
   "species": "Goliath",
   "className": "Paladin",
   "subclass": "Oath of Conquest",
-  "level": 5,
-  "levelLabel": "Level 5",
-  "background": "dude",
-  "alignment": "good",
-  "age": "99",
-  "portrait": "portrait.png",
-  "summary": "Cool guy",
+  "level": 6,
+  "levelLabel": "Level 6",
+  "background": "Soldier",
+  "summary": "Evander can tap the gem on his shield to flood a room with sunlight. In his other hand, the blackened head of his Nullite Forge Hammer seems to drink it in.",
   "abilities": {
-    "strength": 10,
+    "strength": 14,
     "dexterity": 10,
-    "constitution": 10,
-    "intelligence": 10,
+    "constitution": 16,
+    "intelligence": 8,
     "wisdom": 10,
-    "charisma": 10
+    "charisma": 16
   },
   "combat": {
-    "proficiencyBonus": 0,
-    "armorClass": 0,
+    "proficiencyBonus": 3,
+    "armorClass": 23,
     "initiative": 0,
-    "speed": "30 ft.",
+    "speed": "35 ft.",
     "hitPoints": {
-      "current": 0,
-      "maximum": 0
+      "current": 23,
+      "maximum": 59,
+      "temporary": 0
     },
-    "hitDice": "7d10"
+    "hitDice": "6d10"
   },
   "savingThrows": [
     {
       "name": "Strength",
-      "value": 4,
-      "proficient": true
+      "value": 2,
+      "proficient": false
     },
     {
       "name": "Dexterity",
-      "value": 7,
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Constitution",
+      "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Intelligence",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Wisdom",
+      "value": 3,
+      "proficient": true
+    },
+    {
+      "name": "Charisma",
+      "value": 6,
       "proficient": true
     }
   ],
   "skills": [
     {
-      "name": "Perception",
-      "value": 9,
+      "name": "Acrobatics",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Animal Handling",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Arcana",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Athletics",
+      "value": 5,
       "proficient": true
     },
     {
-      "name": "Stealth",
-      "value": 10,
-      "proficient": true
+      "name": "Deception",
+      "value": 3,
+      "proficient": false
     },
     {
-      "name": "Survival",
+      "name": "History",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Insight",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Intimidation",
       "value": 6,
       "proficient": true
     },
     {
       "name": "Investigation",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Medicine",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Nature",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Perception",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Performance",
       "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Persuasion",
+      "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Religion",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Sleight of Hand",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Stealth",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Survival",
+      "value": 0,
       "proficient": false
     }
   ],
   "passives": {
-    "perception": 19,
-    "investigation": 13,
-    "insight": 13
+    "perception": 10,
+    "investigation": 9,
+    "insight": 10
   },
   "attacks": [
     {
-      "name": "Longbow",
-      "bonus": "+7",
-      "damage": "1d8+4 piercing",
-      "notes": "150/600 ft."
+      "name": "Nullite Forge Hammer",
+      "bonus": "+5",
+      "notes": "reach 5 ft, versatile",
+      "image": "gear-nullite-forge-hammer.webp",
+      "quantity": 1,
+      "damage": "1d8 + 1d4 + 5 Bludgeoning"
     },
     {
-      "name": "Shortsword",
-      "bonus": "+7",
-      "damage": "1d6+4 piercing",
-      "notes": "Light, finesse"
+      "name": "Dominion's Battleaxe",
+      "bonus": "+5",
+      "notes": "reach 5 ft, versatile",
+      "image": "gear-dominion-s-battleaxe.webp",
+      "quantity": 1,
+      "damage": "1d12 + 4 Slashing"
+    },
+    {
+      "name": "Glaive",
+      "bonus": "+5",
+      "notes": "reach 10 ft",
+      "image": "gear-glaive.webp",
+      "quantity": 1,
+      "damage": "1d10 + 2 Slashing"
+    },
+    {
+      "name": "Battleaxe",
+      "bonus": "+5",
+      "notes": "reach 5 ft, versatile",
+      "image": "gear-battleaxe.webp",
+      "quantity": 1,
+      "damage": "1d8 + 2 Slashing"
+    },
+    {
+      "name": "Spear",
+      "bonus": "+5",
+      "notes": "20/60 ft, versatile",
+      "image": "gear-spear.webp",
+      "quantity": 1,
+      "damage": "1d6 + 2 Piercing"
+    },
+    {
+      "name": "Javelins",
+      "bonus": "+5",
+      "notes": "x5 / 30/120 ft",
+      "image": "gear-javelins.webp",
+      "quantity": 5,
+      "damage": "1d6 + 2 Piercing"
+    },
+    {
+      "name": "Ball and Chain",
+      "bonus": "+5",
+      "notes": "Ten-foot chain",
+      "image": "gear-ball-and-chain.webp",
+      "quantity": 1
+    },
+    {
+      "name": "LDMH Claws",
+      "bonus": "+5",
+      "notes": "x2 / reach 5 ft, light",
+      "image": "gear-ldmh-claws.webp",
+      "quantity": 2,
+      "damage": "1d4 + 2 Slashing"
     }
   ],
-  "spellcasting": {
-    "ability": "Wisdom",
-    "saveDc": 14,
-    "attackBonus": "+6",
-    "slots": [
-      {
-        "level": 1,
-        "total": 4
-      },
-      {
-        "level": 2,
-        "total": 3
-      }
-    ],
-    "spells": [
-      "Hunter's Mark",
-      "Pass without Trace",
-      "Disguise Self",
-      "Rope Trick"
-    ]
-  },
-  "features": [
-    "Darkvision",
-    "Favored Foe",
-    "Dread Ambusher",
-    "Umbral Sight",
-    "Primeval Awareness"
-  ],
-  "proficiencies": {
-    "armor": [
-      "Light armor",
-      "Medium armor",
-      "Shields"
-    ],
-    "weapons": [
-      "Simple weapons",
-      "Martial weapons"
-    ],
-    "tools": [
-      "Cartographer's tools"
-    ],
-    "languages": [
-      "Common",
-      "Elvish",
-      "Sylvan"
-    ]
-  },
   "specialEquipment": [
     {
-      "name": "Moonlit Compass",
-      "image": "moonlit-compass.png",
-      "description": "Always points toward the last place moonlight touched the bearer."
+      "name": "Nullite Forge Hammer",
+      "image": "gear-nullite-forge-hammer.webp",
+      "description": "Light bends around the blackened hammerhead. Even at rest, it seems to swallow the color and sound around it.",
+      "quantity": 1,
+      "category": "weapon",
+      "rarity": "very rare",
+      "equipped": true,
+      "attuned": true
+    },
+    {
+      "name": "Dominion's Battleaxe",
+      "image": "gear-dominion-s-battleaxe.webp",
+      "description": "A heavy axe Evander carries alongside the Nullite Forge Hammer.",
+      "quantity": 1,
+      "category": "weapon",
+      "equipped": true
+    },
+    {
+      "name": "LDMH Claws",
+      "image": "gear-ldmh-claws.webp",
+      "description": "A pair of curved claws sharp enough to use as blades.",
+      "quantity": 2,
+      "category": "weapon"
+    },
+    {
+      "name": "Inquisitor Armor",
+      "image": "gear-inquisitor-armor.webp",
+      "description": "Clawed gauntlets complete this suit of enchanted armor. Its wearer can understand and speak Abyssal.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "very rare",
+      "equipped": true,
+      "attuned": true
+    },
+    {
+      "name": "Chitin Plate Shield +1",
+      "image": "gear-chitin-plate-shield-1.webp",
+      "description": "A tap on the gem set into this shield releases a pool of sunlight that lasts an hour.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "uncommon",
+      "equipped": true
+    },
+    {
+      "name": "Sunlight Gem",
+      "image": "gear-sunlight-gem.webp",
+      "description": "An hour in daylight stores enough light to illuminate the way for half an hour.",
+      "quantity": 1,
+      "category": "tool"
+    },
+    {
+      "name": "Clockwork Amulet",
+      "image": "gear-clockwork-amulet.webp",
+      "description": "Once a day, the amulet lets its wearer replace an attack die with a ten after seeing the roll.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "rare"
+    },
+    {
+      "name": "Nullite Shackles",
+      "image": "gear-nullite-shackles.webp",
+      "description": "The collar strains the wearer's voice and makes it harder to wield magic.",
+      "quantity": 1,
+      "category": "tool",
+      "rarity": "rare"
+    },
+    {
+      "name": "Half Plate Armor of Psychic Resistance",
+      "image": "gear-half-plate-armor-of-psychic-resistance.webp",
+      "description": "Enchanted half plate that cushions the wearer against psychic attacks.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "rare"
+    },
+    {
+      "name": "Wand of Pyrotechnics",
+      "image": "gear-wand-of-pyrotechnics.webp",
+      "description": "A wave of the wand sets off a burst of harmless fireworks.",
+      "quantity": 1,
+      "category": "utility",
+      "rarity": "common"
+    },
+    {
+      "name": "Potion of Flying",
+      "image": "gear-potion-of-flying.webp",
+      "description": "The clear liquid floats at the top of its vial. Drinking it lets Evander take to the air.",
+      "quantity": 1,
+      "category": "consumable",
+      "rarity": "very rare"
+    },
+    {
+      "name": "Bag of Holding",
+      "image": "gear-bag-of-holding.webp",
+      "description": "A small bag with enough space inside to carry an expedition's worth of equipment.",
+      "quantity": 1,
+      "category": "container",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Raw Nullite",
+      "image": "gear-raw-nullite.webp",
+      "description": "Two pieces of dark metal from the Pit, streaked with glassy whorls.",
+      "quantity": 2,
+      "category": "loot",
+      "rarity": "very rare"
+    },
+    {
+      "name": "Unrefined Blue Crystal",
+      "image": "gear-unrefined-blue-crystal.webp",
+      "description": "A rough blue crystal of the kind used to power a teleportation circle.",
+      "quantity": 1,
+      "category": "loot",
+      "rarity": "very rare"
+    },
+    {
+      "name": "Corrupted Crystal",
+      "image": "gear-corrupted-crystal.webp",
+      "description": "A second crystal in Evander's collection, marked as corrupted.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "very rare"
     }
-  ],
-  "personality": {
-    "traits": [
-      "Speaks rarely, watches everything."
-    ],
-    "ideals": [
-      "The wild remembers every oath."
-    ],
-    "bonds": [
-      "Protects the last heirs of the Shattered Crown."
-    ],
-    "flaws": [
-      "Trusts signs and omens more than people."
-    ]
-  },
-  "backstory": "Kaelen keeps the old border paths and carries maps no court still admits exist. He learned to follow the broken roads by moonlight, listening for the old ranger bells hidden in hollow trees. Since the crown fell, his patrols have become quieter and more dangerous, but he still marks safe passage for those who travel under honest need."
+  ]
 }

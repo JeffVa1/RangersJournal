@@ -1,16 +1,13 @@
 {
   "order": 1,
-  "name": "Ace Irontusk",
-  "species": "Rock Gnome (Half-Orc)",
-  "className": "Barbarian",
-  "subclass": "Wild Magic",
-  "level": 5,
-  "levelLabel": "Level 5",
+  "name": "Ace BlackBane",
+  "species": "Gnome",
+  "className": "Barbarian 5 / Bard 1",
+  "subclass": "Path of Wild Magic",
+  "level": 6,
+  "levelLabel": "Level 6",
   "background": "Soldier",
-  "alignment": "Chaotic Good",
-  "age": "99",
-  "portrait": "portrait.png",
-  "summary": "Cool guy",
+  "summary": "Ace carries an obsidian longsword from House Veynar and wears a tattoo that can send a shadow double running in the opposite direction.",
   "abilities": {
     "strength": 18,
     "dexterity": 10,
@@ -21,14 +18,15 @@
   },
   "combat": {
     "proficiencyBonus": 3,
-    "armorClass": 16,
+    "armorClass": 17,
     "initiative": 0,
     "speed": "40 ft.",
     "hitPoints": {
-      "current": 66,
-      "maximum": 66
+      "current": 78,
+      "maximum": 78,
+      "temporary": 0
     },
-    "hitDice": "5d12"
+    "hitDice": "5d12 + 1d8"
   },
   "savingThrows": [
     {
@@ -37,21 +35,121 @@
       "proficient": true
     },
     {
+      "name": "Dexterity",
+      "value": 0,
+      "proficient": false
+    },
+    {
       "name": "Constitution",
       "value": 7,
       "proficient": true
+    },
+    {
+      "name": "Intelligence",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Wisdom",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Charisma",
+      "value": 2,
+      "proficient": false
     }
   ],
   "skills": [
+    {
+      "name": "Acrobatics",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Animal Handling",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Arcana",
+      "value": -1,
+      "proficient": false
+    },
     {
       "name": "Athletics",
       "value": 7,
       "proficient": true
     },
     {
+      "name": "Deception",
+      "value": 2,
+      "proficient": false
+    },
+    {
+      "name": "History",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Insight",
+      "value": -1,
+      "proficient": false
+    },
+    {
       "name": "Intimidation",
       "value": 8,
       "proficient": true
+    },
+    {
+      "name": "Investigation",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Medicine",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Nature",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Perception",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Performance",
+      "value": 5,
+      "proficient": true
+    },
+    {
+      "name": "Persuasion",
+      "value": 2,
+      "proficient": false
+    },
+    {
+      "name": "Religion",
+      "value": -1,
+      "proficient": false
+    },
+    {
+      "name": "Sleight of Hand",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Stealth",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Survival",
+      "value": -1,
+      "proficient": false
     }
   ],
   "passives": {
@@ -61,66 +159,121 @@
   },
   "attacks": [
     {
-      "name": "Nullite Forge Hammer",
-      "bonus": "+7",
-      "damage": "1d8 Bludgeoning + 1d4 Null + 7",
-      "notes": "Versatile, Forged from Nullite"
+      "name": "Obsidian Longsword of House Veynar +1",
+      "bonus": "+8",
+      "damage": "1d8 + 6 Slashing",
+      "notes": "reach 5 ft, versatile",
+      "image": "gear-obsidian-longsword-of-house-veynar-1.webp",
+      "quantity": 1
     },
     {
-      "name": "Shortsword",
+      "name": "Spear",
       "bonus": "+7",
-      "damage": "1d6+4 piercing",
-      "notes": "Light, finesse"
+      "damage": "1d6 + 4 Piercing",
+      "notes": "20/60 ft, versatile",
+      "image": "gear-spear.webp",
+      "quantity": 1
+    },
+    {
+      "name": "Quarterstaff",
+      "bonus": "+4",
+      "damage": "1d6 + 1d8 + 8 Bludgeoning",
+      "notes": "versatile",
+      "image": "gear-quarterstaff.webp",
+      "quantity": 1
+    },
+    {
+      "name": "Club",
+      "bonus": "+7",
+      "damage": "1d4 + 4 Bludgeoning",
+      "notes": "reach 5 ft, light",
+      "image": "gear-club.webp",
+      "quantity": 1
     }
   ],
-  "features": [
-    "Darkvision",
-    "Rage",
-    "Wild Surge",
-    "Savage Attacker",
-    "Magic Awareness",
-    "Danger Sense",
-    "Reckless Attack",
-    "Unarmored Defense",
-    "Lucky"
-  ],
-  "proficiencies": {
-    "armor": [
-      "Shields"
-    ],
-    "weapons": [
-      "Simple weapons",
-      "Martial weapons"
-    ],
-    "tools": [
-      "Dice"
-    ],
-    "languages": [
-      "Common",
-      "Common Sign Language",
-      "Orc"
-    ]
-  },
   "specialEquipment": [
     {
-      "name": "Nullite Forge Hammer",
-      "image": "x.png",
-      "description": "A brutal, blackened hammer forged from Nullite—a void-metal that devours identity, essence, and magic. Light bends strangely around it, as if the hammer’s head drinks in color and sound. Even when still, it feels like it is subtracting something from the world."
+      "name": "Obsidian Longsword of House Veynar +1",
+      "image": "gear-obsidian-longsword-of-house-veynar-1.webp",
+      "description": "Ace's enchanted obsidian blade bears the name of House Veynar.",
+      "quantity": 1,
+      "category": "weapon",
+      "rarity": "uncommon",
+      "equipped": true
+    },
+    {
+      "name": "Ring of Spell Storing",
+      "image": "gear-ring-of-spell-storing.webp",
+      "description": "Holds up to five levels of magic for its wearer to release later.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "rare",
+      "equipped": true,
+      "attuned": true
+    },
+    {
+      "name": "Shadow Clone Tattoo",
+      "image": "gear-shadow-clone-tattoo.webp",
+      "description": "Twice a day, Ace can call up a fragile double to draw attention, open a door or run a decoy.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "rare",
+      "equipped": true
+    },
+    {
+      "name": "Chitin Plate Shield +1",
+      "image": "gear-chitin-plate-shield-1.webp",
+      "description": "An enchanted chitin shield that adds an extra point of protection.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "uncommon",
+      "equipped": true
+    },
+    {
+      "name": "Sending Stone (House Veynar)",
+      "image": "gear-sending-stone-house-veynar.webp",
+      "description": "A paired stone for passing a message to the bearer of its twin.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Elandros Authority Badge",
+      "image": "gear-elandros-authority-badge.webp",
+      "description": "A badge bearing the authority of Elandros.",
+      "quantity": 1,
+      "category": "tool"
+    },
+    {
+      "name": "Tribal Headdress",
+      "image": "gear-tribal-headdress.webp",
+      "description": "A headdress Ace carries alongside the Elandros badge.",
+      "quantity": 1,
+      "category": "equipment"
+    },
+    {
+      "name": "Cloak of Many Fashions",
+      "image": "gear-cloak-of-many-fashions.webp",
+      "description": "Ace can change the cloak's cut, color and apparent quality in an instant.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "common"
+    },
+    {
+      "name": "Bag of Holding",
+      "image": "gear-bag-of-holding.webp",
+      "description": "A portable store of supplies with a much larger interior than its exterior suggests.",
+      "quantity": 1,
+      "category": "container",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Immovable Rod",
+      "image": "gear-immovable-rod.webp",
+      "description": "A press of the button fixes the iron rod in place, even in midair.",
+      "quantity": 1,
+      "category": "consumable",
+      "rarity": "uncommon"
     }
-  ],
-  "personality": {
-    "traits": [
-      ""
-    ],
-    "ideals": [
-      ""
-    ],
-    "bonds": [
-      ""
-    ],
-    "flaws": [
-      ""
-    ]
-  },
-  "backstory": "Coming soon."
+  ]
 }

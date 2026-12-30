@@ -1,155 +1,263 @@
 {
   "order": 4,
   "name": "Kaelthar Chronozar",
-  "species": "Gray Dragonborn",
+  "species": "Dragonborn",
   "className": "Wizard",
   "subclass": "Chronurgy Magic",
-  "level": 5,
-  "levelLabel": "Level 5",
-  "background": "dude",
-  "alignment": "good",
-  "age": "99",
-  "portrait": "portrait.png",
-  "summary": "Cool guy",
+  "level": 6,
+  "levelLabel": "Level 6",
+  "background": "Sage",
+  "summary": "Kaelthar keeps an hourglass beside his arcane grimoire. His most precise warning comes from the violet sparks that run along his whip when danger draws near.",
   "abilities": {
     "strength": 10,
-    "dexterity": 10,
-    "constitution": 10,
-    "intelligence": 10,
-    "wisdom": 10,
+    "dexterity": 14,
+    "constitution": 16,
+    "intelligence": 16,
+    "wisdom": 11,
     "charisma": 10
   },
   "combat": {
-    "proficiencyBonus": 0,
-    "armorClass": 0,
-    "initiative": 0,
+    "proficiencyBonus": 3,
+    "armorClass": 12,
+    "initiative": 5,
     "speed": "30 ft.",
     "hitPoints": {
-      "current": 0,
-      "maximum": 0
+      "current": 30,
+      "maximum": 46,
+      "temporary": 0
     },
-    "hitDice": "7d10"
+    "hitDice": "6d6"
   },
   "savingThrows": [
     {
       "name": "Strength",
-      "value": 4,
-      "proficient": true
+      "value": 0,
+      "proficient": false
     },
     {
       "name": "Dexterity",
-      "value": 7,
-      "proficient": true
-    }
-  ],
-  "skills": [
-    {
-      "name": "Perception",
-      "value": 9,
-      "proficient": true
+      "value": 2,
+      "proficient": false
     },
     {
-      "name": "Stealth",
-      "value": 10,
-      "proficient": true
+      "name": "Constitution",
+      "value": 3,
+      "proficient": false
     },
     {
-      "name": "Survival",
+      "name": "Intelligence",
       "value": 6,
       "proficient": true
     },
     {
-      "name": "Investigation",
+      "name": "Wisdom",
       "value": 3,
+      "proficient": true
+    },
+    {
+      "name": "Charisma",
+      "value": 0,
+      "proficient": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "Acrobatics",
+      "value": 2,
+      "proficient": false
+    },
+    {
+      "name": "Animal Handling",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Arcana",
+      "value": 6,
+      "proficient": true
+    },
+    {
+      "name": "Athletics",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Deception",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "History",
+      "value": 6,
+      "proficient": true
+    },
+    {
+      "name": "Insight",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Intimidation",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Investigation",
+      "value": 9,
+      "proficient": true
+    },
+    {
+      "name": "Medicine",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Nature",
+      "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Perception",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Performance",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Persuasion",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Religion",
+      "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Sleight of Hand",
+      "value": 2,
+      "proficient": false
+    },
+    {
+      "name": "Stealth",
+      "value": 2,
+      "proficient": false
+    },
+    {
+      "name": "Survival",
+      "value": 0,
       "proficient": false
     }
   ],
   "passives": {
-    "perception": 19,
-    "investigation": 13,
-    "insight": 13
+    "perception": 10,
+    "investigation": 19,
+    "insight": 10
   },
   "attacks": [
     {
-      "name": "Longbow",
-      "bonus": "+7",
-      "damage": "1d8+4 piercing",
-      "notes": "150/600 ft."
-    },
-    {
-      "name": "Shortsword",
-      "bonus": "+7",
-      "damage": "1d6+4 piercing",
-      "notes": "Light, finesse"
+      "name": "Warden's Psionic Whip",
+      "bonus": "+3",
+      "damage": "2d4 + 6 Psychic",
+      "notes": "reach 10 ft, finesse",
+      "image": "gear-warden-s-psionic-whip.webp",
+      "quantity": 1
     }
   ],
-  "spellcasting": {
-    "ability": "Wisdom",
-    "saveDc": 14,
-    "attackBonus": "+6",
-    "slots": [
-      {
-        "level": 1,
-        "total": 4
-      },
-      {
-        "level": 2,
-        "total": 3
-      }
-    ],
-    "spells": [
-      "Hunter's Mark",
-      "Pass without Trace",
-      "Disguise Self",
-      "Rope Trick"
-    ]
-  },
-  "features": [
-    "Darkvision",
-    "Favored Foe",
-    "Dread Ambusher",
-    "Umbral Sight",
-    "Primeval Awareness"
-  ],
-  "proficiencies": {
-    "armor": [
-      "Light armor",
-      "Medium armor",
-      "Shields"
-    ],
-    "weapons": [
-      "Simple weapons",
-      "Martial weapons"
-    ],
-    "tools": [
-      "Cartographer's tools"
-    ],
-    "languages": [
-      "Common",
-      "Elvish",
-      "Sylvan"
-    ]
-  },
   "specialEquipment": [
     {
-      "name": "Moonlit Compass",
-      "image": "moonlit-compass.png",
-      "description": "Always points toward the last place moonlight touched the bearer."
+      "name": "Warden's Psionic Whip",
+      "image": "gear-warden-s-psionic-whip.webp",
+      "description": "Violet arcs run along the lash. A strike can pull a foe out of position.",
+      "quantity": 1,
+      "category": "weapon",
+      "rarity": "very rare",
+      "equipped": true,
+      "attuned": true
+    },
+    {
+      "name": "Kronos' Arcane Grimoire +2",
+      "image": "gear-kronos-arcane-grimoire-2.webp",
+      "description": "A leather-bound grimoire that sharpens Kaelthar's arcane focus and aids his recovery.",
+      "quantity": 1,
+      "category": "equipment",
+      "equipped": true,
+      "attuned": true
+    },
+    {
+      "name": "Nullite Statue",
+      "image": "gear-nullite-statue.webp",
+      "description": "A jester carved from pure nullite, with tiny blue sapphires set into its eyes.",
+      "quantity": 1,
+      "category": "loot",
+      "rarity": "artifact"
+    },
+    {
+      "name": "Ring o' Finger Guns",
+      "image": "gear-ring-o-finger-guns.webp",
+      "description": "Point a finger, drop a thumb, and the ring supplies a little \"pew.\"",
+      "quantity": 1,
+      "category": "loot",
+      "rarity": "common"
+    },
+    {
+      "name": "Quillmarket Sealing Ring",
+      "image": "gear-quillmarket-sealing-ring.webp",
+      "description": "Press the ring into wax to make a seal that changes color if someone tampers with it.",
+      "quantity": 1,
+      "category": "loot",
+      "rarity": "common"
+    },
+    {
+      "name": "Second Skin Manuscript",
+      "image": "gear-second-skin-manuscript.webp",
+      "description": "A manuscript titled Second Skin, carried alongside Kaelthar's grimoire.",
+      "quantity": 1,
+      "category": "loot"
+    },
+    {
+      "name": "Hourglass",
+      "image": "gear-hourglass.webp",
+      "description": "A chronurgist's simplest way to track the passage of time.",
+      "quantity": 1,
+      "category": "loot",
+      "rarity": "common"
+    },
+    {
+      "name": "Pearl of Power",
+      "image": "gear-pearl-of-power.webp",
+      "description": "A small reserve of magical energy held in a single pearl.",
+      "quantity": 1,
+      "category": "consumable",
+      "rarity": "uncommon",
+      "attuned": true
+    },
+    {
+      "name": "Sending Stone",
+      "image": "gear-sending-stone.webp",
+      "description": "One half of a matched pair. Its bearer can send a message to whoever carries the other stone.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Broom of Flying",
+      "image": "gear-broom-of-flying.webp",
+      "description": "An ordinary-looking wooden broom that carries its rider through the air.",
+      "quantity": 1,
+      "category": "consumable",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Bag of Holding",
+      "image": "gear-bag-of-holding.webp",
+      "description": "An enchanted bag with far more room inside than its seams suggest.",
+      "quantity": 1,
+      "category": "container",
+      "rarity": "uncommon"
     }
-  ],
-  "personality": {
-    "traits": [
-      "Speaks rarely, watches everything."
-    ],
-    "ideals": [
-      "The wild remembers every oath."
-    ],
-    "bonds": [
-      "Protects the last heirs of the Shattered Crown."
-    ],
-    "flaws": [
-      "Trusts signs and omens more than people."
-    ]
-  },
-  "backstory": "Kaelen keeps the old border paths and carries maps no court still admits exist. He learned to follow the broken roads by moonlight, listening for the old ranger bells hidden in hollow trees. Since the crown fell, his patrols have become quieter and more dangerous, but he still marks safe passage for those who travel under honest need."
+  ]
 }

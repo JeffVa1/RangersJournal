@@ -1,34 +1,32 @@
 {
   "order": 2,
   "name": "Elyndor Vaelith",
-  "species": "Elf",
-  "className": "Warlock (Celestial Patron)",
-  "subclass": "Pact of the Blade",
-  "level": 5,
-  "levelLabel": "Level 5",
-  "background": "dude",
-  "alignment": "good",
-  "age": "99",
-  "portrait": "portrait.png",
-  "summary": "Cool guy",
+  "species": "High Elf",
+  "className": "Warlock 5 / Fighter 1",
+  "subclass": "The Celestial",
+  "level": 6,
+  "levelLabel": "Level 6",
+  "background": "Acolyte",
+  "summary": "Elyndor pairs a pact dagger with a quarterstaff. A hat that changes his appearance and a handful of smoke bombs give him more than one way out.",
   "abilities": {
-    "strength": 10,
-    "dexterity": 10,
-    "constitution": 10,
+    "strength": 13,
+    "dexterity": 16,
+    "constitution": 14,
     "intelligence": 10,
     "wisdom": 10,
-    "charisma": 10
+    "charisma": 18
   },
   "combat": {
-    "proficiencyBonus": 0,
-    "armorClass": 0,
-    "initiative": 0,
+    "proficiencyBonus": 3,
+    "armorClass": 17,
+    "initiative": 3,
     "speed": "30 ft.",
     "hitPoints": {
-      "current": 0,
-      "maximum": 0
+      "current": 51,
+      "maximum": 51,
+      "temporary": 4
     },
-    "hitDice": "7d10"
+    "hitDice": "5d8 + 1d10"
   },
   "savingThrows": [
     {
@@ -38,118 +36,193 @@
     },
     {
       "name": "Dexterity",
+      "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Constitution",
+      "value": 5,
+      "proficient": true
+    },
+    {
+      "name": "Intelligence",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Wisdom",
+      "value": 3,
+      "proficient": true
+    },
+    {
+      "name": "Charisma",
       "value": 7,
       "proficient": true
     }
   ],
   "skills": [
     {
-      "name": "Perception",
-      "value": 9,
+      "name": "Acrobatics",
+      "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Animal Handling",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Arcana",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Athletics",
+      "value": 4,
       "proficient": true
     },
     {
-      "name": "Stealth",
-      "value": 10,
+      "name": "Deception",
+      "value": 7,
       "proficient": true
     },
     {
-      "name": "Survival",
-      "value": 6,
+      "name": "History",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Insight",
+      "value": 3,
       "proficient": true
+    },
+    {
+      "name": "Intimidation",
+      "value": 4,
+      "proficient": false
     },
     {
       "name": "Investigation",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Medicine",
+      "value": 0,
+      "proficient": false
+    },
+    {
+      "name": "Nature",
+      "value": 3,
+      "proficient": true
+    },
+    {
+      "name": "Perception",
+      "value": 3,
+      "proficient": true
+    },
+    {
+      "name": "Performance",
+      "value": 4,
+      "proficient": false
+    },
+    {
+      "name": "Persuasion",
+      "value": 4,
+      "proficient": false
+    },
+    {
+      "name": "Religion",
+      "value": 3,
+      "proficient": true
+    },
+    {
+      "name": "Sleight of Hand",
       "value": 3,
       "proficient": false
+    },
+    {
+      "name": "Stealth",
+      "value": 3,
+      "proficient": false
+    },
+    {
+      "name": "Survival",
+      "value": 3,
+      "proficient": true
     }
   ],
   "passives": {
-    "perception": 19,
-    "investigation": 13,
+    "perception": 13,
+    "investigation": 10,
     "insight": 13
   },
   "attacks": [
     {
-      "name": "Longbow",
-      "bonus": "+7",
-      "damage": "1d8+4 piercing",
-      "notes": "150/600 ft."
+      "name": "Dagger +2",
+      "bonus": "+8",
+      "damage": "1d4 + 5 Piercing",
+      "notes": "20/60 ft, finesse, light",
+      "image": "gear-dagger-2.webp",
+      "quantity": 1
     },
     {
-      "name": "Shortsword",
+      "name": "Quarterstaff",
       "bonus": "+7",
-      "damage": "1d6+4 piercing",
-      "notes": "Light, finesse"
+      "damage": "1d8 + 4 Bludgeoning",
+      "notes": "reach 5 ft",
+      "image": "gear-quarterstaff.webp",
+      "quantity": 1
+    },
+    {
+      "name": "Dagger",
+      "bonus": "+6",
+      "damage": "1d4 + 3 Piercing",
+      "notes": "20/60 ft, finesse, light",
+      "image": "gear-dagger.webp",
+      "quantity": 1
     }
   ],
-  "spellcasting": {
-    "ability": "Wisdom",
-    "saveDc": 14,
-    "attackBonus": "+6",
-    "slots": [
-      {
-        "level": 1,
-        "total": 4
-      },
-      {
-        "level": 2,
-        "total": 3
-      }
-    ],
-    "spells": [
-      "Hunter's Mark",
-      "Pass without Trace",
-      "Disguise Self",
-      "Rope Trick"
-    ]
-  },
-  "features": [
-    "Darkvision",
-    "Favored Foe",
-    "Dread Ambusher",
-    "Umbral Sight",
-    "Primeval Awareness"
-  ],
-  "proficiencies": {
-    "armor": [
-      "Light armor",
-      "Medium armor",
-      "Shields"
-    ],
-    "weapons": [
-      "Simple weapons",
-      "Martial weapons"
-    ],
-    "tools": [
-      "Cartographer's tools"
-    ],
-    "languages": [
-      "Common",
-      "Elvish",
-      "Sylvan"
-    ]
-  },
   "specialEquipment": [
     {
-      "name": "Moonlit Compass",
-      "image": "moonlit-compass.png",
-      "description": "Always points toward the last place moonlight touched the bearer."
+      "name": "Dagger +2",
+      "image": "gear-dagger-2.webp",
+      "description": "Elyndor's enchanted pact blade. Its edge can channel several kinds of damage.",
+      "quantity": 1,
+      "category": "weapon",
+      "rarity": "rare",
+      "equipped": true
+    },
+    {
+      "name": "Rod of the Elven Mage +2",
+      "image": "gear-rod-of-the-elven-mage-2.webp",
+      "description": "An elven rod that strengthens Elyndor's warlock magic and lets him recover a measure of it between rests.",
+      "quantity": 1,
+      "category": "equipment",
+      "attuned": true
+    },
+    {
+      "name": "Hat of Disguise",
+      "image": "gear-hat-of-disguise.webp",
+      "description": "The wearer can take on a different appearance at a moment's notice.",
+      "quantity": 1,
+      "category": "equipment",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Orb",
+      "image": "gear-orb.webp",
+      "description": "A polished sphere that serves as Elyndor's arcane focus.",
+      "quantity": 1,
+      "category": "equipment",
+      "equipped": true
+    },
+    {
+      "name": "Smoke Bombs",
+      "image": "gear-smoke-bombs.webp",
+      "description": "Thrown canisters that fill an area with smoke and obscure lines of sight.",
+      "quantity": 5,
+      "category": "consumable"
     }
-  ],
-  "personality": {
-    "traits": [
-      "Speaks rarely, watches everything."
-    ],
-    "ideals": [
-      "The wild remembers every oath."
-    ],
-    "bonds": [
-      "Protects the last heirs of the Shattered Crown."
-    ],
-    "flaws": [
-      "Trusts signs and omens more than people."
-    ]
-  },
-  "backstory": "Kaelen keeps the old border paths and carries maps no court still admits exist. He learned to follow the broken roads by moonlight, listening for the old ranger bells hidden in hollow trees. Since the crown fell, his patrols have become quieter and more dangerous, but he still marks safe passage for those who travel under honest need."
+  ]
 }
