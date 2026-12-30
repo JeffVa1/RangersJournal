@@ -13,7 +13,10 @@ let selected = null;
 // Compute the three poses on resize. Hovering or opening never moves a hit target.
 function measure() {
   const target = stage.getBoundingClientRect();
-  const stacked = target.height < app.clientHeight;
+  const stacked = matchMedia("(max-aspect-ratio: 1/1)").matches;
+  // offsetLeft is the sheet's final position, even during its slide-in.
+  const right = stacked ? target.right - 8 : target.left + panel.offsetLeft;
+  const left = stacked ? target.left + 8 : target.left;
   for (const card of cards) {
     const rect = card.getBoundingClientRect();
     const art = card.querySelector(".character-art");
@@ -29,13 +32,17 @@ function measure() {
       const excess = width - rect.width / scale;
       return `inset(0 ${excess * (1 - focus)}px 0 ${excess * focus}px)`;
     }
-    // On narrow screens center the whole silhouette, including bows and capes.
-    const fitWidth = stacked ? (target.width - 16) / (end - start) : target.width;
-    const scale = Math.min(target.height / rect.height, fitWidth / width);
-    const x = target.left + (stacked
-      ? target.width / 2 + (focus - (start + end) / 2) * width * scale
-      : (target.width - width * scale) * 0.42 + width * scale * focus);
+    // Fit the silhouette beside the sheet. The scenery can run underneath it.
+    const scale = Math.min(target.height / rect.height, (right - left) / ((end - start) * width));
+    const sceneWidth = width * scale;
+    const sceneLeft = stacked
+      ? (left + right - (start + end) * sceneWidth) / 2
+      : Math.min(left, right - end * sceneWidth);
+    const x = sceneLeft + focus * sceneWidth;
     const y = target.top + target.height / 2;
+    art.style.setProperty("--fade-y", rect.height * scale < target.height - 1 ? "12%" : "0%");
+    art.style.setProperty("--fade-left", sceneLeft > 1 ? "8%" : "0%");
+    art.style.setProperty("--fade-right", sceneLeft + sceneWidth < target.right - 1 ? "15%" : "0%");
     art.style.setProperty("--slice", crop(1));
     art.style.setProperty("--lift-slice", crop(lift));
     art.style.setProperty("--lift", `scale(${lift})`);
@@ -56,6 +63,8 @@ function syncProfile() {
   previous?.classList.remove("is-selected");
 
   if (next) {
+    const painting = next.querySelector(".character-painting");
+    gallery.style.setProperty("--profile-scene", `url("${painting.currentSrc || painting.src}")`);
     next.classList.add("is-selected");
     for (const profile of profiles) {
       const active = profile.dataset.characterProfile === next.dataset.characterId;

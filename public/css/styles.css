@@ -983,7 +983,8 @@ img {
   min-height: 100dvh;
   height: 100vh;
   height: 100dvh;
-  overflow: hidden;
+  /* The art extends outside the viewport. Only the sheet should scroll on focus. */
+  overflow: clip;
   isolation: isolate;
   background: #05060a;
   letter-spacing: 0;
@@ -1017,6 +1018,21 @@ img {
   align-items: stretch;
   padding: 0 max(2.2rem, 4vw) 0 max(7rem, calc(5vw + var(--safe-left)));
 }
+
+/* Extend the scene beyond the painting without stretching or clipping the figure. */
+.characters-gallery::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -3rem;
+  background: var(--profile-scene, none) center / cover;
+  filter: blur(1.5rem);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-med);
+}
+
+.characters-gallery[inert]::before { opacity: .85; }
 
 .characters-grid {
   display: grid;
@@ -1137,6 +1153,12 @@ img {
 .characters-gallery[inert] .character-slice:not(.is-selected) { opacity: 0; }
 .characters-gallery[inert] .is-selected .character-art { transform: var(--expand); }
 .characters-gallery[inert] .is-selected .character-art img { clip-path: inset(0); }
+.characters-gallery[inert] .is-selected .character-painting {
+  mask-image:
+    linear-gradient(to right, transparent, black var(--fade-left), black calc(100% - var(--fade-right)), transparent),
+    linear-gradient(to bottom, transparent, black var(--fade-y), black calc(100% - var(--fade-y)), transparent);
+  mask-composite: intersect;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .characters-main * { transition-delay: 0s !important; }
@@ -1635,10 +1657,14 @@ img {
   }
   .characters-gallery .character-slice { grid-column: span 2; }
   .characters-gallery .character-slice:nth-last-child(-n+2) { grid-column: span 3; }
+  .characters-detail {
+    --scene-height: 44%;
+    background: linear-gradient(transparent 32%, #05060a var(--scene-height));
+  }
   .characters-detail-vignette {
     inset: 0 0 auto var(--gallery-rail);
-    height: 44%;
-    background: linear-gradient(transparent 72%, #05060a);
+    height: var(--scene-height);
+    background: none;
   }
   .characters-detail-layout {
     display: block;

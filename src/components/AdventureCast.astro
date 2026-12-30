@@ -53,6 +53,7 @@ const assets = "/assets/side-stories/biig/cast";
     const links = [...grid.querySelectorAll("a")];
     const profiles = [...section.querySelectorAll("article")];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let focusAfterNavigation = false;
 
     // Reveal the whole painting from the selected slice, keeping the figure in proportion.
     function expand(profile: HTMLElement, slice: DOMRect, cutout: DOMRect) {
@@ -79,6 +80,8 @@ const assets = "/assets/side-stories/biig/cast";
     }
 
     function showCurrent(animate = false) {
+      const moveFocus = focusAfterNavigation;
+      focusAfterNavigation = false;
       const index = links.findIndex(link => link.pathname === location.pathname.replace(/\/$/, ""));
       const previous = profiles.findIndex(profile => !profile.hidden);
       const link = links[index];
@@ -92,9 +95,9 @@ const assets = "/assets/side-stories/biig/cast";
         if (animate && !reduced.matches && cutout?.height && cutout.width) {
           expand(profile, slice, cutout);
         }
-        profile.querySelector("a")?.focus({ preventScroll: true });
+        if (moveFocus) profile.querySelector("a")?.focus({ preventScroll: true });
         if (profile.getBoundingClientRect().top < 0) profile.scrollIntoView();
-      } else {
+      } else if (moveFocus) {
         links[previous]?.focus({ preventScroll: true });
       }
     }
@@ -104,6 +107,8 @@ const assets = "/assets/side-stories/biig/cast";
       const link = event.target instanceof Element && event.target.closest("a");
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      // Only transfer focus for keyboard or assistive activation, including history.back().
+      focusAfterNavigation = event.detail === 0;
       const opening = grid.contains(link);
       if (!opening && history.state?.fromCast) {
         history.back();
@@ -200,16 +205,18 @@ const assets = "/assets/side-stories/biig/cast";
     text-shadow: 0 2px 5px black;
     transition: opacity var(--motion-med);
   }
-  .character-slice:focus-visible { outline: 2px solid #ffe2a3; outline-offset: 3px; }
+  .adventure-cast a:focus-visible { outline: none; }
+  .character-slice:focus-visible .slice-name,
+  .shelf-return:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
   @media (hover: hover) {
     .characters-grid:has(.character-slice:hover) .character-slice:not(:hover) { filter: brightness(.42); }
     .character-slice:hover .slice-cutout { clip-path: inset(-10% -180%); }
     .character-slice:hover .figure { transform: translateX(var(--shift, 0px)) scale(1.09); }
     .character-slice:hover .slice-name { opacity: 0; }
   }
-  .character-slice:focus-visible .slice-cutout { clip-path: inset(-10% -180%); }
-  .character-slice:focus-visible .figure { transform: translateX(var(--shift, 0px)) scale(1.09); }
-  .character-slice:focus-visible .slice-name { opacity: 0; }
 
   article {
     position: relative;
