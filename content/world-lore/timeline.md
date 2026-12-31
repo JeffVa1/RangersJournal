@@ -48,21 +48,21 @@ Era: 450 years ago
 Group: The Biig Adventure
 Summary: Maudra lost the sarcophagus to a hydra, and the magic that escaped it caught her companions in a loop.
 
-The hydra dragged the coffin into a pit lined with snakes. Below, the company found Long-Legs dead. When the fomorians killed Morkar Moonleaf, the survivors blinked and found themselves back at the rim with Morkar alive. Maudra alone had no memory of their first descent.
+In what the company thought was the last chamber of the dungeon, the hydra dragged the coffin into a pit lined with snakes. The company followed it into the Underdark and found Long-Legs dead. When the fomorians killed Morkar Moonleaf, the survivors blinked and found themselves back at the rim with Morkar alive. Maudra alone had no memory of their first descent.
 
 ## The Missing Stone Head
 Era: 450 years ago
 Group: The Biig Adventure
 Summary: A rope traded to Sunday the kobold and a dare put to three pixies gave the company the means to recover the coffin.
 
-Brooke led the searchers to a pool where the hydra lay over the sarcophagus. A statue on the bank was missing a head. Sunday's directions led the party past One-Eyed Willy, whose chest held the clue that a hydra could hold its breath for an hour. At a tea party inside a boulder, Dresden dared the pixies to hand over their stone hydra head. He also recovered the gem that let GIANT put his homunculus at the controls of an abandoned construct.
+Brooke led the searchers to a pool where the hydra lay over the sarcophagus. A statue on the bank was missing a head. Sunday's directions led the party past One-Eyed Willy, whose chest held the clue that a hydra could hold its breath for an hour. At a tea party inside a boulder, Dresden dared the pixies to hand over their stone hydra head. He also recovered the gem that let G1-4NT put his homunculus at the controls of an abandoned construct.
 
 ## The Pool Is Drained
 Era: 450 years ago
 Group: The Biig Adventure
 Summary: Puddles pinned the hydra underwater. When it drowned, Dresden drained the pool and exposed the sarcophagus.
 
-GIANT rescued Brooke's missing husband, Puddles, from a passage full of poisonous mushrooms. In the den, Puddles fixed Sunday's immovable rod in the hydra's jaws. It bit him in half. Hidvar hauled him back with his echo and a rope, and Hadvar kept him alive. Once the beast drowned, Dresden fitted the stone head to the statue and the water ran out.
+G1-4NT rescued Brooke's missing husband, Puddles, from a passage full of poisonous mushrooms. In the den, Puddles fixed Sunday's immovable rod in the hydra's jaws. It bit him in half. Hidvar hauled him back with his echo and a rope, and Hadvar kept him alive. Once the beast drowned, Dresden fitted the stone head to the statue and the water ran out.
 
 ## Biigs Chooses His Name
 Era: 450 years ago
@@ -70,7 +70,7 @@ Group: The Biig Adventure
 Summary: Opening the coffin freed a halfling and ended the loop. When Maudra turned her dagger on him, her companions took his side.
 Image: /assets/side-stories/biig/biigs.webp :: Biigs :: The halfling who named himself above the empty pool.
 
-Maudra caught the escaping Whimsy in her dagger until the lid came free and her hag form stood revealed. Whimsy had given the halfling inside the awareness to ask who he was. GIANT shielded him from her blade. Hidvar's echo dragged Maudra onto poisoned spikes, but she escaped with her grungs by casting Plane Shift. Watching from a ledge, the halfling considered the name Smalls, then chose Biigs.
+Maudra caught the escaping Whimsy in her dagger until the lid came free and her hag form stood revealed. Whimsy had given the halfling inside the awareness to ask who he was. G1-4NT shielded him from her blade. Hidvar's echo dragged Maudra onto poisoned spikes, but she escaped with her grungs by casting Plane Shift. Watching from a ledge, the halfling considered the name Smalls, then chose Biigs.
 
 ## The Six Headded Supper and the Hunt for Biigs
 Era: After the adventure
@@ -79,7 +79,7 @@ Summary: The brothers opened their kitchen in Cinderwash. Maudra returned to her
 
 Hadvar discovered the dead hydra still regenerated. Its meat became the signature dish at The Six Headded Supper, where the immovable rod served as a pot rack. Hidvar butchered the catch and eventually left the hunts to his children.
 
-GIANT repaired the construct in Thalmyre and later returned to continue his creator's research. Morkar's Bigger Dagger passed to the leaders of the Moonleaf clan after one of his children killed him with a butter knife. Dresden pursued the missing elves and returned to Ravenshade seeking the person who took his hand. Disgraced among the witches, Maudra studied the Whimsy in her dagger for a way to track Biigs or draw him into a trap.
+G1-4NT repaired the construct in Thalmyre and later returned to continue his creator's research. Morkar's Bigger Dagger passed to the leaders of the Moonleaf clan after one of his children killed him with a butter knife. Dresden pursued the missing elves and returned to Ravenshade seeking the person who took his hand. Disgraced among the witches, Maudra studied the Whimsy in her dagger for a way to track Biigs or draw him into a trap.
 
 ## Dominion and the Birth of the Pit
 Era: ~300 years ago

@@ -1,0 +1,209 @@
+---
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import outline from "../../../../content/side-stories/the-biig-adventure/outline.md?raw";
+
+// Keep this temporary outline separate from the public recap routes and navigation.
+const markdown = await createMarkdownProcessor({ syntaxHighlight: false, smartypants: false });
+const chapters = await Promise.all(outline.split(/^## /m).slice(1).map(async (chapter) => {
+  const [heading, ...entries] = chapter.split(/^### /m);
+  const [name, date] = heading.trim().split(/\r?\n\s*\r?\n/);
+  const [label, title] = name.split(" — ");
+  const events = await Promise.all(entries.map(async (entry) => {
+    const [heading, ...bullets] = entry.split("\n");
+    const [number, title] = heading.trim().split(". ");
+    const { code } = await markdown.render(bullets.join("\n"));
+    return { number, title, code };
+  }));
+  return { label, title, date, events };
+}));
+---
+
+<BaseLayout title="Event Outline | The Biig Adventure" bodyClass="session-recaps-page">
+  <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />
+  <main class="recaps-main recaps-detail-main">
+    <div class="outline">
+      <header>
+        <p>Tyler’s one-shot · Event outline</p>
+        <h1>The Biig Adventure</h1>
+        <div class="controls" hidden>
+          <button type="button" data-expand>Expand all</button>
+          <button type="button" data-collapse>Collapse all</button>
+        </div>
+      </header>
+      {chapters.map(({ label, title, date, events }) => (
+        <section>
+          <h2><span>{label}</span>{title}</h2>
+          {date && <p class="date">{date}</p>}
+          {events.map(({ number, title, code }) => (
+            <details id={`event-${number}`}>
+              <summary>
+                <span class="number">{number.padStart(2, "0")}</span>
+                {title}
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+              </summary>
+              <div class="bullets" set:html={code} />
+            </details>
+          ))}
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const controls = document.querySelector<HTMLElement>(".outline .controls")!;
+  const events = document.querySelectorAll<HTMLDetailsElement>(".outline details");
+  controls.hidden = false;
+  controls.addEventListener("click", (event) => {
+    if (!(event.target instanceof HTMLButtonElement)) return;
+    const expand = event.target.hasAttribute("data-expand");
+    events.forEach((item) => { item.open = expand; });
+  });
+</script>
+
+<style>
+  main {
+    background: radial-gradient(ellipse 55rem 38rem at 60% 0, #2c1d32, transparent), #0f0d13;
+  }
+
+  .outline {
+    max-width: 61rem;
+    margin: auto;
+    color: #f9ecd6;
+    font: 1.1rem/1.5 Georgia, serif;
+    --gold: #e9c48b;
+  }
+
+  header {
+    position: relative;
+    isolation: isolate;
+    padding: 1.8rem 0 2.3rem;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -3rem -4% 0 43%;
+    background: url("/assets/side-stories/biig/the-biig-adventure-poster.webp") center top / cover;
+    mask-image: radial-gradient(ellipse 49% 60% at 51% 38%, black 35%, transparent 100%);
+  }
+
+  header p, h2 span {
+    color: var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  h1 {
+    font: 500 clamp(2.1rem, 4.65vw, 3.55rem)/1.12 var(--font-site);
+    margin: 0.5rem 0 1.1rem;
+    text-shadow: 0 2px 12px #09050a;
+  }
+
+  .controls:not([hidden]) {
+    display: flex;
+    gap: 1.2rem;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0.55rem 0;
+    cursor: pointer;
+    color: #edd8bb;
+    font-size: 0.97rem;
+    text-decoration: underline;
+    text-decoration-color: #b29a786e;
+    text-underline-offset: 0.3em;
+  }
+
+  button:hover { color: white; text-decoration-color: currentColor; }
+  :is(button, summary):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    margin-bottom: 2.7rem;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font: 500 clamp(1.4rem, 3vw, 1.8rem)/1.25 var(--font-site);
+    margin: 0 0 0.9rem;
+  }
+
+  h2 span {
+    font-family: Georgia, serif;
+    white-space: nowrap;
+    border-right: 1px solid #b997636e;
+    padding-right: 1rem;
+  }
+
+  .date {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #c7b8b3;
+  }
+
+  details {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid #d6bed224;
+  }
+
+  details:first-of-type { border-top: 1px solid #b9976378; }
+  details[open] { background: #c896ff09; }
+
+  summary {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 1rem;
+    align-items: center;
+    padding: 0.84rem 1rem;
+    cursor: pointer;
+    line-height: 1.35;
+    list-style: none;
+    gap: 0.5rem;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { background: #ffe4aa09; color: var(--gold); }
+  .number { color: var(--gold); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  svg { width: 1rem; fill: none; stroke: var(--gold); stroke-width: 1.5; }
+  details[open] svg { transform: rotate(180deg); }
+
+  .bullets {
+    max-width: 53rem;
+    padding: 0.5rem 1.6rem 1.1rem 4rem;
+    color: #e3dad4;
+    font-size: 1.04rem;
+    line-height: 1.6;
+  }
+
+  .bullets :global(ul) { margin: 0; padding-left: 1.1em; }
+  .bullets :global(li) { margin: 0.45rem 0; padding-left: 0.3em; }
+  .bullets :global(li::marker) { color: var(--gold); }
+  .bullets :global(li li::marker) { color: #c6a3df; }
+
+  @media (max-width: 800px) {
+    header { padding: 1rem 0 1.4rem; }
+    header::before {
+      inset: -1rem 0 0 18%;
+      background-size: max(100%, 16.5rem) auto;
+      opacity: 0.52;
+    }
+    header p { font-size: 0.68rem; letter-spacing: 0.07em; }
+    h1 { max-width: 11ch; }
+    h2 { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    h2 span { border: none; padding: 0; }
+    section { display: block; position: relative; }
+    .date { position: absolute; top: 0; right: 0; font-size: 0.8rem; line-height: 1.25; }
+    summary { grid-template-columns: 1.65rem 1fr 1rem; padding-inline: 0.25rem; font-size: 1rem; }
+    .bullets { font-size: 1rem; padding: 0.25rem 0.55rem 0.55rem; }
+  }
+</style>
