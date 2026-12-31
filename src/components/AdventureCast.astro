@@ -12,12 +12,12 @@ const assets = "/assets/side-stories/biig/cast";
 <section class="adventure-cast" aria-label="Character portraits and backstories">
   <div class="characters-grid" style={`--character-count: ${cast.length}`} inert={!!selected}>
     {cast.map(({ id, name }) => (
-      <a class="character-slice" href={`${path}/${id}`} aria-label={name}>
+      <a class="character-slice" data-pose={id} href={`${path}/${id}`} aria-label={name}>
         <span class="character-slice-image">
           <img src={`${assets}/${id}-scene.webp`} alt="" draggable="false" />
         </span>
         <span class="slice-cutout">
-          <span class="figure" data-pose={id}>
+          <span class="figure">
             <img src={`${assets}/${id}.webp`} alt="" draggable="false" />
           </span>
         </span>
@@ -27,12 +27,13 @@ const assets = "/assets/side-stories/biig/cast";
   </div>
 
   {cast.map(({ id, name, role, alt, bio }) => (
-    <article hidden={selected !== id} aria-labelledby={`name-${id}`}>
+    <article data-pose={id} hidden={selected !== id} aria-labelledby={`name-${id}`}>
       <div class="scene">
         <div class="painting">
           <img src={`${assets}/${id}-scene.webp`} alt="" />
         </div>
-        <div class="figure hero" data-pose={id}>
+        <div class="figure hero">
+          <img class="shadow" src={`${assets}/${id}.webp`} alt="" />
           <img src={`${assets}/${id}.webp`} alt={alt} />
         </div>
       </div>
@@ -96,7 +97,11 @@ const assets = "/assets/side-stories/biig/cast";
           expand(profile, slice, cutout);
         }
         if (moveFocus) profile.querySelector("a")?.focus({ preventScroll: true });
-        if (profile.getBoundingClientRect().top < 0) profile.scrollIntoView();
+        // A longer backstory can push the feet below the fold as the slice opens.
+        profile.querySelector(".scene")!.scrollIntoView({
+          block: "nearest",
+          behavior: reduced.matches ? "instant" : "smooth"
+        });
       } else if (moveFocus) {
         links[previous]?.focus({ preventScroll: true });
       }
@@ -135,6 +140,9 @@ const assets = "/assets/side-stories/biig/cast";
     gap: clamp(.5rem, 1.3vw, 1.5rem);
     grid-auto-rows: var(--panel-height);
     height: auto;
+    /* Allow the hover lift without extending the page past the last portrait. */
+    overflow: clip;
+    overflow-clip-margin: 1rem;
   }
   .characters-grid[inert] {
     position: absolute;
@@ -162,38 +170,105 @@ const assets = "/assets/side-stories/biig/cast";
     clip-path: inset(0);
     transition: clip-path var(--motion-med);
   }
-  .figure {
-    position: relative;
-    aspect-ratio: 2 / 3;
+  /* Use the same canvas proportions in the slice, the reveal and the full scene. */
+  [data-pose] { --ratio: calc(2 / 3); }
+  [data-pose="hadvar"] {
+    --ratio: calc(1086 / 1448);
+    --anchor: -17%;
+    --center: 29%;
+    --max-width: 36%;
+    --crop: 45%;
+    --mobile-crop: 21%;
+    --mobile-center: 58%;
+    --mobile-width: 77%;
+    --front: 16% 10% at 27% 49%;
+    --rear: 18% 12% at 71% 49%;
+    --light: #ffa53b38;
   }
+  [data-pose="hidvar"] {
+    --ratio: calc(1158 / 1358);
+    --anchor: -17%;
+    --front: 24% 13% at 21% 40%;
+    --rear: 16% 10% at 68% 44%;
+    --light: #ffbc7740;
+  }
+  [data-pose="g1-4nt"] {
+    --anchor: -12%;
+    --center: 27.5%;
+    --mobile-crop: 16%;
+    --mobile-center: 56%;
+    --front: 15% 10% at 40% 46%;
+    --rear: 13% 9% at 58% 27%;
+    --light: #ff9d4738;
+  }
+  [data-pose="morkar"] {
+    --ratio: calc(1122 / 1402);
+    --anchor: -15%;
+    --center: 27%;
+    --mobile-crop: 91%;
+    --mobile-center: 46%;
+    --front: 15% 10% at 67% 42%;
+    --rear: 16% 10% at 38% 19%;
+    --extra: radial-gradient(ellipse 9% 4% at 15% 44%, #150b08c9, transparent);
+    --light: #ffb65438;
+    --source: 44% 0%;
+    --mobile-source: 90% 0%;
+    --angle: -61deg;
+  }
+  [data-pose="dresden"] {
+    --anchor: -27.5%;
+    --center: 27%;
+    --crop: 13%;
+    --front: 12% 9% at 33% 45%;
+    --rear: 12% 8% at 56% 27%;
+    --extra: radial-gradient(ellipse 6% 4% at 17% 40%, #090609, transparent);
+    --light: #ff945423;
+    --source: 8% 24%;
+  }
+  [data-pose="maudra"] {
+    --anchor: -13%;
+    --front: 9% 8% at 33% 45%;
+    --rear: 13% 7% at 66% 30%;
+    --extra:
+      radial-gradient(ellipse 18% 10% at 16% 29%, #100717de, transparent),
+      radial-gradient(ellipse 19% 10% at 84% 21%, #100717cc, transparent);
+    --light: #cc67ff2e;
+    --source: 18% 19%;
+    --mobile-source: 33% 19%;
+  }
+  .figure { position: relative; aspect-ratio: var(--ratio); }
   .figure img {
     display: block;
     position: relative;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(.25rem .25rem .35rem #08070a80);
   }
-  /* Each pair of contact shadows follows the soles in the transparent portrait. */
+  /* The shadow strip spans 90–110% of the figure, including the ground below its feet. */
   .figure::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 90% 0 -10%;
     background:
-      radial-gradient(ellipse 16% 1.5% at var(--front), #090607eb, transparent),
-      radial-gradient(ellipse 16% 1.4% at var(--rear), #090607c9, transparent),
-      radial-gradient(ellipse 48% 4% at 50% 96%, #08070a9c, transparent);
+      radial-gradient(ellipse var(--front), #090607 22%, transparent),
+      radial-gradient(ellipse var(--rear), #090607 22%, transparent),
+      var(--extra, none),
+      radial-gradient(ellipse 50% 30% at 50% 36%, #0e071198, transparent);
   }
-  [data-pose="hadvar"] { --front: 31% 98%; --rear: 60% 96%; }
-  [data-pose="hidvar"] { --front: 27% 96.6%; --rear: 73% 93%; }
-  [data-pose="g1-4nt"] { --front: 40% 99%; --rear: 58% 95%; }
-  [data-pose="morkar"] { --front: 31% 98.6%; --rear: 49% 90%; }
-  [data-pose="dresden"] { --front: 47% 98.7%; --rear: 57% 92.4%; }
-  [data-pose="maudra"] { --front: 33% 99.2%; --rear: 71% 99.6%; }
+  /* Project the actual silhouette along the ground, away from the light. */
+  .hero .shadow {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 96.5%;
+    transform: skewX(var(--angle, 61deg)) scaleY(-.24);
+    filter: brightness(0) blur(1.6cqh);
+    opacity: .42;
+  }
   .slice-cutout .figure {
     flex: none;
-    height: 92%;
+    height: 89%;
     transition: transform var(--motion-med);
   }
+  [data-pose="hadvar"] .slice-cutout .figure { transform: translateX(7%); }
   /* Keep the outer silhouettes clear of the sidebar and the edge of the page. */
   .character-slice:first-child { --shift: max(0px, 55% - 50cqw - 1rem); }
   .character-slice:last-child { --shift: min(0px, 50cqw - 55% + 1rem); }
@@ -222,30 +297,50 @@ const assets = "/assets/side-stories/biig/cast";
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: 47% 1fr;
+    grid-template-columns: 49% 1fr;
     align-items: center;
     min-height: var(--panel-height);
     overflow: hidden;
   }
-  .scene, .painting, .painting img, .painting::after {
+  .scene, .painting, .painting::after, .scene::after {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
-  .scene { container-type: size; z-index: -1; }
-  .painting img { object-fit: cover; object-position: 38% 74%; }
+  .scene { container-type: size; z-index: -1; overflow: hidden; }
+  /* Pin the landmark in each 3:2 painting beside the figure as the panel changes size. */
+  .painting img {
+    position: absolute;
+    left: 7%;
+    translate: var(--anchor) 0;
+    width: max(82%, 150cqh);
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: center var(--crop, 60%);
+  }
+  @container (aspect-ratio < 9 / 5) {
+    /* Keep the chimney clear of Dresden's raised sleeve in taller panels. */
+    [data-pose="dresden"] .painting img { --anchor: -20%; }
+  }
   .painting::after {
     content: "";
-    background: linear-gradient(90deg, transparent 20%, #08090da8 45%, #08090de8 60%, #08090dce);
+    background: linear-gradient(90deg, transparent 33%, #08090dd9 51%, #08090d 65%);
+  }
+  /* Carry the light from the setting across the portrait and the floor. */
+  .scene::after {
+    content: "";
+    background:
+      radial-gradient(ellipse 30% 58% at var(--source, 0% 0%), var(--light), transparent),
+      linear-gradient(0deg, #08090d45, transparent 21%);
   }
   .hero {
     position: absolute;
-    z-index: 1;
-    bottom: 6%;
-    left: 23.5%;
+    bottom: 8%;
+    left: var(--center, 25%);
     translate: -50% 0;
-    width: min(47%, 60cqh);
+    width: min(var(--max-width, 39%), calc(85cqh * var(--ratio)));
   }
   .backstory { grid-column: 2; padding: 1.25rem clamp(1rem, 3vw, 3rem) 1.75rem 0; }
   h2 { margin: .7rem 0 .5rem; font-size: clamp(1.75rem, 3vw, 3rem); line-height: 1.08; font-weight: 500; }
@@ -257,14 +352,30 @@ const assets = "/assets/side-stories/biig/cast";
   }
 
   @media (max-width: 850px) {
-    .characters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(13rem, 43vw, 22rem); }
+    .characters-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: clamp(13rem, 43vw, 22rem);
+      overflow-clip-margin: .5rem;
+    }
     .character-slice:nth-child(3n+1) { --shift: max(0px, 55% - 50cqw - .5rem); }
     .character-slice:nth-child(3n) { --shift: min(0px, 50cqw - 55% + .5rem); }
     .slice-name { padding-bottom: .65rem; }
     article { display: block; }
-    .scene { position: relative; height: clamp(17rem, 58svh, 28rem); }
-    .hero { left: 50%; width: min(100%, 60cqh); }
-    .painting::after { background: linear-gradient(transparent 65%, #08090d); }
+    .scene { position: relative; height: auto; aspect-ratio: 4 / 5; max-height: min(85svh, 28rem); }
+    .hero {
+      left: var(--mobile-center, 50%);
+      width: min(var(--mobile-width, 92%), calc(85cqh * var(--ratio)));
+    }
+    .painting img { left: 0; translate: none; width: 100%; object-position: var(--mobile-crop, 50%) center; }
+    @container (aspect-ratio > 1.15) {
+      .hero { left: 50%; }
+    }
+    .painting::after { content: none; }
+    .scene::after {
+      background:
+        radial-gradient(ellipse 50% 55% at var(--mobile-source, var(--source, 0% 0%)), var(--light), transparent),
+        linear-gradient(transparent 91%, #08090d);
+    }
     .backstory { padding: .5rem 1rem 1.5rem; background: #08090d; }
   }
   @media (max-width: 380px) {

@@ -3,7 +3,7 @@
     "id": "hadvar",
     "name": "Hadvar Highdelve",
     "role": "Dwarven cleric",
-    "alt": "Hadvar raises a pinch of herbs above his cast iron pan.",
+    "alt": "Hadvar sprinkles herbs into a cast iron pan at a woodland camp.",
     "bio": [
       "Hadvar Highdelve is a dwarven cleric whose powers resonate through his food. He heals with snacks and meals, blesses with a sprinkle of herbs, and wields his prized cast iron pan as a weapon.",
       "Hadvar set out from his hometown with his twin brother, Hidvar. Together they decided to explore the world and put their skills to the test, with Hidvar slaying beasts and Hadvar cooking them into exotic delicacies.",
@@ -15,7 +15,7 @@
     "id": "hidvar",
     "name": "Hidvar Highdelve",
     "role": "Dwarven Echo Knight",
-    "alt": "Hidvar in fur-trimmed dark armor, sword drawn in the mountains.",
+    "alt": "Hidvar rests his sword across his shoulders, one boot on a rock high in the mountains.",
     "bio": [
       "Hidvar Highdelve is a dwarven Echo Knight who travels the wilds alongside his twin brother, Hadvar, in search of exotic and rare creatures worthy of his brother’s cooking pot.",
       "As the monster hunter of the pair, Hidvar favors practical, head-on solutions, trusting his steel, his instincts, and the warning whispers of his sword. Bold, confident, and quick to face danger, he is often the first to charge into the unknown, especially when his brother’s safety is at stake. Though his courage is undeniable, his greatest weakness may be how fiercely overprotective he is of Hadvar."
@@ -25,7 +25,7 @@
     "id": "g1-4nt",
     "name": "G1-4NT",
     "role": "Warforged armorer artificer",
-    "alt": "G1-4NT in hammered plate with brass fittings and a workshop apron.",
+    "alt": "G1-4NT examines a tiny brass gear in the light of the workshop forge.",
     "bio": [
       "A renowned artificer created G1-4NT as a workshop companion. At his master’s side, G1-4NT learned smithing, tinkering, jewelry making, and enchanting. Customers across the continent knew his master’s wares and magic items.",
       "After his master died, G1-4NT set off to meet the peoples of the continent and learn how to live among them on his own terms. Each new place gives him a chance to hone his craft. One day, he hopes to carry on his creator’s legacy."
@@ -35,7 +35,7 @@
     "id": "morkar",
     "name": "Morkar Moonleaf",
     "role": "Orc soldier",
-    "alt": "Morkar advances across a smoke-filled battlefield with his notched sword.",
+    "alt": "Morkar stands on a smoke-filled battlefield, his notched sword lowered to the ground.",
     "bio": [
       "Morkar Moonleaf is a battle-worn orc soldier with a taste for bloodshed."
     ]
@@ -44,7 +44,7 @@
     "id": "dresden",
     "name": "Dresden Versil",
     "role": "Half-elf sorcerer",
-    "alt": "Dresden studies the violet light in his right palm. A cord ties his empty left sleeve shut.",
+    "alt": "Dresden leans on a silver-handled cane in a lantern-lit street, studying his empty left sleeve tied shut with cord.",
     "bio": [
       "Dresden Versil grew up on the run in Ravenshade. His father knew what being recognized as half-elves could cost them. Before he was captured, he mutilated Dresden’s ears so no one could identify his son by their shape. From then on, Dresden fended for himself on the streets.",
       "For years, Dresden’s luck was so bad he thought himself cursed. On his seventeenth birthday, his powers awoke. He had grown up hearing stories of the ancient elves, and now he set out to discover how they fell.",
@@ -55,7 +55,7 @@
     "id": "maudra",
     "name": "Maudra",
     "role": "Hexblood witch and antiquarian",
-    "alt": "Maudra stands in a moonlit swamp, her dagger glowing purple beneath her wide-brimmed hat.",
+    "alt": "Maudra conjures a glowing violet thorn vine in her palm beside the flooded ruins of a moonlit swamp.",
     "bio": [
       "Maudra introduced herself to the company as a hexblood witch and collector of ancient artifacts. She had little patience for anyone who came between her and a find. A magical practice that had outlived its practitioners fascinated her, and preserving those traditions shaped her own spellwork.",
       "At the sarcophagus, the company saw what else she had come to collect. Maudra belonged to a coven of hags that had learned to steal Whimsy from living things. She drew the escaping magic into her dagger. When the lid came off and her hag form stood revealed, she turned that dagger on the halfling inside.",
