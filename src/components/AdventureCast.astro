@@ -187,9 +187,15 @@ const assets = "/assets/side-stories/biig/cast";
   }
   [data-pose="hidvar"] {
     --ratio: calc(1158 / 1358);
-    --anchor: -17%;
-    --front: 24% 13% at 21% 40%;
-    --rear: 16% 10% at 68% 44%;
+    --anchor: -23%;
+    --crop: 89%;
+    --mobile-crop: 42%;
+    --front: 21% 8% at 21% 36%;
+    /* The planted boot angles toward us, with the heel farther back than the toe. */
+    --rear: 11% 5% at 70% 43%;
+    --extra:
+      radial-gradient(ellipse 5.5% 4.5% at 59% 35%, #23150def 30%, transparent),
+      radial-gradient(ellipse 14% 8% at 70% 39%, #301c11c4 15%, transparent);
     --light: #ffbc7740;
   }
   [data-pose="g1-4nt"] {
@@ -262,6 +268,26 @@ const assets = "/assets/side-stories/biig/cast";
     transform: skewX(var(--angle, 61deg)) scaleY(-.24);
     filter: brightness(0) blur(1.6cqh);
     opacity: .42;
+  }
+  /* Soften both shadows under the sunlit stone while keeping the boot grounded. */
+  [data-pose="hidvar"] .figure::before,
+  [data-pose="hidvar"] .hero .shadow {
+    mask-image: linear-gradient(90deg, #0004 25%, #000 58%);
+  }
+  /* Follow the raised sole and use the portrait's alpha to light only the rock. */
+  [data-pose="hidvar"] .figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: url("/assets/side-stories/biig/cast/hidvar.webp") center / 100% 100% no-repeat;
+    clip-path: polygon(0 85%, 21% 85%, 25% 84.5%, 30% 83%, 32.5% 82%, 40% 83%, 40% 100%, 0 100%);
+    background:
+      radial-gradient(ellipse 16% 4% at 21% 85%, #ffd09cdd 24%, transparent),
+      radial-gradient(ellipse 6% 10% at 9% 87%, #ffc985c0, transparent),
+      radial-gradient(ellipse 7% 3% at 15% 93%, #ffe0b948, transparent),
+      #26294362;
+    mix-blend-mode: overlay;
   }
   .slice-cutout .figure {
     flex: none;
