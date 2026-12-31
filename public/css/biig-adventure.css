@@ -116,40 +116,59 @@
   outline-offset: 3px;
 }
 
-.biig-main { --arc-color: #9a7648; }
-.biig-main > :is(.adventure-heading, .adventure-nav, .recaps-detail-layout, .adventure-film) {
+/* Keep the header and tabs aligned across all views of the side story. */
+.biig-main {
+  --arc-color: #9a7648;
+  display: flex;
+  flex-direction: column;
+  padding-block: calc(2.5dvh + var(--safe-top)) calc(3dvh + var(--safe-bottom));
+  font-size: clamp(1rem, min(1.25vw, 1.9dvh), 2rem);
+}
+.biig-main > :is(.recaps-detail-layout, .adventure-film) {
   max-width: 82rem;
+  font-size: 1rem;
 }
 
 .biig-main .recaps-backdrop-image { opacity: 0.3; }
-.adventure-heading {
-  margin-top: 0.6rem;
-  padding: 0.7rem 0 1.4rem;
-}
+.biig-main > .shelf-return { align-self: flex-start; }
+.biig-main .shelf-return { font-size: inherit; min-height: 2.25em; }
+.biig-main .story-eyebrow { font-size: .77em; }
+.adventure-heading { padding-block: 1.3dvh 2dvh; }
 
 .adventure-heading h1 {
-  font-size: clamp(2.1rem, 5.2vw, 4.3rem);
+  font-size: clamp(2.1rem, min(5.2vw, 7.4dvh), 7rem);
   font-weight: 500;
   line-height: 1.08;
-  margin: 0.4rem 0 0;
+  margin: .1em 0 0;
 }
 .adventure-nav {
   display: flex;
   gap: clamp(1rem, 4vw, 3rem);
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.4dvh;
   border-block: 1px solid #ad966457;
+  /* Extend only the rules through the page gutters, keeping the tabs aligned. */
+  border-image: linear-gradient(#ad966457, #ad966457) 1 / 1px 0 / 0 100vw;
 }
 
 .adventure-nav a {
   display: grid;
   place-content: center;
-  min-height: 3.1rem;
+  min-height: 2.7em;
   padding-inline: 0.3rem;
   border-bottom: 2px solid transparent;
   color: #d1c8bb;
   text-decoration: none;
 }
 .adventure-nav a[aria-current], .adventure-nav a:hover { border-color: #e0bd7e; color: #fff2d8; }
+
+@media (min-width: 540px) and (max-height: 800px), (min-width: 700px) and (max-width: 1024px) {
+  .biig-main {
+    padding-block: calc(1.5dvh + var(--safe-top)) calc(2.5dvh + var(--safe-bottom));
+    font-size: clamp(.9rem, min(1.45vw, 2.2dvh), 1rem);
+  }
+  .adventure-heading { padding-block: .5dvh 1.5dvh; }
+  .adventure-nav { margin-bottom: 1.5dvh; }
+}
 
 .adventure-film {
   display: grid;
@@ -186,6 +205,5 @@
   .film-announcement { grid-row: 1; }
   .feature-copy { padding: 1.2rem; }
   .feature-copy > p:not(.story-eyebrow) { font-size: 1rem; }
-  .adventure-heading { padding-bottom: 0.7rem; }
   .adventure-nav { gap: 0; justify-content: space-between; }
 }

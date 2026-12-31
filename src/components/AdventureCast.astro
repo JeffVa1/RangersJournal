@@ -89,6 +89,8 @@ const assets = "/assets/side-stories/biig/cast";
       const profile = profiles[index];
       const slice = link?.getBoundingClientRect();
       const cutout = link?.querySelector(".slice-cutout img")?.getBoundingClientRect();
+      // A stacked bio can be taller than the gallery. Keep the fading portraits in place.
+      if (profile && !grid.inert) grid.style.setProperty("--gallery-height", `${grid.offsetHeight}px`);
       grid.inert = !!profile;
       profiles.forEach(item => item.hidden = item !== profile);
       document.title = (link?.getAttribute("aria-label") || "Characters") + " | The Biig Adventure";
@@ -132,30 +134,38 @@ const assets = "/assets/side-stories/biig/cast";
 <style>
   .adventure-cast {
     position: relative;
-    max-width: 82rem;
-    --panel-height: clamp(24rem, min(43vw, 100svh - 21rem), 43rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 0 auto;
+    min-height: 8rem;
   }
   .adventure-cast [hidden] { display: none; }
   .characters-grid {
-    gap: clamp(.5rem, 1.3vw, 1.5rem);
-    grid-auto-rows: var(--panel-height);
+    --slice-gap: clamp(.5rem, 1.3vw, 1.5em);
+    --overhang: min(1vw, 1rem);
+    gap: var(--slice-gap);
+    grid-auto-rows: minmax(7rem, 1fr);
+    /* Give the outer portraits room to lift without moving their frames. */
+    width: auto;
     height: auto;
-    /* Allow the hover lift without extending the page past the last portrait. */
+    margin-inline: calc(-1 * var(--overhang));
+    padding-inline: var(--overhang);
     overflow: clip;
-    overflow-clip-margin: 1rem;
   }
   .characters-grid[inert] {
     position: absolute;
-    inset: 0 0 auto;
+    inset: 0;
+    max-height: var(--gallery-height);
     opacity: 0;
     visibility: hidden;
     transition: opacity 480ms ease, visibility 0s 480ms;
   }
   .character-slice {
+    container-type: size;
     overflow: visible;
     color: var(--text);
   }
-  .character-slice-image { overflow: hidden; }
+  .character-slice-image { position: absolute; inset: 0; overflow: hidden; }
   .slice-cutout, .slice-name {
     position: absolute;
     inset: 0;
@@ -165,7 +175,6 @@ const assets = "/assets/side-stories/biig/cast";
     pointer-events: none;
   }
   .slice-cutout {
-    container-type: inline-size;
     align-items: center;
     clip-path: inset(0);
     transition: clip-path var(--motion-med);
@@ -174,6 +183,7 @@ const assets = "/assets/side-stories/biig/cast";
   [data-pose] { --ratio: calc(2 / 3); }
   [data-pose="hadvar"] {
     --ratio: calc(1086 / 1448);
+    --slice-offset: 7%;
     --anchor: -17%;
     --center: 29%;
     --max-width: 36%;
@@ -224,7 +234,6 @@ const assets = "/assets/side-stories/biig/cast";
   [data-pose="dresden"] {
     --anchor: -27.5%;
     --center: 27%;
-    --crop: 13%;
     --front: 12% 9% at 33% 45%;
     --rear: 12% 8% at 56% 27%;
     --extra: radial-gradient(ellipse 6% 4% at 17% 40%, #090609, transparent);
@@ -292,17 +301,18 @@ const assets = "/assets/side-stories/biig/cast";
   .slice-cutout .figure {
     flex: none;
     height: 89%;
+    transform: translateX(var(--slice-offset, 0%));
     transition: transform var(--motion-med);
   }
-  [data-pose="hadvar"] .slice-cutout .figure { transform: translateX(7%); }
   /* Keep the outer silhouettes clear of the sidebar and the edge of the page. */
-  .character-slice:first-child { --shift: max(0px, 55% - 50cqw - 1rem); }
-  .character-slice:last-child { --shift: min(0px, 50cqw - 55% + 1rem); }
+  .character-slice:first-child { --shift: max(0px, 55% - 50cqw - var(--overhang)); }
+  .character-slice:nth-child(2) { --shift: max(0px, 55% - 150cqw - var(--slice-gap) - var(--overhang)); }
+  .character-slice:last-child { --shift: min(0px, 50cqw - 55% + var(--overhang)); }
   .slice-name {
     top: auto;
-    padding: 3.5rem .15rem 1rem;
+    padding: 2.5em .15em .65em;
     background: linear-gradient(transparent, #080709e6);
-    font-size: clamp(.9rem, 1.45vw, 1.5rem);
+    font-size: clamp(.9rem, 1.45vw, 1.35em);
     text-shadow: 0 2px 5px black;
     transition: opacity var(--motion-med);
   }
@@ -314,7 +324,7 @@ const assets = "/assets/side-stories/biig/cast";
   }
   @media (hover: hover) {
     .characters-grid:has(.character-slice:hover) .character-slice:not(:hover) { filter: brightness(.42); }
-    .character-slice:hover .slice-cutout { clip-path: inset(-10% -180%); }
+    .character-slice:hover .slice-cutout { clip-path: inset(-10% -85cqh); }
     .character-slice:hover .figure { transform: translateX(var(--shift, 0px)) scale(1.09); }
     .character-slice:hover .slice-name { opacity: 0; }
   }
@@ -325,7 +335,6 @@ const assets = "/assets/side-stories/biig/cast";
     display: grid;
     grid-template-columns: 49% 1fr;
     align-items: center;
-    min-height: var(--panel-height);
     overflow: hidden;
   }
   .scene, .painting, .painting::after, .scene::after {
@@ -368,26 +377,32 @@ const assets = "/assets/side-stories/biig/cast";
     translate: -50% 0;
     width: min(var(--max-width, 39%), calc(85cqh * var(--ratio)));
   }
-  .backstory { grid-column: 2; padding: 1.25rem clamp(1rem, 3vw, 3rem) 1.75rem 0; }
-  h2 { margin: .7rem 0 .5rem; font-size: clamp(1.75rem, 3vw, 3rem); line-height: 1.08; font-weight: 500; }
+  .backstory { grid-column: 2; padding: 1em 3vw 1.25em 0; }
+  h2 { margin: .2em 0 .15em; font-size: clamp(1.75rem, 3vw, 2.6em); line-height: 1.08; font-weight: 500; }
   .backstory p:not(.story-eyebrow) {
-    max-width: 56ch;
-    margin: 1rem 0 0;
-    font: 1.05rem/1.52 Georgia, serif;
+    max-width: 72ch;
+    margin: .85em 0 0;
+    font: 1em/1.48 Georgia, serif;
     color: #eee7db;
   }
 
-  @media (max-width: 850px) {
-    .characters-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-rows: clamp(13rem, 43vw, 22rem);
-      overflow-clip-margin: .5rem;
-    }
-    .character-slice:nth-child(3n+1) { --shift: max(0px, 55% - 50cqw - .5rem); }
-    .character-slice:nth-child(3n) { --shift: min(0px, 50cqw - 55% + .5rem); }
+  @media (min-width: 851px) and (max-height: 800px) {
+    article { grid-template-columns: 47% 1fr; }
+    .backstory { padding: .35em 1.5vw .65em 0; }
+    .backstory p:not(.story-eyebrow) { margin-top: .5em; line-height: 1.36; }
+  }
+  @media (max-width: 539px), (max-aspect-ratio: 6/5) {
+    .characters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .character-slice:nth-child(3n+1) { --shift: max(0px, 55% - 50cqw - var(--overhang)); }
+    .character-slice:nth-child(3n) { --shift: min(0px, 50cqw - 55% + var(--overhang)); }
     .slice-name { padding-bottom: .65rem; }
-    article { display: block; }
-    .scene { position: relative; height: auto; aspect-ratio: 4 / 5; max-height: min(85svh, 28rem); }
+  }
+  @media (max-width: 850px), (max-aspect-ratio: 1/1) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(clamp(16rem, 40svh, 100vw), 1fr) auto;
+    }
+    .scene { position: relative; }
     .hero {
       left: var(--mobile-center, 50%);
       width: min(var(--mobile-width, 92%), calc(85cqh * var(--ratio)));
@@ -402,11 +417,6 @@ const assets = "/assets/side-stories/biig/cast";
         radial-gradient(ellipse 50% 55% at var(--mobile-source, var(--source, 0% 0%)), var(--light), transparent),
         linear-gradient(transparent 91%, #08090d);
     }
-    .backstory { padding: .5rem 1rem 1.5rem; background: #08090d; }
-  }
-  @media (max-width: 380px) {
-    .characters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .character-slice:nth-child(odd) { --shift: max(0px, 55% - 50cqw - .5rem); }
-    .character-slice:nth-child(even) { --shift: min(0px, 50cqw - 55% + .5rem); }
+    .backstory { grid-column: 1; padding: .5rem 1rem 1.5rem; background: #08090d; }
   }
 </style>
